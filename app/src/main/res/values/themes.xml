@@ -1,9 +1,26 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SideQuest" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+<resources>
+
+    <style name="Theme.SideQuest"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Primary colours -->
+        <item name="colorPrimary">@color/forest_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Secondary colours -->
+        <item name="colorSecondary">@color/sage_green</item>
+
+        <!-- Accent colours -->
+        <item name="colorTertiary">@color/antique_gold</item>
+
+        <!-- Surface colours -->
+        <item name="colorSurface">@color/parchment</item>
+        <item name="colorOnSurface">@color/dark_ink</item>
+
+        <!-- Window background -->
+        <item name="android:windowBackground">@color/parchment</item>
+
     </style>
 
-    <style name="Theme.SideQuest" parent="Base.Theme.SideQuest" />
 </resources>

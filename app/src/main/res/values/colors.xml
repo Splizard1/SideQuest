@@ -1,5 +1,21 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Main colours -->
+    <color name="forest_green">#244B3C</color>
+    <color name="sage_green">#82977A</color>
+    <color name="antique_gold">#C59A48</color>
+
+    <!-- Backgrounds -->
+    <color name="parchment">#F4EDD9</color>
+    <color name="light_cream">#FFFAF0</color>
+
+    <!-- Text -->
+    <color name="dark_ink">#29332C</color>
+    <color name="warm_brown">#765A42</color>
+
+    <!-- Utility -->
+    <color name="white">#FFFFFF</color>
+
 </resources>
