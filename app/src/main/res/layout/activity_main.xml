@@ -1,41 +1,50 @@
-
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="@color/parchment">
+    android:background="@color/parchment"
+    android:padding="16dp">
 
+    <!-- App title -->
     <TextView
-        android:id="@+id/appTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="SideQuest"
-        android:textSize="36sp"
+        android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="@color/forest_green" />
 
+    <!-- Subtitle -->
     <TextView
-        android:id="@+id/appSubtitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Ready for adventure?"
-        android:textSize="16sp"
-        android:textColor="@color/dark_ink" />
+        android:layout_marginTop="4dp"
+        android:text="Let the adventure begin.."
+        android:textSize="14sp"
+        android:textColor="@color/warm_brown" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/exploreButton"
-        android:layout_width="wrap_content"
+    <!-- Section heading -->
+    <TextView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Log in"
-        android:textColor="@color/white"
-        app:backgroundTint="@color/forest_green"
-        app:cornerRadius="16dp" />
+        android:layout_marginBottom="12dp"
+        android:text="Available Quests"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/forest_green" />
+
+    <!-- Scrollable event list -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/questRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_quest"
+        tools:itemCount="3" />
 
 </LinearLayout>
