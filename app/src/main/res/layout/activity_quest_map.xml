@@ -36,7 +36,16 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/sage_green">
+            android:background="@drawable/bg_quest_map_frame">
+
+            <!-- First child is behind the heading, clickable marker, and placeholder label. -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/quest_map_placeholder" />
 
             <TextView
                 style="@style/SideQuest.SectionTitle"

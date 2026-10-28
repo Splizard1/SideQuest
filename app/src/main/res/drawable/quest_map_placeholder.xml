@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Decorative fantasy map; paths and landmarks are illustrative, not geographic. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="150dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+
+    <!-- Soft terrain patches. -->
+    <path
+        android:fillColor="@color/sage_green"
+        android:fillAlpha="0.18"
+        android:pathData="M20,60 C60,30 130,40 144,88 C160,133 94,148 48,132 C16,120 2,88 20,60 Z M226,168 C256,134 320,143 340,186 C362,232 316,270 270,256 C224,242 198,204 226,168 Z" />
+
+    <!-- Contour lines. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/warm_brown"
+        android:strokeAlpha="0.15"
+        android:strokeWidth="1"
+        android:pathData="M8,78 C34,33 108,24 146,61 M12,94 C48,47 112,46 156,80 M206,212 C222,264 300,286 350,240 M216,194 C240,246 304,260 350,220 M20,234 C60,209 94,230 110,262" />
+
+    <!-- River banks and water. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/light_cream"
+        android:strokeWidth="17"
+        android:strokeLineCap="round"
+        android:pathData="M206,12 C172,46 232,72 218,104 C204,134 256,146 238,180 C218,220 254,250 234,288" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/map_water"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:pathData="M206,12 C172,46 232,72 218,104 C204,134 256,146 238,180 C218,220 254,250 234,288" />
+
+    <!-- Mountains and their snow caps. -->
+    <path
+        android:fillColor="@color/parchment_border"
+        android:strokeColor="@color/warm_brown"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M28,110 L59,60 90,110 Z M65,110 L104,45 143,110 Z M273,233 L298,191 323,233 Z" />
+    <path
+        android:fillColor="@color/light_cream"
+        android:pathData="M47,80 L59,60 72,81 62,77 56,82 Z M89,70 L104,45 119,70 108,65 101,73 Z M288,208 L298,191 309,209 299,204 Z" />
+
+    <!-- Woodland silhouettes. -->
+    <path
+        android:fillColor="@color/forest_green"
+        android:fillAlpha="0.7"
+        android:pathData="M33,177 L45,155 57,177 50,177 60,193 48,193 48,201 42,201 42,193 30,193 40,177 Z M59,159 L71,137 83,159 76,159 86,175 74,175 74,183 68,183 68,175 56,175 66,159 Z M83,186 L95,164 107,186 100,186 110,202 98,202 98,210 92,210 92,202 80,202 90,186 Z M272,133 L284,111 296,133 289,133 299,149 287,149 287,157 281,157 281,149 269,149 279,133 Z M300,151 L312,129 324,151 317,151 327,167 315,167 315,175 309,175 309,167 297,167 307,151 Z" />
+
+    <!-- Broken trail leads from the village to the central quest marker. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/antique_gold"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M116,244 L121,236 M127,229 L134,222 M140,215 L146,207 M151,198 L154,189 M157,180 L163,172 M169,165 L177,158 M188,147 L197,142 M206,138 L216,135 M226,132 L236,126 M244,120 L251,113" />
+
+    <!-- Village. -->
+    <path
+        android:fillColor="@color/light_cream"
+        android:strokeColor="@color/warm_brown"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M92,245 L92,263 112,263 112,245 Z M117,255 L117,273 137,273 137,255 Z" />
+    <path
+        android:fillColor="@color/warm_brown"
+        android:pathData="M88,245 L102,233 116,245 Z M113,255 L127,243 141,255 Z M99,252 L105,252 105,263 99,263 Z M124,262 L130,262 130,273 124,273 Z" />
+
+    <!-- Compass rose. -->
+    <group android:translateX="310" android:translateY="53">
+        <path
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="@color/warm_brown"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1"
+            android:pathData="M0,-21 A21,21 0,1 1,0 21 A21,21 0,1 1,0 -21 M-27,0 L27,0 M0,-27 L0,27" />
+        <path
+            android:fillColor="@color/forest_green"
+            android:pathData="M0,-25 L7,0 0,-4 -7,0 Z" />
+        <path
+            android:fillColor="@color/antique_gold"
+            android:pathData="M0,25 L7,0 0,4 -7,0 Z" />
+    </group>
+</vector>

@@ -17,5 +17,6 @@
     <!-- Utility -->
     <color name="white">#FFFFFF</color>
     <color name="parchment_border">#D8C6A4</color>
+    <color name="map_water">#82A9A0</color>
 
 </resources>
