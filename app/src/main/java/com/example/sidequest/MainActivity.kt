@@ -5,14 +5,65 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import android.content.Intent
+
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+
+        val bottomNavigation =
+            findViewById<BottomNavigationView>(
+                R.id.bottomNavigation
+            )
+
+// Highlight Explore when the app launches
+        bottomNavigation.selectedItemId = R.id.nav_explore
+
+        bottomNavigation.setOnItemSelectedListener { item ->
+
+            when (item.itemId) {
+
+                R.id.nav_explore -> {
+                    true
+                }
+
+                R.id.nav_map -> {
+                    val intent = Intent(
+                        this,
+                        QuestMapActivity::class.java
+                    )
+                    startActivity(intent)
+                    true
+                }
+
+                R.id.nav_saved -> {
+                    Snackbar.make(
+                        bottomNavigation,
+                        "Quest Log coming soon!",
+                        Snackbar.LENGTH_SHORT
+                    ).show()
+                    false
+                }
+
+                R.id.nav_profile -> {
+                    Snackbar.make(
+                        bottomNavigation,
+                        "Adventurer Profile coming soon!",
+                        Snackbar.LENGTH_SHORT
+                    ).show()
+                    false
+                }
+
+                else -> false
+            }
+        }
+
 
         // Create some example events
         val events = listOf(
@@ -49,6 +100,7 @@ class MainActivity : AppCompatActivity() {
                 R.drawable.ic_quest_landscape
             )
         )
+
 
         // Find the RecyclerView
         val recyclerView =

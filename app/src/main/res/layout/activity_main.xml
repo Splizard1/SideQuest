@@ -1,20 +1,18 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@color/parchment"
     android:padding="16dp">
 
     <!-- App title -->
     <TextView
+        style="@style/SideQuest.ScreenTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="SideQuest"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="@color/forest_green" />
+        android:text="SideQuest" />
 
     <!-- Subtitle -->
     <TextView
@@ -46,5 +44,17 @@
         tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_quest"
         tools:itemCount="3" />
+
+    <!-- Nav bar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/light_cream"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@color/forest_green"
+        app:itemTextColor="@color/forest_green"
+        app:labelVisibilityMode="labeled" />
+
 
 </LinearLayout>

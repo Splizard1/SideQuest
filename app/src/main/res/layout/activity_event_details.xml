@@ -30,7 +30,8 @@
             android:text="Quest Details"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="@color/forest_green" />
+            android:textColor="@color/forest_green"
+            android:fontFamily="@font/cinzel_regular"/>
 
         <!-- Event image -->
         <com.google.android.material.card.MaterialCardView

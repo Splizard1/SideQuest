@@ -34,12 +34,10 @@
 
             <TextView
                 android:id="@+id/questTitle"
+                style="@style/SideQuest.QuestTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Waterfall Adventure"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="@color/dark_ink" />
+                android:text="Waterfall Adventure" />
 
             <TextView
                 android:id="@+id/questDate"
