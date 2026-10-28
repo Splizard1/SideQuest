@@ -84,10 +84,10 @@
 
 
             <LinearLayout
+                style="@style/SideQuest.JournalPage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:orientation="vertical">
 
                 <TextView
                     style="@style/SideQuest.Heading"
@@ -106,12 +106,13 @@
                     android:text="@string/example_quest_title"
                     android:textSize="20sp" />
 
+                <View style="@style/SideQuest.JournalDivider" />
+
                 <TextView
                     android:id="@+id/mapEventLocation"
                     style="@style/SideQuest.BodySecondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:text="@string/example_quest_location" />
 
                 <com.google.android.material.button.MaterialButton

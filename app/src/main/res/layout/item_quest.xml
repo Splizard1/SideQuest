@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardElevation="3dp">
+    android:layout_margin="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,10 +22,10 @@
             android:scaleType="fitCenter" />
 
         <LinearLayout
+            style="@style/SideQuest.JournalPage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/questTitle"
@@ -36,12 +34,13 @@
                 android:layout_height="wrap_content"
                 tools:text="@string/example_quest_title" />
 
+            <View style="@style/SideQuest.JournalDivider" />
+
             <TextView
                 android:id="@+id/questDate"
                 style="@style/SideQuest.BodySecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 tools:text="Saturday, 24 October" />
 
             <TextView
