@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
 
@@ -38,6 +39,14 @@ class MainActivity : AppCompatActivity() {
                 "Swansea Marina",
                 "Music",
                 R.drawable.ic_quest_landscape
+            ),
+            Event(
+                4,
+                "Cheese Eating Competition",
+                "Sunday, November 1st",
+                "Scott's House",
+                "Food",
+                R.drawable.ic_quest_landscape
             )
         )
 
@@ -51,14 +60,26 @@ class MainActivity : AppCompatActivity() {
         recyclerView.layoutManager =
             LinearLayoutManager(this)
 
-        // Connect our data to the adapter
+
         recyclerView.adapter = QuestAdapter(events) { event ->
 
-            Snackbar.make(
-                recyclerView,
-                "Selected: ${event.title}",
-                Snackbar.LENGTH_SHORT
-            ).show()
+            // Create an Intent to open EventDetailsActivity
+            val intent = Intent(
+                this,
+                EventDetailsActivity::class.java
+            )
+
+            // Attach the selected event's information
+            intent.putExtra("event_id", event.id)
+            intent.putExtra("event_title", event.title)
+            intent.putExtra("event_date", event.date)
+            intent.putExtra("event_location", event.location)
+            intent.putExtra("event_category", event.category)
+            intent.putExtra("event_image", event.imageResId)
+
+            // Navigate to the new screen
+            startActivity(intent)
         }
+
     }
 }
