@@ -1,39 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Shared font for headings, including AppCompat support on API 24–25. -->
+    <style name="SideQuest.Heading" parent="@android:style/Widget.TextView">
+        <item name="android:fontFamily">@font/cinzel_regular</item>
+        <item name="fontFamily">@font/cinzel_regular</item>
+    </style>
+
     <!-- Large screen headings -->
     <style name="SideQuest.ScreenTitle"
-        parent="@android:style/Widget.TextView">
-
+        parent="SideQuest.Heading">
         <item name="android:textSize">30sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/forest_green</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
     <!-- Section headings -->
     <style name="SideQuest.SectionTitle"
-        parent="@android:style/Widget.TextView">
+        parent="SideQuest.Heading">
 
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/forest_green</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
     <!-- Quest card titles -->
     <style name="SideQuest.QuestTitle"
-        parent="@android:style/Widget.TextView">
-
+        parent="SideQuest.Heading">
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/dark_ink</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <!-- Secondary text -->
     <style name="SideQuest.BodySecondary"
         parent="@android:style/Widget.TextView">
-
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/warm_brown</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="SideQuest.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="SideQuest.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/light_cream</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/parchment_border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="SideQuest.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/light_cream</item>
+        <item name="itemIconTint">@color/bottom_nav_item_color</item>
+        <item name="itemTextColor">@color/bottom_nav_item_color</item>
+        <item name="labelVisibilityMode">labeled</item>
     </style>
 
 </resources>

@@ -2,14 +2,11 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    app:cardBackgroundColor="@color/light_cream"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="3dp"
-    app:strokeColor="@color/parchment_border"
-    app:strokeWidth="1dp">
+    app:cardElevation="3dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -22,7 +19,7 @@
             android:layout_height="160dp"
             android:background="@color/sage_green"
             android:src="@drawable/ic_quest_landscape"
-            android:contentDescription="Quest image"
+            android:contentDescription="@string/quest_image_description"
             android:padding="40dp"
             android:scaleType="fitCenter" />
 
@@ -37,42 +34,39 @@
                 style="@style/SideQuest.QuestTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Waterfall Adventure" />
+                tools:text="@string/example_quest_title" />
 
             <TextView
                 android:id="@+id/questDate"
+                style="@style/SideQuest.BodySecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Saturday, 24 October"
-                android:textColor="@color/warm_brown" />
+                tools:text="Saturday, 24 October" />
 
             <TextView
                 android:id="@+id/questLocation"
+                style="@style/SideQuest.BodySecondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Bannau Brycheiniog"
-                android:textColor="@color/warm_brown" />
+                tools:text="@string/example_quest_location" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/questCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Outdoors"
                 android:clickable="false"
-                android:checkable="false" />
+                android:checkable="false"
+                tools:text="Outdoors" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/viewQuestButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="View Quest"
-                android:textColor="@color/white"
-                app:backgroundTint="@color/forest_green"
-                app:cornerRadius="12dp" />
+                android:text="@string/view_quest" />
 
         </LinearLayout>
 

@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
     <style name="Theme.SideQuest"
@@ -9,16 +10,29 @@
 
         <!-- Secondary colours -->
         <item name="colorSecondary">@color/sage_green</item>
+        <item name="colorOnSecondary">@color/dark_ink</item>
+        <item name="colorSecondaryContainer">@color/parchment_border</item>
+        <item name="colorOnSecondaryContainer">@color/forest_green</item>
 
         <!-- Accent colours -->
         <item name="colorTertiary">@color/antique_gold</item>
+        <item name="colorOnTertiary">@color/dark_ink</item>
 
         <!-- Surface colours -->
         <item name="colorSurface">@color/parchment</item>
         <item name="colorOnSurface">@color/dark_ink</item>
+        <item name="colorOnSurfaceVariant">@color/warm_brown</item>
+        <item name="colorOutline">@color/warm_brown</item>
+        <item name="colorOutlineVariant">@color/parchment_border</item>
 
         <!-- Window background -->
         <item name="android:windowBackground">@color/parchment</item>
+        <item name="android:colorBackground">@color/parchment</item>
+
+        <!-- Shared Material widget styles -->
+        <item name="materialButtonStyle">@style/SideQuest.Button</item>
+        <item name="materialCardViewStyle">@style/SideQuest.Card</item>
+        <item name="bottomNavigationStyle">@style/SideQuest.BottomNavigation</item>
 
     </style>
 
