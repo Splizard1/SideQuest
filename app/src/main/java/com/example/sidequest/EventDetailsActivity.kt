@@ -31,9 +31,7 @@ class EventDetailsActivity : AppCompatActivity() {
         val saveButton =
             findViewById<MaterialButton>(R.id.saveQuestButton)
 
-        // Get the information from MainActivity
-        val eventId = intent.getIntExtra("event_id", -1)
-
+        // Read the selected quest information.
         val eventTitle =
             intent.getStringExtra("event_title") ?: "Unknown Quest"
 

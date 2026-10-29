@@ -122,7 +122,6 @@ class MainActivity : AppCompatActivity() {
             )
 
             // Attach the selected event's information
-            intent.putExtra("event_id", event.id)
             intent.putExtra("event_title", event.title)
             intent.putExtra("event_date", event.date)
             intent.putExtra("event_location", event.location)

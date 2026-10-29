@@ -43,6 +43,25 @@
         <item name="cornerRadius">12dp</item>
     </style>
 
+    <style name="TextAppearance.SideQuest.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/cinzel_regular</item>
+        <item name="fontFamily">@font/cinzel_regular</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="SideQuest.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@drawable/bg_top_bar</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="contentInsetStart">16dp</item>
+        <item name="contentInsetEnd">16dp</item>
+        <item name="titleTextAppearance">@style/TextAppearance.SideQuest.ToolbarTitle</item>
+        <item name="titleTextColor">?attr/colorPrimary</item>
+        <item name="navigationIconTint">?attr/colorPrimary</item>
+    </style>
+
     <style name="SideQuest.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/light_cream</item>
         <item name="cardCornerRadius">6dp</item>

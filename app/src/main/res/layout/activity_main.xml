@@ -7,26 +7,22 @@
     android:fitsSystemWindows="true"
     tools:background="@color/parchment">
 
-    <!-- Keep content padding separate from the system-bar padding on the root. -->
+    <!-- The toolbar spans the screen; content views retain the page margins. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
-        <!-- App title -->
-        <TextView
-            style="@style/SideQuest.ScreenTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name" />
+        <include layout="@layout/view_top_bar_explore" />
 
         <!-- Subtitle -->
         <TextView
             style="@style/SideQuest.BodySecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="20dp"
             android:text="@string/adventure_subtitle" />
 
         <!-- Section heading -->
@@ -34,6 +30,8 @@
             style="@style/SideQuest.SectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="12dp"
             android:text="@string/available_quests"
@@ -44,6 +42,8 @@
             android:id="@+id/questRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:layout_weight="1"
             android:clipToPadding="false"
             tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -55,8 +55,10 @@
             android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
             app:menu="@menu/bottom_nav_menu" />
-
 
     </LinearLayout>
 </FrameLayout>

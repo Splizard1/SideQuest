@@ -35,7 +35,7 @@ class QuestMapActivity : AppCompatActivity() {
             when (item.itemId) {
 
                 R.id.nav_explore -> {
-                    // Return to the existing Discover Activity
+                    // Return to the existing Explore screen.
                     finish()
                     true
                 }
@@ -85,7 +85,6 @@ class QuestMapActivity : AppCompatActivity() {
             )
 
             // Dummy event data for our map
-            intent.putExtra("event_id", 1)
             intent.putExtra("event_title", "Waterfall Adventure")
             intent.putExtra("event_date", "Saturday, 24 October")
             intent.putExtra("event_location", "Bannau Brycheiniog")

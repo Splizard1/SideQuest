@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design-only gallery: open in Android Studio's Design or Split view. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:theme="@style/Theme.SideQuest"
+    tools:background="@color/parchment"
+    tools:ignore="UnusedResources">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            style="@style/SideQuest.ScreenTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_previews" />
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_explore" />
+
+        <include layout="@layout/view_top_bar_explore" />
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_map" />
+
+        <include layout="@layout/view_top_bar_map" />
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_quest_search" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
+            android:background="@drawable/bg_top_bar"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp">
+
+            <include layout="@layout/view_search_quests" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_location_search" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
+            android:background="@drawable/bg_top_bar"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp">
+
+            <include layout="@layout/view_search_locations" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_details" />
+
+        <include layout="@layout/view_top_bar_details" />
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_saved" />
+
+        <com.google.android.material.appbar.MaterialToolbar
+            style="@style/SideQuest.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/quest_log"
+            app:menu="@menu/top_bar_notifications_menu" />
+
+        <TextView
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/top_bar_preview_profile" />
+
+        <com.google.android.material.appbar.MaterialToolbar
+            style="@style/SideQuest.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/nav_profile"
+            app:menu="@menu/top_bar_notifications_menu" />
+    </LinearLayout>
+</ScrollView>

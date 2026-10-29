@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search_locations"
+        android:icon="@drawable/ic_search"
+        android:title="@string/action_search_locations"
+        app:actionLayout="@layout/view_search_locations"
+        app:showAsAction="ifRoom|collapseActionView" />
+    <item
+        android:id="@+id/action_filter_markers"
+        android:icon="@drawable/ic_filter_markers"
+        android:title="@string/action_filter_markers"
+        app:showAsAction="ifRoom">
+        <!-- Preview options: changing map markers will need a selection listener. -->
+        <menu>
+            <item
+                android:id="@+id/filter_all_markers"
+                android:title="@string/filter_all_markers" />
+            <item
+                android:id="@+id/filter_outdoors"
+                android:title="@string/filter_outdoors" />
+            <item
+                android:id="@+id/filter_food"
+                android:title="@string/filter_food" />
+            <item
+                android:id="@+id/filter_music"
+                android:title="@string/filter_music" />
+        </menu>
+    </item>
+</menu>

@@ -8,25 +8,20 @@
     android:fitsSystemWindows="true"
     tools:background="@color/parchment">
 
-    <!-- Keep content padding separate from the system-bar padding on the root. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
-        <!-- Screen heading -->
-        <TextView
-            style="@style/SideQuest.ScreenTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/quest_map" />
+        <include layout="@layout/view_top_bar_map" />
 
         <TextView
             style="@style/SideQuest.BodySecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="20dp"
             android:layout_marginBottom="16dp"
             android:text="@string/map_subtitle" />
 
@@ -35,6 +30,8 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:layout_weight="1"
             android:background="@drawable/bg_quest_map_frame">
 
@@ -80,6 +77,8 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             android:layout_marginTop="12dp">
 
 
@@ -132,9 +131,11 @@
             android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
             android:layout_marginTop="8dp"
             app:menu="@menu/bottom_nav_menu" />
-
 
     </LinearLayout>
 </FrameLayout>
