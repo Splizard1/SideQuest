@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.bottomNavigation
             )
 
-// Highlight Explore when the app launches
+        // Highlight Explore when the app launches
         bottomNavigation.selectedItemId = R.id.nav_explore
 
         bottomNavigation.setOnItemSelectedListener { item ->

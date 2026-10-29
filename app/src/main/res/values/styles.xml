@@ -7,14 +7,6 @@
         <item name="fontFamily">@font/cinzel_regular</item>
     </style>
 
-    <!-- Large screen headings -->
-    <style name="SideQuest.ScreenTitle"
-        parent="SideQuest.Heading">
-        <item name="android:textSize">30sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
-    </style>
-
     <!-- Section headings -->
     <style name="SideQuest.SectionTitle"
         parent="SideQuest.Heading">

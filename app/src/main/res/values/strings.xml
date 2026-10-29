@@ -25,15 +25,6 @@
     <string name="example_quest_location">Bannau Brycheiniog</string>
     <string name="search_quests_hint">Search quests…</string>
     <string name="search_places_hint">Search locations…</string>
-    <string name="quest_log">Quest Log</string>
-    <string name="top_bar_previews">Top bar previews</string>
-    <string name="top_bar_preview_explore">Explore · search and notifications</string>
-    <string name="top_bar_preview_map">Map · location search and marker filters</string>
-    <string name="top_bar_preview_quest_search">Explore · expanded search appearance</string>
-    <string name="top_bar_preview_location_search">Map · expanded location search appearance</string>
-    <string name="top_bar_preview_details">Quest Details · back button</string>
-    <string name="top_bar_preview_saved">Saved · notifications</string>
-    <string name="top_bar_preview_profile">Profile · notifications, no search</string>
     <string name="action_search_quests">Search quests</string>
     <string name="action_search_locations">Search locations</string>
     <string name="action_notifications">Notifications</string>

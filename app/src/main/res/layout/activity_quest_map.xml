@@ -13,7 +13,13 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <include layout="@layout/view_top_bar_map" />
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/mapToolbar"
+            style="@style/SideQuest.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/quest_map"
+            app:menu="@menu/top_bar_map_menu" />
 
         <TextView
             style="@style/SideQuest.BodySecondary"
