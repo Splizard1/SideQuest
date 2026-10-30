@@ -157,10 +157,17 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewLocationButton"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/view_location_on_map" />
+                            android:layout_marginTop="12dp"
+                            android:minHeight="48dp"
+                            android:text="@string/view_location_on_map"
+                            app:cornerRadius="12dp"
+                            app:icon="@drawable/ic_location_pin"
+                            app:iconSize="18dp"
+                            app:iconPadding="8dp"
+                            app:strokeColor="?attr/colorPrimary" />
 
                         <View style="@style/SideQuest.JournalDivider" />
 

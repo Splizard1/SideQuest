@@ -37,7 +37,7 @@
     <string name="filter_arts">Arts</string>
     <string name="filter_sports">Sports</string>
     <string name="no_quests_in_category">No quests in this category yet. Try another category.</string>
-    <string name="view_location_on_map">View location on map</string>
+    <string name="view_location_on_map">View on Map</string>
     <string name="entry_cost_label">Entry cost</string>
     <string name="save_quest">Save Quest</string>
     <string name="remove_saved_quest">Unsave Quest</string>
