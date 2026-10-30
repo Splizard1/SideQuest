@@ -28,6 +28,7 @@
     <string name="action_search_locations">Search locations</string>
     <string name="action_notifications">Notifications</string>
     <string name="action_filter_markers">Filter map markers</string>
+    <string name="action_filter_quests">Filter quests</string>
     <string name="filter_all_markers">All markers</string>
     <string name="filter_outdoors">Outdoors</string>
     <string name="filter_food">Food</string>

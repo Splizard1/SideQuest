@@ -9,6 +9,11 @@
         app:actionLayout="@layout/view_search_quests"
         app:showAsAction="ifRoom|collapseActionView" />
     <item
+        android:id="@+id/action_filter_quests"
+        android:icon="@drawable/ic_filter_markers"
+        android:title="@string/action_filter_quests"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_notifications"
         android:icon="@drawable/ic_notifications"
         android:title="@string/action_notifications"
