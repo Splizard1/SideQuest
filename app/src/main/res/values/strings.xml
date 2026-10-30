@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">SideQuest</string>
     <string name="adventure_subtitle">Let the adventure begin…</string>
-    <string name="available_quests">Available Quests</string>
+    <string name="available_quests">Quest Board</string>
     <string name="back_to_quests">Back to quests</string>
     <string name="quest_details">Quest Details</string>
     <string name="quest_image_description">Quest illustration</string>

@@ -7,5 +7,5 @@
         android:centerColor="@color/light_cream"
         android:endColor="@color/light_cream"
         android:centerX="0.16" />
-    <corners android:radius="6dp" />
+    <corners android:radius="16dp" />
 </shape>

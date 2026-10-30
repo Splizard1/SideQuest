@@ -1,241 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:fitsSystemWindows="true"
+  tools:background="@color/parchment">
+  <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:background="@color/parchment">
-
-    <LinearLayout
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+      android:id="@+id/detailsToolbar"
+      style="@style/SideQuest.Toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      app:contentInsetStart="4dp">
+      <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/detailsToolbar"
-            style="@style/SideQuest.Toolbar"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+          android:id="@+id/backButton"
+          style="@style/Widget.Material3.Button.TextButton"
+          android:layout_width="48dp"
+          android:layout_height="48dp"
+          android:minWidth="0dp"
+          android:insetTop="0dp"
+          android:insetBottom="0dp"
+          android:padding="12dp"
+          android:contentDescription="@string/back_to_quests"
+          app:icon="@drawable/ic_arrow_back"
+          app:iconSize="24dp"
+          app:iconPadding="0dp"
+          app:iconTint="?attr/colorPrimary" />
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="8dp"
+          android:paddingTop="12dp"
+          android:paddingBottom="12dp"
+          android:text="@string/quest_details"
+          android:textAppearance="@style/TextAppearance.SideQuest.ToolbarTitle" />
+      </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+    <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:fillViewport="true">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <com.google.android.material.card.MaterialCardView
+          android:layout_width="match_parent"
+          android:layout_height="200dp">
+          <ImageView
+            android:id="@+id/detailImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/sage_green"
+            android:src="@drawable/ic_quest_landscape"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/quest_image_description"
+            tools:src="@drawable/waterfall" />
+        </com.google.android.material.card.MaterialCardView>
+        <TextView
+          android:id="@+id/detailTitle"
+          style="@style/SideQuest.QuestTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="20dp"
+          android:textSize="26sp"
+          tools:text="@string/example_quest_title" />
+        <com.google.android.material.chip.Chip
+          android:id="@+id/detailCategory"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="8dp"
+          android:clickable="false"
+          android:checkable="false"
+          tools:text="Outdoors"
+          style="@style/SideQuest.CategoryBadge" />
+        <com.google.android.material.card.MaterialCardView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp">
+          <LinearLayout
+            style="@style/SideQuest.JournalPage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:contentInsetStart="4dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/backButton"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:minWidth="0dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="12dp"
-                    android:contentDescription="@string/back_to_quests"
-                    app:icon="@drawable/ic_arrow_back"
-                    app:iconSize="24dp"
-                    app:iconPadding="0dp"
-                    app:iconTint="?attr/colorPrimary" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp"
-                    android:text="@string/quest_details"
-                    android:textAppearance="@style/TextAppearance.SideQuest.ToolbarTitle" />
-            </LinearLayout>
-        </com.google.android.material.appbar.MaterialToolbar>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <!-- Event image -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp">
-
-                    <ImageView
-                        android:id="@+id/detailImage"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@color/sage_green"
-                        android:src="@drawable/ic_quest_landscape"
-                        android:scaleType="centerCrop"
-                        android:contentDescription="@string/quest_image_description" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Event title -->
-                <TextView
-                    android:id="@+id/detailTitle"
-                    style="@style/SideQuest.QuestTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:textSize="26sp"
-                    tools:text="@string/example_quest_title" />
-
-                <!-- Category -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/detailCategory"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:clickable="false"
-                    android:checkable="false"
-                    tools:text="Outdoors" />
-
-                <!-- Event information -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp">
-
-                    <LinearLayout
-                        style="@style/SideQuest.JournalPage"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/SideQuest.Heading"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/date_label"
-                            android:textStyle="bold"
-                            android:textColor="@color/forest_green" />
-
-                        <TextView
-                            android:id="@+id/detailDate"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/dark_ink"
-                            tools:text="Saturday, 24 October" />
-
-                        <TextView
-                            android:id="@+id/detailTime"
-                            style="@style/SideQuest.BodySecondary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            tools:text="10:00 AM – 5:00 PM" />
-
-                        <View style="@style/SideQuest.JournalDivider" />
-
-                        <TextView
-                            style="@style/SideQuest.Heading"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/location_label"
-                            android:textStyle="bold"
-                            android:textColor="@color/forest_green" />
-
-                        <TextView
-                            android:id="@+id/detailLocation"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/dark_ink"
-                            tools:text="@string/example_quest_location" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewLocationButton"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:minHeight="48dp"
-                            android:text="@string/view_location_on_map"
-                            app:cornerRadius="12dp"
-                            app:icon="@drawable/ic_location_pin"
-                            app:iconSize="18dp"
-                            app:iconPadding="8dp"
-                            app:strokeColor="?attr/colorPrimary" />
-
-                        <View style="@style/SideQuest.JournalDivider" />
-
-                        <TextView
-                            style="@style/SideQuest.Heading"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/entry_cost_label"
-                            android:textStyle="bold"
-                            android:textColor="@color/forest_green" />
-
-                        <TextView
-                            android:id="@+id/detailEntryCost"
-                            style="@style/SideQuest.BodySecondary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            tools:text="Free entry" />
-
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Description -->
-                <TextView
-                    style="@style/SideQuest.SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/about_quest"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:id="@+id/detailDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
-                    tools:text="Explore beautiful locations, meet new people and discover new adventures in your local area."
-                    android:textSize="16sp"
-                    android:textColor="@color/dark_ink" />
-
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- Keep the main actions available while the details scroll. -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
+            android:orientation="vertical">
+            <TextView
+              style="@style/SideQuest.Heading"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/date_label"
+              android:textStyle="bold"
+              android:textColor="@color/forest_green"
+              android:drawableStart="@drawable/ic_calendar"
+              android:drawablePadding="10dp"
+              android:drawableTint="@color/forest_green"
+              android:gravity="center_vertical" />
+            <TextView
+              android:id="@+id/detailDate"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="4dp"
+              android:textColor="@color/dark_ink"
+              tools:text="Saturday, 24 October" />
+            <TextView
+              android:id="@+id/detailTime"
+              style="@style/SideQuest.BodySecondary"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="6dp"
+              tools:text="10:00 AM – 5:00 PM" />
+            <View
+              style="@style/SideQuest.JournalDivider" />
+            <TextView
+              style="@style/SideQuest.Heading"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/location_label"
+              android:textStyle="bold"
+              android:textColor="@color/forest_green"
+              android:drawableStart="@drawable/ic_location_pin"
+              android:drawablePadding="10dp"
+              android:drawableTint="@color/forest_green"
+              android:gravity="center_vertical" />
+            <TextView
+              android:id="@+id/detailLocation"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="4dp"
+              android:textColor="@color/dark_ink"
+              tools:text="@string/example_quest_location" />
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/saveQuestButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="8dp"
-                android:text="@string/save_quest" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/addToScheduleButton"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/add_to_schedule" />
-        </LinearLayout>
+              android:id="@+id/viewLocationButton"
+              style="@style/SideQuest.OutlinedButton"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="12dp"
+              android:minHeight="48dp"
+              android:text="@string/view_location_on_map"
+              app:cornerRadius="12dp"
+              app:icon="@drawable/ic_location_pin"
+              app:iconSize="18dp"
+              app:iconPadding="8dp"
+              app:strokeColor="@color/antique_gold" />
+            <View
+              style="@style/SideQuest.JournalDivider" />
+            <TextView
+              style="@style/SideQuest.Heading"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/entry_cost_label"
+              android:textStyle="bold"
+              android:textColor="@color/forest_green"
+              android:drawableStart="@drawable/ic_ticket"
+              android:drawablePadding="10dp"
+              android:drawableTint="@color/forest_green"
+              android:gravity="center_vertical" />
+            <TextView
+              android:id="@+id/detailEntryCost"
+              style="@style/SideQuest.BodySecondary"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="6dp"
+              tools:text="Free entry" />
+          </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView
+          style="@style/SideQuest.SectionTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="24dp"
+          android:text="@string/about_quest"
+          android:textSize="20sp"
+          android:drawableStart="@drawable/ic_compass"
+          android:drawablePadding="10dp"
+          android:drawableTint="@color/forest_green"
+          android:gravity="center_vertical" />
+        <TextView
+          android:id="@+id/detailDescription"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="8dp"
+          android:lineSpacingExtra="4dp"
+          tools:text="Explore beautiful locations, meet new people and discover new adventures in your local area."
+          android:textSize="16sp"
+          android:textColor="@color/dark_ink" />
+      </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:paddingStart="16dp"
+      android:paddingEnd="16dp"
+      android:paddingTop="8dp"
+      android:paddingBottom="8dp"
+      android:background="@drawable/bg_bottom_navigation"
+      android:baselineAligned="false"
+      android:gravity="center_vertical">
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveQuestButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="8dp"
+        android:text="@string/save_quest"
+        app:icon="@drawable/ic_bookmark"
+        app:iconGravity="textStart"
+        android:minLines="2"
+        android:maxLines="2"
+        android:minHeight="64dp"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:insetTop="4dp"
+        android:insetBottom="4dp"
+        app:iconSize="18dp"
+        app:iconPadding="6dp" />
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/addToScheduleButton"
+        style="@style/SideQuest.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/add_to_schedule"
+        app:icon="@drawable/ic_calendar"
+        app:iconGravity="textStart"
+        android:minLines="2"
+        android:maxLines="2"
+        android:minHeight="64dp"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:insetTop="4dp"
+        android:insetBottom="4dp"
+        app:iconSize="18dp"
+        app:iconPadding="6dp" />
     </LinearLayout>
+  </LinearLayout>
 </FrameLayout>
