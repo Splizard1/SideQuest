@@ -75,8 +75,7 @@
                         android:layout_height="match_parent"
                         android:background="@color/sage_green"
                         android:src="@drawable/ic_quest_landscape"
-                        android:padding="48dp"
-                        android:scaleType="fitCenter"
+                        android:scaleType="centerCrop"
                         android:contentDescription="@string/quest_image_description" />
 
                 </com.google.android.material.card.MaterialCardView>

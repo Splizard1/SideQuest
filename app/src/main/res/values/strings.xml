@@ -48,4 +48,15 @@
     <string name="quest_unsaved">Quest removed from your Quest Log</string>
     <string name="no_map_app">No map app is installed to open this location.</string>
     <string name="no_calendar_app">No calendar app is installed to add this quest.</string>
+    <string name="map_placeholder_label">Illustrated preview · Not a live map</string>
+    <string name="demo_current_location">Current location (preview only)</string>
+    <string name="demo_location_message">Map preview only — live location is not enabled.</string>
+    <string name="map_selected_outdoors">Selected quest · Outdoors</string>
+    <string name="map_selected_category">Selected quest · %1$s</string>
+    <string name="map_event_datetime">%1$s · %2$s</string>
+    <string name="map_filter_title">Show categories</string>
+    <string name="map_marker">%1$s: %2$s. Tap to preview.</string>
+    <string name="map_marker_selected">%1$s: %2$s. Selected.</string>
+    <string name="quest_log_coming_soon">Quest Log coming soon!</string>
+    <string name="profile_coming_soon">Adventurer Profile coming soon!</string>
 </resources>

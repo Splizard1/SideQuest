@@ -18,8 +18,7 @@
             android:background="@color/sage_green"
             android:src="@drawable/ic_quest_landscape"
             android:contentDescription="@string/quest_image_description"
-            android:padding="40dp"
-            android:scaleType="fitCenter" />
+            android:scaleType="centerCrop" />
 
         <LinearLayout
             style="@style/SideQuest.JournalPage"
