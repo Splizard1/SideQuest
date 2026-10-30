@@ -21,16 +21,6 @@
             app:title="@string/app_name"
             app:menu="@menu/top_bar_explore_menu" />
 
-        <!-- Subtitle -->
-        <TextView
-            style="@style/SideQuest.BodySecondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginTop="20dp"
-            android:text="@string/adventure_subtitle" />
-
         <!-- Section heading -->
         <TextView
             style="@style/SideQuest.SectionTitle"
@@ -42,6 +32,79 @@
             android:layout_marginBottom="12dp"
             android:text="@string/available_quests"
             android:textSize="24sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/categoryChipGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:singleLine="true"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:checkedChip="@id/filterAll">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterAll"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_all_quests" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterMusic"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_music" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterFood"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_food" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterOutdoors"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_outdoors" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterArts"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_arts" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterSports"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_sports" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/emptyQuestsMessage"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:gravity="center"
+            android:text="@string/no_quests_in_category"
+            android:visibility="gone"
+            android:accessibilityLiveRegion="polite" />
 
         <!-- Scrollable event list -->
         <androidx.recyclerview.widget.RecyclerView

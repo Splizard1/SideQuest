@@ -89,6 +89,10 @@ class QuestMapActivity : AppCompatActivity() {
             intent.putExtra("event_date", "Saturday, 24 October")
             intent.putExtra("event_location", "Bannau Brycheiniog")
             intent.putExtra("event_category", "Outdoors")
+            intent.putExtra("event_time", "9:00 AM – 1:00 PM")
+            intent.putExtra("event_cost", "Free entry")
+            intent.putExtra("event_start", java.util.GregorianCalendar(2026, 9, 24, 9, 0).timeInMillis)
+            intent.putExtra("event_end", java.util.GregorianCalendar(2026, 9, 24, 13, 0).timeInMillis)
             intent.putExtra(
                 "event_image",
                 R.drawable.ic_quest_landscape

@@ -33,4 +33,19 @@
     <string name="filter_outdoors">Outdoors</string>
     <string name="filter_food">Food</string>
     <string name="filter_music">Music</string>
+    <string name="filter_all_quests">All</string>
+    <string name="filter_arts">Arts</string>
+    <string name="filter_sports">Sports</string>
+    <string name="no_quests_in_category">No quests in this category yet. Try another category.</string>
+    <string name="view_location_on_map">View location on map</string>
+    <string name="entry_cost_label">Entry cost</string>
+    <string name="save_quest">Save Quest</string>
+    <string name="remove_saved_quest">Unsave Quest</string>
+    <string name="add_to_schedule">Add to Schedule</string>
+    <string name="time_unconfirmed">Time to be confirmed</string>
+    <string name="cost_unconfirmed">Entry cost to be confirmed</string>
+    <string name="quest_saved">Quest saved to your Quest Log</string>
+    <string name="quest_unsaved">Quest removed from your Quest Log</string>
+    <string name="no_map_app">No map app is installed to open this location.</string>
+    <string name="no_calendar_app">No calendar app is installed to add this quest.</string>
 </resources>
