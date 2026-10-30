@@ -78,7 +78,7 @@
     </style>
 
     <style name="SideQuest.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
-        <item name="android:background">@color/light_cream</item>
+        <item name="android:background">@drawable/bg_bottom_navigation</item>
         <item name="itemIconTint">@color/bottom_nav_item_color</item>
         <item name="itemTextColor">@color/bottom_nav_item_color</item>
         <item name="labelVisibilityMode">labeled</item>
