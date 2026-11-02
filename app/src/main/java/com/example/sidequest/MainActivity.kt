@@ -11,7 +11,6 @@ import android.content.Intent
 import android.view.View
 import android.widget.TextView
 import com.google.android.material.chip.ChipGroup
-import java.util.GregorianCalendar
 
 
 class MainActivity : AppCompatActivity() {
@@ -79,9 +78,7 @@ class MainActivity : AppCompatActivity() {
                 "Outdoors",
                 R.drawable.waterfall,
                 time = "9:00 AM – 1:00 PM",
-                entryCost = "Free entry",
-                startsAt = GregorianCalendar(2026, 9, 24, 9, 0).timeInMillis,
-                endsAt = GregorianCalendar(2026, 9, 24, 13, 0).timeInMillis
+                entryCost = "Free entry"
             ),
             Event(
                 2,
@@ -91,9 +88,7 @@ class MainActivity : AppCompatActivity() {
                 "Food",
                 R.drawable.food_festival,
                 time = "10:00 AM – 5:00 PM",
-                entryCost = "Free entry · Food purchased separately",
-                startsAt = GregorianCalendar(2026, 9, 25, 10, 0).timeInMillis,
-                endsAt = GregorianCalendar(2026, 9, 25, 17, 0).timeInMillis
+                entryCost = "Free entry · Food purchased separately"
             ),
             Event(
                 3,
@@ -103,9 +98,7 @@ class MainActivity : AppCompatActivity() {
                 "Music",
                 R.drawable.music_night,
                 time = "7:00 PM – 11:00 PM",
-                entryCost = "£10 per person",
-                startsAt = GregorianCalendar(2026, 9, 30, 19, 0).timeInMillis,
-                endsAt = GregorianCalendar(2026, 9, 30, 23, 0).timeInMillis
+                entryCost = "£10 per person"
             ),
             Event(
                 4,
@@ -115,9 +108,7 @@ class MainActivity : AppCompatActivity() {
                 "Food",
                 R.drawable.cheese,
                 time = "2:00 PM – 4:00 PM",
-                entryCost = "£5 per person",
-                startsAt = GregorianCalendar(2026, 10, 1, 14, 0).timeInMillis,
-                endsAt = GregorianCalendar(2026, 10, 1, 16, 0).timeInMillis
+                entryCost = "£5 per person"
             )
         )
 
@@ -163,8 +154,6 @@ class MainActivity : AppCompatActivity() {
                 intent.putExtra("event_id", event.id)
                 intent.putExtra("event_time", event.time)
                 intent.putExtra("event_cost", event.entryCost)
-                intent.putExtra("event_start", event.startsAt)
-                intent.putExtra("event_end", event.endsAt)
 
                 // Navigate to the new screen
                 startActivity(intent)

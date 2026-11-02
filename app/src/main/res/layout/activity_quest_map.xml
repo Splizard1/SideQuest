@@ -1,31 +1,217 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
-    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/mapToolbar" style="@style/SideQuest.Toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/quest_map" />
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/parchment">
-        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" app:srcCompat="@drawable/quest_map_placeholder" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
-            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <com.google.android.material.button.MaterialButton android:id="@+id/mapQuestMarker" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|start" android:layout_marginTop="24dp" android:text="@string/filter_outdoors" app:backgroundTint="@color/forest_green" app:icon="@drawable/ic_location_pin" app:cornerRadius="24dp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/mapFoodMarker" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/filter_food" app:backgroundTint="@color/map_food" app:icon="@drawable/ic_location_pin" app:cornerRadius="24dp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/mapMusicMarker" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_marginBottom="8dp" android:text="@string/filter_music" app:backgroundTint="@color/map_music" app:icon="@drawable/ic_location_pin" app:cornerRadius="24dp" />
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end" android:orientation="vertical">
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/mapFilterButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:contentDescription="@string/action_filter_markers" app:fabSize="mini" app:backgroundTint="@color/light_cream" app:tint="@color/forest_green" app:srcCompat="@drawable/ic_filter_markers" />
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/currentLocationButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:contentDescription="@string/demo_current_location" app:fabSize="mini" app:backgroundTint="@color/light_cream" app:tint="@color/forest_green" app:srcCompat="@drawable/ic_my_location" />
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <!-- Map screen title. -->
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/mapToolbar"
+        style="@style/SideQuest.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/quest_map" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/parchment">
+
+        <!-- Static map illustration behind the markers and preview -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/quest_map_placeholder" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <!-- Dummy category markers-->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mapQuestMarker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/filter_outdoors"
+                    app:backgroundTint="@color/forest_green"
+                    app:icon="@drawable/ic_location_pin"
+                    app:cornerRadius="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mapFoodMarker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/filter_food"
+                    app:backgroundTint="@color/map_food"
+                    app:icon="@drawable/ic_location_pin"
+                    app:cornerRadius="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mapMusicMarker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filter_music"
+                    app:backgroundTint="@color/map_music"
+                    app:icon="@drawable/ic_location_pin"
+                    app:cornerRadius="24dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:orientation="vertical">
+
+                    <!-- Floating category filter control. -->
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/mapFilterButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:contentDescription="@string/action_filter_markers"
+                        app:fabSize="mini"
+                        app:backgroundTint="@color/light_cream"
+                        app:tint="@color/forest_green"
+                        app:srcCompat="@drawable/ic_filter_markers" />
+
+                    <!-- location control-->
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/currentLocationButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:contentDescription="@string/demo_current_location"
+                        app:fabSize="mini"
+                        app:backgroundTint="@color/light_cream"
+                        app:tint="@color/forest_green"
+                        app:srcCompat="@drawable/ic_my_location" />
+
                 </LinearLayout>
+
             </FrameLayout>
-            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <com.google.android.material.card.MaterialCardView android:id="@+id/selectedEventCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_margin="4dp" app:cardCornerRadius="16dp" app:cardElevation="6dp" app:strokeColor="@color/antique_gold" app:strokeWidth="1dp">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_journal_page">
-                        <TextView android:id="@+id/mapEventCategory" style="@style/SideQuest.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/map_selected_outdoors" android:drawableStart="@drawable/ic_compass" android:drawablePadding="10dp" android:drawableTint="@color/forest_green" android:gravity="center_vertical" />
-                        <TextView android:id="@+id/mapEventTitle" style="@style/SideQuest.SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:accessibilityLiveRegion="polite" android:text="@string/example_quest_title" android:textSize="20sp" />
-                        <View style="@style/SideQuest.JournalDivider" />
-                        <TextView android:id="@+id/mapEventLocation" style="@style/SideQuest.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/example_quest_location" android:drawableStart="@drawable/ic_location_pin" android:drawablePadding="10dp" android:drawableTint="@color/forest_green" android:gravity="center_vertical" />
-                        <TextView android:id="@+id/mapEventDate" style="@style/SideQuest.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Saturday, 24 October · 9:00 AM – 1:00 PM" android:drawableStart="@drawable/ic_calendar" android:drawablePadding="10dp" android:drawableTint="@color/forest_green" android:gravity="center_vertical" />
-                        <com.google.android.material.button.MaterialButton android:id="@+id/mapViewQuestButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/view_quest" app:icon="@drawable/ic_arrow_forward" app:iconGravity="textEnd" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Floating parchment preview anchored at the bottom of its container. -->
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/selectedEventCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="6dp"
+                    app:strokeColor="@color/antique_gold"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:background="@drawable/bg_journal_page">
+
+                        <TextView
+                            android:id="@+id/mapEventCategory"
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/map_selected_outdoors"
+                            android:drawableStart="@drawable/ic_compass"
+                            android:drawablePadding="10dp"
+                            android:drawableTint="@color/forest_green"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/mapEventTitle"
+                            style="@style/SideQuest.SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:text="@string/example_quest_title"
+                            android:textSize="20sp" />
+
+                        <View
+                            style="@style/SideQuest.JournalDivider" />
+
+                        <TextView
+                            android:id="@+id/mapEventLocation"
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/example_quest_location"
+                            android:drawableStart="@drawable/ic_location_pin"
+                            android:drawablePadding="10dp"
+                            android:drawableTint="@color/forest_green"
+                            android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/mapEventDate"
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="Saturday, 24 October · 9:00 AM – 1:00 PM"
+                            android:drawableStart="@drawable/ic_calendar"
+                            android:drawablePadding="10dp"
+                            android:drawableTint="@color/forest_green"
+                            android:gravity="center_vertical" />
+
+                        <!-- Open details for the currently selected marker. -->
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mapViewQuestButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/view_quest"
+                            app:icon="@drawable/ic_arrow_forward"
+                            app:iconGravity="textEnd" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </FrameLayout>
+
         </LinearLayout>
+
     </FrameLayout>
-    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavigation" android:layout_width="match_parent" android:layout_height="wrap_content" app:menu="@menu/bottom_nav_menu" />
+
+    <!-- Shared navigation styling, separate to scrolling -->
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu" />
+
 </LinearLayout>

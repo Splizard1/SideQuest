@@ -1,16 +1,11 @@
 package com.example.sidequest
 
 import android.os.Bundle
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
-import android.provider.CalendarContract
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
-import com.google.android.material.snackbar.Snackbar
 
 class EventDetailsActivity : AppCompatActivity() {
 
@@ -31,9 +26,6 @@ class EventDetailsActivity : AppCompatActivity() {
 
         val backButton =
             findViewById<MaterialButton>(R.id.backButton)
-
-        val saveButton =
-            findViewById<MaterialButton>(R.id.saveQuestButton)
 
         // Read the selected quest information.
         val eventTitle =
@@ -73,68 +65,7 @@ class EventDetailsActivity : AppCompatActivity() {
             finish()
         }
 
-        // Persist saved quests locally, including enough information for a future Quest Log.
-        val preferences = getSharedPreferences("saved_quests", MODE_PRIVATE)
-        val questKey = "quest_${eventTitle}_${eventLocation}"
-        fun updateSaveButton() {
-            saveButton.setText(
-                if (preferences.contains(questKey)) R.string.remove_saved_quest else R.string.save_quest
-            )
-        }
-        updateSaveButton()
-        saveButton.setOnClickListener { view ->
-            val alreadySaved = preferences.contains(questKey)
-            if (alreadySaved) {
-                preferences.edit().remove(questKey).apply()
-            } else {
-                val savedQuest = org.json.JSONObject().apply {
-                    put("title", eventTitle)
-                    put("location", eventLocation)
-                    put("date", eventDate)
-                    put("time", eventTime)
-                    put("category", eventCategory)
-                    put("image", eventImage)
-                    put("cost", findViewById<TextView>(R.id.detailEntryCost).text.toString())
-                    put("startsAt", intent.getLongExtra("event_start", 0L))
-                    put("endsAt", intent.getLongExtra("event_end", 0L))
-                }
-                preferences.edit().putString(questKey, savedQuest.toString()).apply()
-            }
-            updateSaveButton()
-            Snackbar.make(view,
-                if (alreadySaved) R.string.quest_unsaved else R.string.quest_saved,
-                Snackbar.LENGTH_SHORT).show()
-        }
-
-        findViewById<MaterialButton>(R.id.viewLocationButton).setOnClickListener { view ->
-            val mapIntent = Intent(Intent.ACTION_VIEW,
-                Uri.parse("geo:0,0?q=${Uri.encode(eventLocation)}"))
-            try {
-                startActivity(mapIntent)
-            } catch (_: ActivityNotFoundException) {
-                Snackbar.make(view, R.string.no_map_app, Snackbar.LENGTH_SHORT).show()
-            }
-        }
-
-        findViewById<MaterialButton>(R.id.addToScheduleButton).setOnClickListener { view ->
-            // Let the user review and confirm the event in their calendar app.
-            val calendarIntent = Intent(Intent.ACTION_INSERT).apply {
-                data = CalendarContract.Events.CONTENT_URI
-                putExtra(CalendarContract.Events.TITLE, eventTitle)
-                putExtra(CalendarContract.Events.EVENT_LOCATION, eventLocation)
-                putExtra(CalendarContract.Events.DESCRIPTION, "$eventDate · $eventTime\n${description.text}")
-                val start = intent.getLongExtra("event_start", 0L)
-                val end = intent.getLongExtra("event_end", 0L)
-                if (start > 0L && end > start) {
-                    putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, start)
-                    putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end)
-                }
-            }
-            try {
-                startActivity(calendarIntent)
-            } catch (_: ActivityNotFoundException) {
-                Snackbar.make(view, R.string.no_calendar_app, Snackbar.LENGTH_SHORT).show()
-            }
-        }
+        // Save, schedule and external map buttons are visual placeholders.
+        // Their behaviour will be implemented in the Kotlin development stage.
     }
 }

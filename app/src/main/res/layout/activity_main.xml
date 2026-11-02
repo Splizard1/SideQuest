@@ -1,21 +1,157 @@
-<?xml version='1.0' encoding='utf-8'?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true" tools:background="@color/parchment">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/exploreToolbar" style="@style/SideQuest.Toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/app_name" app:menu="@menu/top_bar_explore_menu" />
-        <TextView style="@style/SideQuest.SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="16dp" android:layout_marginBottom="4dp" android:text="@string/available_quests" android:textSize="24sp" android:drawableStart="@drawable/ic_compass" android:drawablePadding="10dp" android:drawableTint="@color/forest_green" android:gravity="center_vertical" />
-        <View style="@style/SideQuest.JournalDivider" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" />
-        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:fillViewport="true" android:scrollbars="none">
-            <com.google.android.material.chip.ChipGroup android:id="@+id/categoryChipGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@id/filterAll">
-                <com.google.android.material.chip.Chip android:id="@+id/filterAll" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_all_quests" app:chipIcon="@drawable/ic_compass" />
-                <com.google.android.material.chip.Chip android:id="@+id/filterMusic" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_music" app:chipIcon="@drawable/ic_music" />
-                <com.google.android.material.chip.Chip android:id="@+id/filterFood" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_food" app:chipIcon="@drawable/ic_food" />
-                <com.google.android.material.chip.Chip android:id="@+id/filterOutdoors" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_outdoors" app:chipIcon="@drawable/ic_mountain" />
-                <com.google.android.material.chip.Chip android:id="@+id/filterArts" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_arts" app:chipIcon="@drawable/ic_arts" />
-                <com.google.android.material.chip.Chip android:id="@+id/filterSports" style="@style/SideQuest.FilterChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_sports" app:chipIcon="@drawable/ic_sports" />
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:background="@color/parchment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- App title and Explore menu actions. -->
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/exploreToolbar"
+            style="@style/SideQuest.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/app_name"
+            app:menu="@menu/top_bar_explore_menu" />
+
+        <!-- Quest Board heading with compass and divider. -->
+
+        <TextView
+            style="@style/SideQuest.SectionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp"
+            android:text="@string/available_quests"
+            android:textSize="24sp"
+            android:drawableStart="@drawable/ic_compass"
+            android:drawablePadding="10dp"
+            android:drawableTint="@color/forest_green"
+            android:gravity="center_vertical" />
+
+        <View
+            style="@style/SideQuest.JournalDivider"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <!-- Single-selection categories; the parent scrolls horizontally. -->
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/categoryChipGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:singleLine="true"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:checkedChip="@id/filterAll">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterAll"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_all_quests"
+                    app:chipIcon="@drawable/ic_compass" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterMusic"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_music"
+                    app:chipIcon="@drawable/ic_music" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterFood"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_food"
+                    app:chipIcon="@drawable/ic_food" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterOutdoors"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_outdoors"
+                    app:chipIcon="@drawable/ic_mountain" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterArts"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_arts"
+                    app:chipIcon="@drawable/ic_arts" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filterSports"
+                    style="@style/SideQuest.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_sports"
+                    app:chipIcon="@drawable/ic_sports" />
+
             </com.google.android.material.chip.ChipGroup>
+
         </HorizontalScrollView>
-        <TextView android:id="@+id/emptyQuestsMessage" style="@style/SideQuest.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="@string/no_quests_in_category" android:visibility="gone" android:accessibilityLiveRegion="polite" />
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/questRecyclerView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_weight="1" android:clipToPadding="false" tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:listitem="@layout/item_quest" tools:itemCount="3" />
-        <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavigation" android:layout_width="match_parent" android:layout_height="wrap_content" app:menu="@menu/bottom_nav_menu" />
+
+        <!-- Shown when the selected category has no events. -->
+
+        <TextView
+            android:id="@+id/emptyQuestsMessage"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:gravity="center"
+            android:text="@string/no_quests_in_category"
+            android:visibility="gone"
+            android:accessibilityLiveRegion="polite" />
+
+        <!-- A weighted height fills the remaining space above navigation. -->
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/questRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_quest"
+            tools:itemCount="3" />
+
+        <!-- Shared navigation styling, stays outside the scrolling content. -->
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:menu="@menu/bottom_nav_menu" />
+
     </LinearLayout>
+
 </FrameLayout>

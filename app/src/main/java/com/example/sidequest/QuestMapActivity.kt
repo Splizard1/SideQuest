@@ -10,24 +10,17 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
-import java.util.GregorianCalendar
 
 class QuestMapActivity : AppCompatActivity() {
     // Illustrative events, not geographic map data.
     private val events = listOf(
         Event(1, "Waterfall Adventure", "Saturday, 24 October", "Bannau Brycheiniog",
-            "Outdoors", R.drawable.waterfall, "9:00 AM – 1:00 PM", "Free entry",
-            GregorianCalendar(2026, 9, 24, 9, 0).timeInMillis,
-            GregorianCalendar(2026, 9, 24, 13, 0).timeInMillis),
+            "Outdoors", R.drawable.waterfall, "9:00 AM – 1:00 PM", "Free entry"),
         Event(2, "Swansea Food Festival", "Sunday, 25 October", "Swansea City Centre",
             "Food", R.drawable.food_festival, "10:00 AM – 5:00 PM",
-            "Free entry · Food purchased separately",
-            GregorianCalendar(2026, 9, 25, 10, 0).timeInMillis,
-            GregorianCalendar(2026, 9, 25, 17, 0).timeInMillis),
+            "Free entry · Food purchased separately"),
         Event(3, "Live Music Night", "Friday, 30 October", "Swansea Marina",
-            "Music", R.drawable.music_night, "7:00 PM – 11:00 PM", "£10 per person",
-            GregorianCalendar(2026, 9, 30, 19, 0).timeInMillis,
-            GregorianCalendar(2026, 9, 30, 23, 0).timeInMillis)
+            "Music", R.drawable.music_night, "7:00 PM – 11:00 PM", "£10 per person")
     )
     private var selectedIndex = 0
     private var categoryFilter = 0
@@ -104,8 +97,6 @@ class QuestMapActivity : AppCompatActivity() {
                 putExtra("event_image", event.imageResId)
                 putExtra("event_time", event.time)
                 putExtra("event_cost", event.entryCost)
-                putExtra("event_start", event.startsAt)
-                putExtra("event_end", event.endsAt)
             })
         }
 
