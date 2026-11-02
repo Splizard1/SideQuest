@@ -12,7 +12,7 @@
         android:icon="@drawable/ic_filter_markers"
         android:title="@string/action_filter_markers"
         app:showAsAction="ifRoom">
-        <!-- Preview options: changing map markers will need a selection listener. -->
+        <!-- Preview options -->
         <menu>
             <item
                 android:id="@+id/filter_all_markers"

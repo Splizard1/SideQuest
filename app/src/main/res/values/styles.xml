@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Shared font for headings, including AppCompat support on API 24–25. -->
+    <!-- Shared font for headings -->
     <style name="SideQuest.Heading" parent="@android:style/Widget.TextView">
         <item name="android:fontFamily">@font/cinzel_regular</item>
         <item name="fontFamily">@font/cinzel_regular</item>
