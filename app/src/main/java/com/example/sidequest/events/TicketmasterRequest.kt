@@ -1,4 +1,6 @@
-package com.example.sidequest
+package com.example.sidequest.events
+
+import com.example.sidequest.location.EventSearchSettings
 
 import java.net.URLEncoder
 import java.text.SimpleDateFormat

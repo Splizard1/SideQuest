@@ -1,4 +1,4 @@
-package com.example.sidequest
+package com.example.sidequest.events
 
 import com.google.gson.JsonObject
 import java.text.NumberFormat

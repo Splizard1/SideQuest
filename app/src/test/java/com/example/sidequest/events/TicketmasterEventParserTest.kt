@@ -1,4 +1,4 @@
-package com.example.sidequest
+package com.example.sidequest.events
 
 import com.google.gson.JsonParser
 import org.junit.Assert.*

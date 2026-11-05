@@ -1,5 +1,13 @@
 
-package com.example.sidequest
+package com.example.sidequest.explore
+
+import com.example.sidequest.R
+import com.example.sidequest.auth.LoginActivity
+import com.example.sidequest.events.Event
+import com.example.sidequest.events.TicketmasterPreviewViewModel
+import com.example.sidequest.location.SearchLocationController
+import com.example.sidequest.map.QuestMapActivity
+import com.example.sidequest.navigation.eventDetailsIntent
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -109,8 +117,7 @@ class MainActivity : AppCompatActivity() {
         fun showEvents() {
             val filtered = events.filter { selectedCategory.isEmpty() || it.category == selectedCategory }
             adapter.submitList(filtered) {
-                // ListAdapter applies changes asynchronously. Add the footer only after the cards,
-                // otherwise it can briefly become the only row and anchor the list at the bottom.
+                // ListAdapter applies changes asynchronously.
                 model.preview.value?.let { loadMoreFooter.update(it) }
             }
             empty.setText(R.string.loaded_category_empty)

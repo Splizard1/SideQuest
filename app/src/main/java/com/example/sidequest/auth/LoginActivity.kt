@@ -1,4 +1,7 @@
-package com.example.sidequest
+package com.example.sidequest.auth
+
+import com.example.sidequest.R
+import com.example.sidequest.explore.MainActivity
 
 import android.os.Bundle
 import android.content.Intent

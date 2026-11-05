@@ -1,5 +1,8 @@
 
-package com.example.sidequest
+package com.example.sidequest.explore
+
+import com.example.sidequest.R
+import com.example.sidequest.events.Event
 
 import android.view.LayoutInflater
 import android.view.View
@@ -86,6 +89,4 @@ class QuestAdapter(
             onQuestClick(event)
         }
     }
-
-    // ListAdapter calculates the item count and updates the RecyclerView automatically.
 }

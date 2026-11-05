@@ -1,4 +1,6 @@
-package com.example.sidequest
+package com.example.sidequest.auth
+
+import com.example.sidequest.R
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

@@ -1,4 +1,7 @@
-package com.example.sidequest
+package com.example.sidequest.location
+
+import com.example.sidequest.R
+import com.example.sidequest.events.TicketmasterPreviewViewModel
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -25,7 +28,6 @@ import java.util.concurrent.Executors
 
 /**
  * Reusable location controls for Explore and Map.
- * Requests one approximate location only on a tap; never tracks the user in the background.
  */
 class SearchLocationController(
     private val activity: AppCompatActivity,

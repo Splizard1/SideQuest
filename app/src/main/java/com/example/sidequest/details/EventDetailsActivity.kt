@@ -1,4 +1,6 @@
-package com.example.sidequest
+package com.example.sidequest.details
+
+import com.example.sidequest.R
 
 import android.os.Bundle
 import android.widget.ImageView

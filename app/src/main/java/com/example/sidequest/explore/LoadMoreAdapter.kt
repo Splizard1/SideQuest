@@ -1,11 +1,14 @@
-package com.example.sidequest
+package com.example.sidequest.explore
+
+import com.example.sidequest.R
+import com.example.sidequest.events.TicketmasterPreview
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 
-/** An optional final row, displayed only after the quest cards. */
+/** An optional final row, displayed after the quest cards. */
 class LoadMoreAdapter(private val onLoadMore: () -> Unit) :
     RecyclerView.Adapter<LoadMoreAdapter.Holder>() {
     private var state = TicketmasterPreview()

@@ -7,7 +7,7 @@
     android:background="@color/parchment"
     android:fillViewport="true"
     android:fitsSystemWindows="true"
-    tools:context=".LoginActivity">
+    tools:context=".auth.LoginActivity">
 
     <!-- Scrollable journal page accommodates the keyboard and larger text. -->
     <LinearLayout

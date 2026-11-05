@@ -1,4 +1,7 @@
-package com.example.sidequest
+package com.example.sidequest.navigation
+
+import com.example.sidequest.details.EventDetailsActivity
+import com.example.sidequest.events.Event
 
 import android.content.Context
 import android.content.Intent

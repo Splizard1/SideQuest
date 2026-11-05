@@ -1,6 +1,7 @@
-package com.example.sidequest
+package com.example.sidequest.location
 
 import android.content.Context
+import androidx.core.content.edit
 
 /** Explore and Map share the same chosen search area, including after an app restart. */
 object EventSearchPreferences {
@@ -17,11 +18,11 @@ object EventSearchPreferences {
     }
 
     fun write(context: Context, settings: EventSearchSettings) {
-        context.getSharedPreferences("event_search", Context.MODE_PRIVATE).edit()
-            .putString("name", settings.locationName)
-            .putString("latitude", settings.latitude.toString())
-            .putString("longitude", settings.longitude.toString())
-            .putInt("radius", settings.radiusMiles)
-            .apply()
+        context.getSharedPreferences("event_search", Context.MODE_PRIVATE).edit {
+            putString("name", settings.locationName)
+                .putString("latitude", settings.latitude.toString())
+                .putString("longitude", settings.longitude.toString())
+                .putInt("radius", settings.radiusMiles)
+        }
     }
 }

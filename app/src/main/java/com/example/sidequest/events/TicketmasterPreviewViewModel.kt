@@ -1,4 +1,9 @@
-package com.example.sidequest
+package com.example.sidequest.events
+
+import com.example.sidequest.BuildConfig
+import com.example.sidequest.R
+import com.example.sidequest.location.EventSearchPreferences
+import com.example.sidequest.location.EventSearchSettings
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -22,7 +27,7 @@ data class TicketmasterPreview(
     val hasMore: Boolean get() = page >= 0 && page + 1 < minOf(totalPages, 50)
 }
 
-/** Ion requests stay alive across rotation; a changed search starts again at page zero. */
+/** Ion requests stay alive across rotation, a changed search starts again at page zero. */
 class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(application) {
     var settings = EventSearchPreferences.read(application)
         private set

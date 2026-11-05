@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SideQuest">
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -25,15 +25,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
+            android:name=".explore.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".EventDetailsActivity"
+            android:name=".details.EventDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".QuestMapActivity"
+            android:name=".map.QuestMapActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

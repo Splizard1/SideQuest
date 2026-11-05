@@ -1,4 +1,6 @@
-package com.example.sidequest
+package com.example.sidequest.events
+
+import com.example.sidequest.R
 
 data class Event(
     val id: String,

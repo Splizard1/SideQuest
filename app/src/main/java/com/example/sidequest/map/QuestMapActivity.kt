@@ -1,4 +1,10 @@
-package com.example.sidequest
+package com.example.sidequest.map
+
+import com.example.sidequest.R
+import com.example.sidequest.events.Event
+import com.example.sidequest.events.TicketmasterPreviewViewModel
+import com.example.sidequest.location.SearchLocationController
+import com.example.sidequest.navigation.eventDetailsIntent
 
 import android.content.Intent
 import android.os.Bundle
@@ -13,7 +19,6 @@ import com.google.android.material.snackbar.Snackbar
 
 class QuestMapActivity : AppCompatActivity() {
     private lateinit var eventModel: TicketmasterPreviewViewModel
-    // The backdrop remains illustrative; these buttons preview real results, not coordinates.
     private var events: List<Event> = emptyList()
     private var visibleEvents: List<Event> = emptyList()
     private var categories: List<String> = listOf("")

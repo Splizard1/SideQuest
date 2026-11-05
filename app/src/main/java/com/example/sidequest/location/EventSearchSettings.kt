@@ -1,4 +1,4 @@
-package com.example.sidequest
+package com.example.sidequest.location
 
 /**
  * The area we want Ticketmaster to search.
