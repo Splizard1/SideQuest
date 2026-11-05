@@ -1,12 +1,14 @@
 package com.example.sidequest
 
 data class Event(
-    val id: Int,
+    val id: String,
     val title: String,
     val date: String,
     val location: String,
     val category: String,
-    val imageResId: Int,
+    val imageResId: Int = R.drawable.ic_quest_landscape,
     val time: String = "Time to be confirmed",
-    val entryCost: String = "Entry cost to be confirmed"
+    val entryCost: String = "Entry cost to be confirmed",
+    val imageUrl: String? = null,
+    val description: String = "No further description is available."
 )

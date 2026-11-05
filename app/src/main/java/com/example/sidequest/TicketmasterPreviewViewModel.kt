@@ -12,11 +12,11 @@ import com.koushikdutta.ion.Response
 data class TicketmasterPreview(
     val loading: Boolean = false,
     val totalEvents: Int = 0,
-    val sampleTitles: List<String> = emptyList(),
+    val events: List<Event> = emptyList(),
     val error: Int? = null
 )
 
-/** First integration step: fetch a page and show a small preview, before replacing the cards. */
+/** Fetches one page of real events with Ion and keeps it available across rotation. */
 class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(application) {
     val settings = EventSearchSettings()
     // Application context avoids retaining a particular Activity during rotation.
@@ -72,13 +72,9 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
     private fun parsePreview(json: JsonObject): TicketmasterPreview {
         return try {
             // No results may mean _embedded is absent, rather than an empty events array.
-            val events = json.getAsJsonObject("_embedded")?.getAsJsonArray("events")
-            val titles = events?.take(3)?.mapNotNull {
-                it.asJsonObject.get("name")?.asString?.takeIf(String::isNotBlank)
-            }.orEmpty()
             TicketmasterPreview(
                 totalEvents = json.getAsJsonObject("page")?.get("totalElements")?.asInt ?: 0,
-                sampleTitles = titles
+                events = TicketmasterEventParser.parse(json)
             )
         } catch (_: RuntimeException) {
             TicketmasterPreview(error = R.string.ticketmaster_invalid_response)

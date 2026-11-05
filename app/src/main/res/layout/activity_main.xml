@@ -42,7 +42,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp" />
 
-        <!-- API connection preview. The quest cards below still use sample data in this step. -->
+        <!-- Live search summary, loading feedback and retry action. -->
         <TextView
             android:id="@+id/ticketmasterPreview"
             style="@style/SideQuest.BodySecondary"

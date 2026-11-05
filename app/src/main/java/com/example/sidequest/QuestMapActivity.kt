@@ -12,16 +12,10 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 
 class QuestMapActivity : AppCompatActivity() {
-    // Illustrative events, not geographic map data.
-    private val events = listOf(
-        Event(1, "Waterfall Adventure", "Saturday, 24 October", "Bannau Brycheiniog",
-            "Outdoors", R.drawable.waterfall, "9:00 AM – 1:00 PM", "Free entry"),
-        Event(2, "Swansea Food Festival", "Sunday, 25 October", "Swansea City Centre",
-            "Food", R.drawable.food_festival, "10:00 AM – 5:00 PM",
-            "Free entry · Food purchased separately"),
-        Event(3, "Live Music Night", "Friday, 30 October", "Swansea Marina",
-            "Music", R.drawable.music_night, "7:00 PM – 11:00 PM", "£10 per person")
-    )
+    // The backdrop remains illustrative; these buttons preview real results, not coordinates.
+    private var events: List<Event> = emptyList()
+    private var visibleEvents: List<Event> = emptyList()
+    private var categories: List<String> = listOf("")
     private var selectedIndex = 0
     private var categoryFilter = 0
 
@@ -33,71 +27,78 @@ class QuestMapActivity : AppCompatActivity() {
         val markerIds = listOf(R.id.mapQuestMarker, R.id.mapFoodMarker, R.id.mapMusicMarker)
         val markers = markerIds.map { findViewById<MaterialButton>(it) }
 
+
         fun updatePreview() {
-            val event = events[selectedIndex]
+            val event = visibleEvents.getOrNull(selectedIndex)
+            findViewById<View>(R.id.selectedEventCard).visibility =
+                if (event == null) View.GONE else View.VISIBLE
+            findViewById<TextView>(R.id.mapEventTitle).text = event?.title.orEmpty()
             findViewById<TextView>(R.id.mapEventCategory).text =
-                getString(R.string.map_selected_category, event.category)
-            findViewById<TextView>(R.id.mapEventTitle).text = event.title
-            findViewById<TextView>(R.id.mapEventLocation).text = event.location
+                event?.let { getString(R.string.map_selected_category, it.category) }.orEmpty()
+            findViewById<TextView>(R.id.mapEventLocation).text = event?.location.orEmpty()
             findViewById<TextView>(R.id.mapEventDate).text =
-                getString(R.string.map_event_datetime, event.date, event.time)
+                event?.let { getString(R.string.map_event_datetime, it.date, it.time) }.orEmpty()
             markers.forEachIndexed { index, marker ->
-                // Keep labels visible so colour is never the only category cue.
+                val markerEvent = visibleEvents.getOrNull(index)
+                marker.visibility = if (markerEvent == null) View.GONE else View.VISIBLE
+                marker.text = markerEvent?.category.orEmpty()
                 marker.alpha = if (index == selectedIndex) 1f else 0.75f
-                marker.contentDescription = getString(
-                    if (index == selectedIndex) R.string.map_marker_selected else R.string.map_marker,
-                    events[index].category, events[index].title)
+                marker.contentDescription = markerEvent?.let {
+                    getString(if (index == selectedIndex) R.string.map_marker_selected
+                        else R.string.map_marker, it.category, it.title)
+                }
             }
         }
-
         fun applyFilter() {
-            markers.forEachIndexed { index, marker ->
-                marker.visibility = if (categoryFilter == 0 || categoryFilter == index + 1)
-                    View.VISIBLE else View.GONE
-            }
-            if (categoryFilter != 0) selectedIndex = categoryFilter - 1
+            val category = categories.getOrElse(categoryFilter) { "" }
+            // Only three schematic marker slots exist in the current placeholder design.
+            visibleEvents = events.filter { category.isEmpty() || it.category == category }.take(3)
+            selectedIndex = selectedIndex.coerceIn(0, (visibleEvents.size - 1).coerceAtLeast(0))
             updatePreview()
         }
-
         markers.forEachIndexed { index, marker ->
             marker.setOnClickListener {
                 selectedIndex = index
                 updatePreview()
             }
         }
-        applyFilter()
-
         findViewById<FloatingActionButton>(R.id.mapFilterButton).setOnClickListener {
-            val options = arrayOf(getString(R.string.filter_all_markers),
-                getString(R.string.filter_outdoors), getString(R.string.filter_food),
-                getString(R.string.filter_music))
+            val options = categories.map {
+                it.ifEmpty { getString(R.string.filter_all_markers) }
+            }.toTypedArray()
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.map_filter_title)
-                .setSingleChoiceItems(options, categoryFilter) { dialog, which ->
+                .setSingleChoiceItems(options, categoryFilter.coerceIn(options.indices)) { dialog, which ->
                     categoryFilter = which
+                    selectedIndex = 0
                     applyFilter()
                     dialog.dismiss()
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
         }
+        val model = androidx.lifecycle.ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        model.preview.observe(this) { result ->
+            events = result.events
+            categories = listOf("") + events.map { it.category }.distinct().sorted()
+            categoryFilter = categoryFilter.coerceIn(categories.indices)
+            applyFilter()
+            if (result.error != null) {
+                Snackbar.make(findViewById(R.id.mapToolbar), result.error, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.ticketmaster_retry) { model.load(retry = true) }.show()
+            }
+        }
+        updatePreview()
+        model.load()
 
         findViewById<FloatingActionButton>(R.id.currentLocationButton).setOnClickListener {
             Snackbar.make(it, R.string.demo_location_message, Snackbar.LENGTH_LONG).show()
         }
 
         findViewById<MaterialButton>(R.id.mapViewQuestButton).setOnClickListener {
-            val event = events[selectedIndex]
-            startActivity(Intent(this, EventDetailsActivity::class.java).apply {
-                putExtra("event_id", event.id)
-                putExtra("event_title", event.title)
-                putExtra("event_date", event.date)
-                putExtra("event_location", event.location)
-                putExtra("event_category", event.category)
-                putExtra("event_image", event.imageResId)
-                putExtra("event_time", event.time)
-                putExtra("event_cost", event.entryCost)
-            })
+            visibleEvents.getOrNull(selectedIndex)?.let {
+                startActivity(eventDetailsIntent(this, it))
+            }
         }
 
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)

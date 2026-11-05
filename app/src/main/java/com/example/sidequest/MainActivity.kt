@@ -23,25 +23,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Preview the real API response separately from the existing dummy event cards.
-        val eventPreviewModel = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
-        val eventPreview = findViewById<TextView>(R.id.ticketmasterPreview)
-        val retrySearch = findViewById<MaterialButton>(R.id.retryTicketmasterButton)
-        eventPreviewModel.preview.observe(this) { result ->
-            val settings = eventPreviewModel.settings
-            eventPreview.text = when {
-                result.loading -> getString(R.string.ticketmaster_loading)
-                result.error != null -> getString(result.error)
-                result.totalEvents == 0 -> getString(
-                    R.string.ticketmaster_empty, settings.radiusMiles, settings.locationName)
-                else -> getString(R.string.ticketmaster_preview, result.totalEvents,
-                    settings.radiusMiles, settings.locationName, result.sampleTitles.joinToString("\n"))
-            }
-            retrySearch.visibility = if (result.error != null) View.VISIBLE else View.GONE
-        }
-        retrySearch.setOnClickListener { eventPreviewModel.load(retry = true) }
-        eventPreviewModel.load()
-
         // The toolbar's overflow menu includes Sign out, defined in top_bar_explore_menu.xml.
         findViewById<MaterialToolbar>(R.id.exploreToolbar).setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_sign_out) {
@@ -101,106 +82,77 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        // Create some example events
-        val events = listOf(
-            Event(
-                1,
-                "Waterfall Adventure",
-                "Saturday, 24 October",
-                "Bannau Brycheiniog",
-                "Outdoors",
-                R.drawable.waterfall,
-                time = "9:00 AM – 1:00 PM",
-                entryCost = "Free entry"
-            ),
-            Event(
-                2,
-                "Swansea Food Festival",
-                "Sunday, 25 October",
-                "Swansea City Centre",
-                "Food",
-                R.drawable.food_festival,
-                time = "10:00 AM – 5:00 PM",
-                entryCost = "Free entry · Food purchased separately"
-            ),
-            Event(
-                3,
-                "Live Music Night",
-                "Friday, 30 October",
-                "Swansea Marina",
-                "Music",
-                R.drawable.music_night,
-                time = "7:00 PM – 11:00 PM",
-                entryCost = "£10 per person"
-            ),
-            Event(
-                4,
-                "Cheese Eating Competition",
-                "Sunday, November 1st",
-                "Scott's House",
-                "Food",
-                R.drawable.cheese,
-                time = "2:00 PM – 4:00 PM",
-                entryCost = "£5 per person"
-            )
-        )
 
+        // The API result is the only event source. No sample events are mixed into the list.
+        val model = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        val recyclerView = findViewById<RecyclerView>(R.id.questRecyclerView)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        val chips = findViewById<ChipGroup>(R.id.categoryChipGroup)
+        val summary = findViewById<TextView>(R.id.ticketmasterPreview)
+        val retry = findViewById<MaterialButton>(R.id.retryTicketmasterButton)
+        val empty = findViewById<TextView>(R.id.emptyQuestsMessage)
+        var selectedCategory = savedInstanceState?.getString("category_name").orEmpty()
+        var events: List<Event> = emptyList()
+        var changingChips = false
 
-        // Find the RecyclerView
-        val recyclerView =
-            findViewById<RecyclerView>(
-                R.id.questRecyclerView
-            )
-
-        // Control how the items are arranged
-        recyclerView.layoutManager =
-            LinearLayoutManager(this)
-
-
-        fun showCategory(checkedId: Int) {
-            val category = when (checkedId) {
-                R.id.filterMusic -> "Music"
-                R.id.filterFood -> "Food"
-                R.id.filterOutdoors -> "Outdoors"
-                R.id.filterArts -> "Arts"
-                R.id.filterSports -> "Sports"
-                else -> null
+        fun showEvents() {
+            val filtered = events.filter { selectedCategory.isEmpty() || it.category == selectedCategory }
+            recyclerView.adapter = QuestAdapter(filtered) { event ->
+                startActivity(eventDetailsIntent(this, event))
             }
-            val filteredEvents = events.filter { category == null || it.category == category }
-            findViewById<TextView>(R.id.emptyQuestsMessage).visibility =
-                if (filteredEvents.isEmpty()) View.VISIBLE else View.GONE
-
-            recyclerView.adapter = QuestAdapter(filteredEvents) { event ->
-
-                // Create an Intent to open EventDetailsActivity
-                val intent = Intent(
-                    this,
-                    EventDetailsActivity::class.java
-                )
-
-                // Attach the selected event's information
-                intent.putExtra("event_title", event.title)
-                intent.putExtra("event_date", event.date)
-                intent.putExtra("event_location", event.location)
-                intent.putExtra("event_category", event.category)
-                intent.putExtra("event_image", event.imageResId)
-                intent.putExtra("event_id", event.id)
-                intent.putExtra("event_time", event.time)
-                intent.putExtra("event_cost", event.entryCost)
-
-                // Navigate to the new screen
-                startActivity(intent)
-            }
+            empty.visibility = if (filtered.isEmpty() && events.isNotEmpty()) View.VISIBLE else View.GONE
         }
 
-        val categoryChips = findViewById<ChipGroup>(R.id.categoryChipGroup)
-        val selectedCategory = savedInstanceState?.getInt("selected_category") ?: R.id.filterAll
-        categoryChips.check(selectedCategory)
-        showCategory(selectedCategory)
-        categoryChips.setOnCheckedStateChangeListener { _, checkedIds ->
-            showCategory(checkedIds.firstOrNull() ?: R.id.filterAll)
+        fun updateCategories() {
+            // Build chips from the API categories instead of inventing Food/Outdoors matches.
+            changingChips = true
+            chips.removeAllViews()
+            val categories = listOf("") + events.map { it.category }.distinct().sorted()
+            if (selectedCategory !in categories) selectedCategory = ""
+            categories.forEach { category ->
+                val chip = (layoutInflater.inflate(R.layout.item_category_filter, chips, false)
+                    as com.google.android.material.chip.Chip).apply {
+                    id = View.generateViewId()
+                    tag = category
+                    text = if (category.isEmpty()) getString(R.string.filter_all_quests) else category
+                    isCheckable = true
+                    chipIcon = androidx.appcompat.content.res.AppCompatResources.getDrawable(
+                        this@MainActivity, when (category) {
+                            "Music" -> R.drawable.ic_music
+                            "Sports" -> R.drawable.ic_sports
+                            "Arts & Theatre" -> R.drawable.ic_arts
+                            else -> R.drawable.ic_compass
+                        })
+                }
+                chips.addView(chip)
+                if (category == selectedCategory) chips.check(chip.id)
+            }
+            changingChips = false
         }
-
+        chips.setOnCheckedStateChangeListener { group, ids ->
+            if (!changingChips) {
+                selectedCategory = ids.firstOrNull()?.let {
+                    group.findViewById<View>(it)?.tag as? String
+                }.orEmpty()
+                showEvents()
+            }
+        }
+        model.preview.observe(this) { result ->
+            events = result.events
+            summary.text = when {
+                result.loading -> getString(R.string.ticketmaster_loading)
+                result.error != null -> getString(result.error)
+                events.isEmpty() -> getString(R.string.ticketmaster_empty,
+                    model.settings.radiusMiles, model.settings.locationName)
+                else -> getString(R.string.ticketmaster_results, events.size, result.totalEvents,
+                    model.settings.radiusMiles, model.settings.locationName)
+            }
+            retry.visibility = if (result.error != null) View.VISIBLE else View.GONE
+            updateCategories()
+            showEvents()
+        }
+        retry.setOnClickListener { model.load(retry = true) }
+        model.load()
     }
 
     override fun onStart() {
@@ -218,7 +170,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("selected_category", findViewById<ChipGroup>(R.id.categoryChipGroup).checkedChipId)
+        val group = findViewById<ChipGroup>(R.id.categoryChipGroup)
+        outState.putString("category_name",
+            group.findViewById<View>(group.checkedChipId)?.tag as? String)
         super.onSaveInstanceState(outState)
     }
 }

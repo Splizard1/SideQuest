@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+import com.koushikdutta.ion.Ion
 
 class EventDetailsActivity : AppCompatActivity() {
 
@@ -50,15 +51,17 @@ class EventDetailsActivity : AppCompatActivity() {
         date.text = eventDate
         location.text = eventLocation
         category.text = eventCategory
-        image.setImageResource(eventImage)
+        Ion.with(image)
+            .placeholder(eventImage)
+            .error(eventImage)
+            .load(intent.getStringExtra("event_image_url"))
         val eventTime = intent.getStringExtra("event_time") ?: getString(R.string.time_unconfirmed)
         findViewById<TextView>(R.id.detailTime).text = eventTime
         findViewById<TextView>(R.id.detailEntryCost).text =
             intent.getStringExtra("event_cost") ?: getString(R.string.cost_unconfirmed)
 
-        description.text =
-            "Discover ${eventTitle.lowercase()} and enjoy " +
-                    "a new experience in $eventLocation."
+        description.text = intent.getStringExtra("event_description")
+            ?: getString(R.string.event_description_unavailable)
 
         // Return to the previous screen
         backButton.setOnClickListener {

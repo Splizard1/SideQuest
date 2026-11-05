@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+import com.koushikdutta.ion.Ion
 
 class QuestAdapter(
     private val events: List<Event>,
@@ -57,7 +58,11 @@ class QuestAdapter(
     ) {
         val event = events[position]
 
-        holder.image.setImageResource(event.imageResId)
+        // Ion replaces/cancels the previous image request when RecyclerView reuses this view.
+        Ion.with(holder.image)
+            .placeholder(R.drawable.ic_quest_landscape)
+            .error(R.drawable.ic_quest_landscape)
+            .load(event.imageUrl)
         holder.title.text = event.title
         holder.date.text = event.date
         holder.location.text = event.location
