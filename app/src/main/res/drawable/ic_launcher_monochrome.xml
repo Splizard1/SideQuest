@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A transparent SQ monogram for themed launcher icons.
+    Android supplies the tint. Keep the lettering inside the central adaptive-icon safe area.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.9"
+        android:scaleY="0.9">
+
+    <!-- S: a solid silhouette preserves the letter when tinted to a single colour. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49,38 L49,46 L46,46 C45,42 42,40 38,40 C34,40 32,42 32,45 C32,48 35,49 40,51 C47,53 50,56 50,61 C50,68 44,72 37,72 C32,72 28,70 26,68 L26,60 L29,60 C30,65 33,68 38,68 C42,68 45,66 45,63 C45,60 42,58 37,56 C30,54 27,51 27,46 C27,40 32,36 39,36 C43,36 46,37 49,38 Z" />
+
+    <!-- Q: evenOdd leaves a transparent counter, with a separate diagonal tail. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M66,36 C76,36 82,43 82,54 C82,65 76,72 66,72 C56,72 51,65 51,54 C51,43 56,36 66,36 Z M66,41 C60,41 57,46 57,54 C57,62 60,67 66,67 C72,67 76,62 76,54 C76,46 72,41 66,41 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M66,60 L82,73 L78,77 L63,63 Z" />
+    </group>
+</vector>

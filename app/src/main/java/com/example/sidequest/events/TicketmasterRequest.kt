@@ -36,7 +36,6 @@ object TicketmasterRequest {
             "page" to page.toString()
         )
 
-        // All categories omits this parameter; a chip can supply "Music" or "Sports" later.
         if (!segmentName.isNullOrBlank()) parameters["segmentName"] = segmentName
         // Ticketmaster performs this search across its catalogue, not just our loaded page.
         if (keyword.isNotBlank()) parameters["keyword"] = keyword.trim()
