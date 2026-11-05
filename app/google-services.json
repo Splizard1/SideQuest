@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "129417271995",
+    "project_id": "sidequest-e0588",
+    "storage_bucket": "sidequest-e0588.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129417271995:android:b2f0764ff048d53b88679e",
+        "android_client_info": {
+          "package_name": "com.example.sidequest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoPrfq54QRRM7erEnsFiCq0MyqgWMoo9w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
