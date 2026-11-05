@@ -103,4 +103,5 @@
     <string name="loading_more_events">Loading more events…</string>
     <string name="retry_more_events">Retry loading more</string>
     <string name="loaded_category_empty">No matching events loaded yet. Try Load more or another category.</string>
+    <string name="ticketmaster_search_empty">No events match “%1$s” within %2$d miles of %3$s. Try another keyword or a larger radius.</string>
 </resources>

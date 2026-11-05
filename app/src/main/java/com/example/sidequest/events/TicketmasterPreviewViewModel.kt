@@ -31,6 +31,8 @@ data class TicketmasterPreview(
 class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(application) {
     var settings = EventSearchPreferences.read(application)
         private set
+    var keyword: String = ""
+        private set
     private var request: Future<Response<JsonObject>>? = null
     private var generation = 0
     private var cleared = false
@@ -57,12 +59,23 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
 
     fun updateSettings(newSettings: EventSearchSettings) {
         if (settings == newSettings) return
-        // Ignore any callback from an old location, even if cancelling races with completion.
+        settings = newSettings
+        EventSearchPreferences.write(getApplication(), settings)
+        restartSearch()
+    }
+
+    fun search(query: String) {
+        val cleaned = query.trim()
+        if (keyword == cleaned) return
+        keyword = cleaned
+        restartSearch()
+    }
+
+    private fun restartSearch() {
+        // A new location or keyword resets pagination and invalidates the previous request.
         generation++
         request?.cancel()
         busy = false
-        settings = newSettings
-        EventSearchPreferences.write(getApplication(), settings)
         mutablePreview.value = TicketmasterPreview()
         requested = false
         load()
@@ -85,7 +98,8 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
             loading = page == 0, loadingMore = page > 0, error = null)
 
         // Page numbers start at zero. Ion supplies a JSON object and a completion callback.
-        val address = TicketmasterRequest.eventsUrl(BuildConfig.TICKETMASTER_API_KEY, settings, page = page)
+        val address = TicketmasterRequest.eventsUrl(
+            BuildConfig.TICKETMASTER_API_KEY, settings, page = page, keyword = keyword)
         request = Ion.with(getApplication<Application>())
             .load(address)
             .setTimeout(15_000)

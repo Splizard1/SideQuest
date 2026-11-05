@@ -18,6 +18,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import android.content.Intent
 import android.view.View
+import android.view.MenuItem
+import androidx.appcompat.widget.SearchView
 import android.widget.TextView
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.appbar.MaterialToolbar
@@ -95,6 +97,41 @@ class MainActivity : AppCompatActivity() {
 
         val model = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
         eventModel = model
+        // Search is submitted with the keyboard's Search key, rather than on every keystroke.
+        // Restoring the query also covers Activity recreation after process death.
+        if (savedInstanceState != null) {
+            model.search(savedInstanceState.getString("search_keyword", model.keyword))
+        }
+        val searchItem = findViewById<MaterialToolbar>(R.id.exploreToolbar)
+            .menu.findItem(R.id.action_search_quests)
+        val searchView = searchItem.actionView as SearchView
+        if (model.keyword.isNotEmpty()) {
+            searchItem.expandActionView()
+            searchView.setQuery(model.keyword, false)
+            searchView.clearFocus()
+        }
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                model.search(query.orEmpty())
+                searchView.clearFocus()
+                return true
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                // Clearing the field returns to all nearby events immediately.
+                if (newText.isNullOrBlank() && model.keyword.isNotEmpty()) model.search("")
+                return true
+            }
+        })
+        searchItem.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
+            override fun onMenuItemActionExpand(item: MenuItem) = true
+            override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
+                searchView.setQuery("", false)
+                searchView.clearFocus()
+                model.search("")
+                return true
+            }
+        })
         val locationControls = SearchLocationController(this, model)
         val changeLocation = findViewById<MaterialButton>(R.id.changeSearchLocationButton)
         changeLocation.setOnClickListener { locationControls.showDialog() }
@@ -168,6 +205,9 @@ class MainActivity : AppCompatActivity() {
             summary.text = when {
                 result.loading -> getString(R.string.ticketmaster_loading)
                 result.error != null -> getString(result.error)
+                events.isEmpty() && model.keyword.isNotEmpty() -> getString(
+                    R.string.ticketmaster_search_empty, model.keyword,
+                    model.settings.radiusMiles, model.settings.locationName)
                 events.isEmpty() -> getString(R.string.ticketmaster_empty,
                     model.settings.radiusMiles, model.settings.locationName)
                 else -> getString(R.string.ticketmaster_results, events.size, result.totalEvents,
@@ -199,6 +239,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString("search_keyword", eventModel.keyword)
         val group = findViewById<ChipGroup>(R.id.categoryChipGroup)
         outState.putString("category_name",
             group.findViewById<View>(group.checkedChipId)?.tag as? String)

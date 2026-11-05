@@ -49,4 +49,20 @@ class TicketmasterRequestTest {
     fun invalidLocationIsRejected() {
         EventSearchSettings(latitude = Double.NaN)
     }
+
+    @Test
+    fun keywordIsTrimmedEncodedAndKeptWhenRequestingAnotherPage() {
+        val query = parameters(TicketmasterRequest.eventsUrl(
+            "test-key", EventSearchSettings(), page = 1, keyword = "  rock & roll  "))
+        assertEquals("rock & roll", query["keyword"])
+        assertEquals("1", query["page"])
+        assertEquals("25", query["radius"])
+    }
+
+    @Test
+    fun clearingKeywordOmitsSearchRestriction() {
+        val query = parameters(TicketmasterRequest.eventsUrl(
+            "test-key", EventSearchSettings(), keyword = "   "))
+        assertFalse(query.containsKey("keyword"))
+    }
 }

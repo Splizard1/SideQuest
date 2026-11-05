@@ -14,7 +14,8 @@ object TicketmasterRequest {
         apiKey: String,
         settings: EventSearchSettings,
         segmentName: String? = null,
-        page: Int = 0
+        page: Int = 0,
+        keyword: String = ""
     ): String {
         require(apiKey.isNotBlank()) { "A Ticketmaster API key is required" }
         require(page >= 0) { "Page must not be negative" }
@@ -37,6 +38,8 @@ object TicketmasterRequest {
 
         // All categories omits this parameter; a chip can supply "Music" or "Sports" later.
         if (!segmentName.isNullOrBlank()) parameters["segmentName"] = segmentName
+        // Ticketmaster performs this search across its catalogue, not just our loaded page.
+        if (keyword.isNotBlank()) parameters["keyword"] = keyword.trim()
 
         // Encode spaces and punctuation so filter values cannot break the request.
         val query = parameters.entries.joinToString("&") { (name, value) ->
