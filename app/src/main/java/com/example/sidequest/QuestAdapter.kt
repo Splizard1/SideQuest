@@ -7,14 +7,28 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.DiffUtil
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.koushikdutta.ion.Ion
 
 class QuestAdapter(
-    private val events: List<Event>,
+    events: List<Event>,
     private val onQuestClick: (Event) -> Unit
-) : RecyclerView.Adapter<QuestAdapter.QuestViewHolder>() {
+) : ListAdapter<Event, QuestAdapter.QuestViewHolder>(EventDiff) {
+
+    init {
+        // Restore scroll only after real cards exist, rather than anchoring to an empty list.
+        stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+        submitList(events)
+    }
+
+    // Only insert/update changed cards, so Load more does not jump back to the top.
+    private object EventDiff : DiffUtil.ItemCallback<Event>() {
+        override fun areItemsTheSame(oldItem: Event, newItem: Event) = oldItem.id == newItem.id
+        override fun areContentsTheSame(oldItem: Event, newItem: Event) = oldItem == newItem
+    }
 
     // Holds references to the views inside one card
     class QuestViewHolder(itemView: View) :
@@ -56,7 +70,7 @@ class QuestAdapter(
         holder: QuestViewHolder,
         position: Int
     ) {
-        val event = events[position]
+        val event = getItem(position)
 
         // Ion replaces/cancels the previous image request when RecyclerView reuses this view.
         Ion.with(holder.image)
@@ -73,6 +87,5 @@ class QuestAdapter(
         }
     }
 
-    // Tells RecyclerView how many events exist
-    override fun getItemCount(): Int = events.size
+    // ListAdapter calculates the item count and updates the RecyclerView automatically.
 }

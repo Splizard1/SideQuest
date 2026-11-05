@@ -6,7 +6,7 @@ import java.text.SimpleDateFormat
 import java.util.Currency
 import java.util.Locale
 
-/** Converts Ticketmaster's nested JSON into the simple fields our XML cards need. */
+/** Converts Ticketmaster's nested JSON into simple fields XML cards need. */
 object TicketmasterEventParser {
     fun parse(json: JsonObject): List<Event> =
         json.getAsJsonObject("_embedded")?.getAsJsonArray("events")?.mapNotNull { element ->
@@ -19,7 +19,7 @@ object TicketmasterEventParser {
             val classification = item.getAsJsonArray("classifications")
                 ?.firstOrNull()?.asJsonObject?.getAsJsonObject("segment")
 
-            // Choose a reasonably sized landscape photo; use a drawable if none is available.
+            // Choose a reasonably sized landscape photo, use a drawable if none is available.
             val images = item.getAsJsonArray("images")?.map { it.asJsonObject }.orEmpty()
             val photo = images.filter { it.text("ratio") == "16_9" }
                 .minByOrNull { kotlin.math.abs((it.get("width")?.asInt ?: 0) - 1024) }

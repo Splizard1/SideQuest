@@ -44,7 +44,7 @@
     <string name="time_unconfirmed">Time to be confirmed</string>
     <string name="cost_unconfirmed">Entry cost to be confirmed</string>
     <string name="map_placeholder_label">Illustrated preview · Not a live map</string>
-    <string name="demo_current_location">Current location (preview only)</string>
+    <string name="demo_current_location">Search near my current location</string>
     <string name="demo_location_message">Map preview only — live location is not enabled.</string>
     <string name="map_selected_outdoors">Selected quest · Outdoors</string>
     <string name="map_selected_category">Selected quest · %1$s</string>
@@ -85,4 +85,22 @@
     <string name="ticketmaster_invalid_response">Could not read the Ticketmaster response. Please try again.</string>
     <string name="ticketmaster_retry">Retry event search</string>
     <string name="map_live_preview_notice">Illustrated map · Up to 3 real event previews · Positions are illustrative</string>
+    <string name="change_search_location">Location and radius</string>
+    <string name="search_location_hint">UK town, city or postcode</string>
+    <string name="search_radius">Search radius</string>
+    <string name="search_radius_value">Within %1$d miles</string>
+    <string name="search_area_button">%1$s · %2$d miles</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="location_help">Choose a UK location, or share your approximate location for this search.</string>
+    <string name="location_searching">Finding the location…</string>
+    <string name="location_not_found">Location not found. Try a UK town or postcode.</string>
+    <string name="location_unavailable">Could not get your location. Check device Location is on, or enter a town instead.</string>
+    <string name="location_denied">Location permission was not granted. You can still enter a town or postcode.</string>
+    <string name="location_geocoder_unavailable">Address search is unavailable on this device. Try Use my location.</string>
+    <string name="location_current">Current location</string>
+    <string name="search_events_action">Search events</string>
+    <string name="load_more_events">Load more events</string>
+    <string name="loading_more_events">Loading more events…</string>
+    <string name="retry_more_events">Retry loading more</string>
+    <string name="loaded_category_empty">No matching events loaded yet. Try Load more or another category.</string>
 </resources>

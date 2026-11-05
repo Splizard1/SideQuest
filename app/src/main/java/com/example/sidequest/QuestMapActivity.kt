@@ -12,6 +12,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 
 class QuestMapActivity : AppCompatActivity() {
+    private lateinit var eventModel: TicketmasterPreviewViewModel
     // The backdrop remains illustrative; these buttons preview real results, not coordinates.
     private var events: List<Event> = emptyList()
     private var visibleEvents: List<Event> = emptyList()
@@ -78,6 +79,8 @@ class QuestMapActivity : AppCompatActivity() {
                 .show()
         }
         val model = androidx.lifecycle.ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        eventModel = model
+        val locationControls = SearchLocationController(this, model)
         model.preview.observe(this) { result ->
             events = result.events
             categories = listOf("") + events.map { it.category }.distinct().sorted()
@@ -85,14 +88,14 @@ class QuestMapActivity : AppCompatActivity() {
             applyFilter()
             if (result.error != null) {
                 Snackbar.make(findViewById(R.id.mapToolbar), result.error, Snackbar.LENGTH_LONG)
-                    .setAction(R.string.ticketmaster_retry) { model.load(retry = true) }.show()
+                    .setAction(R.string.ticketmaster_retry) { model.retry() }.show()
             }
         }
         updatePreview()
         model.load()
 
         findViewById<FloatingActionButton>(R.id.currentLocationButton).setOnClickListener {
-            Snackbar.make(it, R.string.demo_location_message, Snackbar.LENGTH_LONG).show()
+            locationControls.requestCurrentLocation()
         }
 
         findViewById<MaterialButton>(R.id.mapViewQuestButton).setOnClickListener {
@@ -118,6 +121,11 @@ class QuestMapActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::eventModel.isInitialized) eventModel.refreshSettings()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

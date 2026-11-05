@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.ConcatAdapter
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import android.content.Intent
@@ -18,6 +19,7 @@ import com.google.android.material.button.MaterialButton
 
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var eventModel: TicketmasterPreviewViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -83,8 +85,11 @@ class MainActivity : AppCompatActivity() {
 
 
 
-        // The API result is the only event source. No sample events are mixed into the list.
         val model = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        eventModel = model
+        val locationControls = SearchLocationController(this, model)
+        val changeLocation = findViewById<MaterialButton>(R.id.changeSearchLocationButton)
+        changeLocation.setOnClickListener { locationControls.showDialog() }
         val recyclerView = findViewById<RecyclerView>(R.id.questRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
         val chips = findViewById<ChipGroup>(R.id.categoryChipGroup)
@@ -94,17 +99,26 @@ class MainActivity : AppCompatActivity() {
         var selectedCategory = savedInstanceState?.getString("category_name").orEmpty()
         var events: List<Event> = emptyList()
         var changingChips = false
+        val adapter = QuestAdapter(emptyList()) { event ->
+            startActivity(eventDetailsIntent(this, event))
+        }
+        // ConcatAdapter appends the optional Load more row after the visible event cards.
+        val loadMoreFooter = LoadMoreAdapter { model.loadMore() }
+        recyclerView.adapter = ConcatAdapter(adapter, loadMoreFooter)
 
         fun showEvents() {
             val filtered = events.filter { selectedCategory.isEmpty() || it.category == selectedCategory }
-            recyclerView.adapter = QuestAdapter(filtered) { event ->
-                startActivity(eventDetailsIntent(this, event))
+            adapter.submitList(filtered) {
+                // ListAdapter applies changes asynchronously. Add the footer only after the cards,
+                // otherwise it can briefly become the only row and anchor the list at the bottom.
+                model.preview.value?.let { loadMoreFooter.update(it) }
             }
+            empty.setText(R.string.loaded_category_empty)
             empty.visibility = if (filtered.isEmpty() && events.isNotEmpty()) View.VISIBLE else View.GONE
         }
 
         fun updateCategories() {
-            // Build chips from the API categories instead of inventing Food/Outdoors matches.
+            // Build chips from the API categories
             changingChips = true
             chips.removeAllViews()
             val categories = listOf("") + events.map { it.category }.distinct().sorted()
@@ -139,6 +153,11 @@ class MainActivity : AppCompatActivity() {
         }
         model.preview.observe(this) { result ->
             events = result.events
+            // Keep useful status messages, but hide the count when event cards are available.
+            summary.visibility = if (result.loading || result.error != null || events.isEmpty())
+                View.VISIBLE else View.GONE
+            changeLocation.text = getString(R.string.search_area_button,
+                model.settings.locationName, model.settings.radiusMiles)
             summary.text = when {
                 result.loading -> getString(R.string.ticketmaster_loading)
                 result.error != null -> getString(result.error)
@@ -151,14 +170,17 @@ class MainActivity : AppCompatActivity() {
             updateCategories()
             showEvents()
         }
-        retry.setOnClickListener { model.load(retry = true) }
+        retry.setOnClickListener { model.retry() }
         model.load()
     }
 
     override fun onStart() {
         super.onStart()
+        // Explore is reused when Map closes, so restore its tab highlight on every return.
+        findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_explore
         // Check whenever Explore becomes visible, including when returning from another screen.
         if (FirebaseAuth.getInstance().currentUser == null) returnToLogin()
+        else if (::eventModel.isInitialized) eventModel.refreshSettings()
     }
 
     private fun returnToLogin() {

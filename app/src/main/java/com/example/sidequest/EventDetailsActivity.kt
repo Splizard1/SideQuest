@@ -67,8 +67,5 @@ class EventDetailsActivity : AppCompatActivity() {
         backButton.setOnClickListener {
             finish()
         }
-
-        // Save, schedule and external map buttons are visual placeholders.
-        // Their behaviour will be implemented in the Kotlin development stage.
     }
 }

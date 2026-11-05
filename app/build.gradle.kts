@@ -48,6 +48,7 @@ android {
 
 dependencies {
     implementation(libs.ion)
+    implementation(libs.play.services.location)
     implementation(libs.androidx.appcompat)
     implementation(libs.firebase.auth)
     implementation(libs.material)
