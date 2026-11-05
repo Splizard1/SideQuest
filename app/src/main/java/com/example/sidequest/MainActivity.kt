@@ -13,6 +13,8 @@ import android.widget.TextView
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.firebase.auth.FirebaseAuth
+import androidx.lifecycle.ViewModelProvider
+import com.google.android.material.button.MaterialButton
 
 
 class MainActivity : AppCompatActivity() {
@@ -20,6 +22,25 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // Preview the real API response separately from the existing dummy event cards.
+        val eventPreviewModel = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        val eventPreview = findViewById<TextView>(R.id.ticketmasterPreview)
+        val retrySearch = findViewById<MaterialButton>(R.id.retryTicketmasterButton)
+        eventPreviewModel.preview.observe(this) { result ->
+            val settings = eventPreviewModel.settings
+            eventPreview.text = when {
+                result.loading -> getString(R.string.ticketmaster_loading)
+                result.error != null -> getString(result.error)
+                result.totalEvents == 0 -> getString(
+                    R.string.ticketmaster_empty, settings.radiusMiles, settings.locationName)
+                else -> getString(R.string.ticketmaster_preview, result.totalEvents,
+                    settings.radiusMiles, settings.locationName, result.sampleTitles.joinToString("\n"))
+            }
+            retrySearch.visibility = if (result.error != null) View.VISIBLE else View.GONE
+        }
+        retrySearch.setOnClickListener { eventPreviewModel.load(retry = true) }
+        eventPreviewModel.load()
 
         // The toolbar's overflow menu includes Sign out, defined in top_bar_explore_menu.xml.
         findViewById<MaterialToolbar>(R.id.exploreToolbar).setOnMenuItemClickListener { item ->

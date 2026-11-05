@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
 }
+
+// local.properties is ignored by Git. Never write the key directly into this build file.
+val localSettings = Properties().apply {
+    val settingsFile = rootProject.file("local.properties")
+    if (settingsFile.exists()) settingsFile.inputStream().use { load(it) }
+}
+val ticketmasterKey = localSettings.getProperty("TICKETMASTER_API_KEY", "").trim()
+val escapedTicketmasterKey = ticketmasterKey.replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.example.sidequest"
@@ -15,8 +25,13 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "TICKETMASTER_API_KEY", "\"$escapedTicketmasterKey\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {

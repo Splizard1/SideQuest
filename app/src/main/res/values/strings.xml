@@ -73,4 +73,14 @@
     <string name="auth_login_failed">Unable to sign in. Check your email and password and try again.</string>
     <string name="auth_generic_error">Authentication is unavailable right now. Please try again.</string>
     <string name="sign_out">Sign out</string>
+    <string name="ticketmaster_loading">Checking nearby Ticketmaster events…</string>
+    <string name="ticketmaster_preview">%1$d events found within %2$d miles of %3$s.\n%4$s\n\nQuest cards below still show sample events.</string>
+    <string name="ticketmaster_empty">No upcoming events found within %1$d miles of %2$s. Quest cards below still show sample events.</string>
+    <string name="ticketmaster_missing_key">Add TICKETMASTER_API_KEY to local.properties, then rebuild the app.</string>
+    <string name="ticketmaster_key_rejected">Ticketmaster rejected the key. Check your Consumer Key and rebuild the app.</string>
+    <string name="ticketmaster_rate_limit">Ticketmaster request limit reached. Please try again later.</string>
+    <string name="ticketmaster_server_error">Ticketmaster is unavailable right now. Please try again.</string>
+    <string name="ticketmaster_network_error">Could not connect to Ticketmaster. Check your internet connection and retry.</string>
+    <string name="ticketmaster_invalid_response">Could not read the Ticketmaster response. Please try again.</string>
+    <string name="ticketmaster_retry">Retry event search</string>
 </resources>
