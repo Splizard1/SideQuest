@@ -5,7 +5,6 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-// local.properties is ignored by Git. Never write the key directly into this build file.
 val localSettings = Properties().apply {
     val settingsFile = rootProject.file("local.properties")
     if (settingsFile.exists()) settingsFile.inputStream().use { load(it) }
@@ -48,6 +47,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.ion)
     implementation(libs.androidx.appcompat)
     implementation(libs.firebase.auth)
     implementation(libs.material)

@@ -6,8 +6,10 @@ appcompat = "1.6.1"
 material = "1.13.0"
 recyclerview = "1.4.0"
 firebaseAuth = "25.0.0"
+ion = "3.1.0"
 
 [libraries]
+ion = { group = "com.koushikdutta.ion", name = "ion", version.ref = "ion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }

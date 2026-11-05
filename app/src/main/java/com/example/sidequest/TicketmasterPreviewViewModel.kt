@@ -2,11 +2,12 @@ package com.example.sidequest
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import org.json.JSONObject
-import java.net.URL
-import java.util.concurrent.Executors
-import javax.net.ssl.HttpsURLConnection
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.google.gson.JsonObject
+import com.koushikdutta.async.future.Future
+import com.koushikdutta.ion.Ion
+import com.koushikdutta.ion.Response
 
 data class TicketmasterPreview(
     val loading: Boolean = false,
@@ -16,9 +17,11 @@ data class TicketmasterPreview(
 )
 
 /** First integration step: fetch a page and show a small preview, before replacing the cards. */
-class TicketmasterPreviewViewModel : ViewModel() {
+class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(application) {
     val settings = EventSearchSettings()
-    private val executor = Executors.newSingleThreadExecutor()
+    // Application context avoids retaining a particular Activity during rotation.
+    private var request: Future<Response<JsonObject>>? = null
+    private var cleared = false
     private val mutablePreview = MutableLiveData<TicketmasterPreview>()
     val preview: LiveData<TicketmasterPreview> = mutablePreview
     private var requested = false
@@ -33,49 +36,59 @@ class TicketmasterPreviewViewModel : ViewModel() {
         }
         mutablePreview.value = TicketmasterPreview(loading = true)
 
-        // Network calls and JSON parsing must run off the main UI thread.
-        executor.execute {
-            var connection: HttpsURLConnection? = null
-            val result = try {
-                val address = TicketmasterRequest.eventsUrl(BuildConfig.TICKETMASTER_API_KEY, settings)
-                connection = URL(address).openConnection() as HttpsURLConnection
-                connection.connectTimeout = 15_000
-                connection.readTimeout = 15_000
-                connection.setRequestProperty("Accept", "application/json")
-                // Do not follow redirects or log URLs: the query contains the consumer key.
-                connection.instanceFollowRedirects = false
-                when (connection.responseCode) {
-                    200 -> {
-                        val body = connection.inputStream.bufferedReader().use { it.readText() }
-                        val json = JSONObject(body)
-                        // An empty search may omit _embedded entirely; it is not a parsing error.
-                        val events = json.optJSONObject("_embedded")?.optJSONArray("events")
-                        val titles = (0 until minOf(events?.length() ?: 0, 3)).mapNotNull {
-                            events?.optJSONObject(it)?.optString("name")?.takeIf(String::isNotBlank)
-                        }
-                        TicketmasterPreview(
-                            totalEvents = json.optJSONObject("page")?.optInt("totalElements") ?: 0,
-                            sampleTitles = titles
-                        )
-                    }
-                    401, 403 -> TicketmasterPreview(error = R.string.ticketmaster_key_rejected)
-                    429 -> TicketmasterPreview(error = R.string.ticketmaster_rate_limit)
-                    else -> TicketmasterPreview(error = R.string.ticketmaster_server_error)
+        val address = TicketmasterRequest.eventsUrl(BuildConfig.TICKETMASTER_API_KEY, settings)
+
+        // Ion handles the background networking and converts the JSON to a Gson JsonObject.
+        // withResponse() also gives us the HTTP status, e.g. 200, 401 or 429.
+        request = Ion.with(getApplication<Application>())
+            .load(address)
+            .setTimeout(15_000)
+            .followRedirect(false)
+            .setHeader("Accept", "application/json")
+            .asJsonObject()
+            .withResponse()
+        request?.setCallback { error, response ->
+                // A cancelled request must not update a model that has been discarded.
+                if (cleared) return@setCallback
+                val status = response?.headers?.code()
+                val result = when {
+                    status == 401 || status == 403 ->
+                        TicketmasterPreview(error = R.string.ticketmaster_key_rejected)
+                    status == 429 ->
+                        TicketmasterPreview(error = R.string.ticketmaster_rate_limit)
+                    status != null && status != 200 ->
+                        TicketmasterPreview(error = R.string.ticketmaster_server_error)
+                    error != null -> TicketmasterPreview(error =
+                        if (error is java.io.IOException) R.string.ticketmaster_network_error
+                        else R.string.ticketmaster_invalid_response)
+                    response?.result == null ->
+                        TicketmasterPreview(error = R.string.ticketmaster_invalid_response)
+                    else -> parsePreview(response.result)
                 }
-            } catch (_: java.io.IOException) {
-                TicketmasterPreview(error = R.string.ticketmaster_network_error)
-            } catch (_: org.json.JSONException) {
-                TicketmasterPreview(error = R.string.ticketmaster_invalid_response)
-            } finally {
-                connection?.disconnect()
+                mutablePreview.postValue(result)
             }
-            // LiveData delivers this update to the visible Activity on the main thread.
-            mutablePreview.postValue(result)
+    }
+
+    private fun parsePreview(json: JsonObject): TicketmasterPreview {
+        return try {
+            // No results may mean _embedded is absent, rather than an empty events array.
+            val events = json.getAsJsonObject("_embedded")?.getAsJsonArray("events")
+            val titles = events?.take(3)?.mapNotNull {
+                it.asJsonObject.get("name")?.asString?.takeIf(String::isNotBlank)
+            }.orEmpty()
+            TicketmasterPreview(
+                totalEvents = json.getAsJsonObject("page")?.get("totalElements")?.asInt ?: 0,
+                sampleTitles = titles
+            )
+        } catch (_: RuntimeException) {
+            TicketmasterPreview(error = R.string.ticketmaster_invalid_response)
         }
     }
 
     override fun onCleared() {
-        executor.shutdownNow()
+        // Keep requests through rotation, but cancel when this model is actually finished.
+        cleared = true
+        request?.cancel()
         super.onCleared()
     }
 }
