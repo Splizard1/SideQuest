@@ -11,6 +11,8 @@ import android.content.Intent
 import android.view.View
 import android.widget.TextView
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.firebase.auth.FirebaseAuth
 
 
 class MainActivity : AppCompatActivity() {
@@ -18,6 +20,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // The toolbar's overflow menu includes Sign out, defined in top_bar_explore_menu.xml.
+        findViewById<MaterialToolbar>(R.id.exploreToolbar).setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_sign_out) {
+                // End the Firebase session before returning to the login screen.
+                FirebaseAuth.getInstance().signOut()
+                returnToLogin()
+                true
+            } else false
+        }
 
 
         val bottomNavigation =
@@ -168,6 +180,20 @@ class MainActivity : AppCompatActivity() {
             showCategory(checkedIds.firstOrNull() ?: R.id.filterAll)
         }
 
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Check whenever Explore becomes visible, including when returning from another screen.
+        if (FirebaseAuth.getInstance().currentUser == null) returnToLogin()
+    }
+
+    private fun returnToLogin() {
+        startActivity(Intent(this, LoginActivity::class.java).apply {
+            // Clear the screen history so Back cannot reopen Explore after signing out.
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        })
+        finish()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

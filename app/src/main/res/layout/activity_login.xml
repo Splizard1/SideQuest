@@ -17,7 +17,7 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Decorative compass and the existing Cinzel heading style. -->
+        <!-- Decorative compass and the Cinzel heading style. -->
         <ImageView
             android:layout_width="56dp"
             android:layout_height="56dp"
@@ -69,19 +69,19 @@
 
                 <!-- Floating labels remain visible while entering credentials. -->
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/usernameInputLayout"
+                    android:id="@+id/emailInputLayout"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/login_username">
+                    android:hint="@string/login_email">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/usernameInput"
+                        android:id="@+id/emailInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:autofillHints="username"
+                        android:autofillHints="emailAddress"
                         android:imeOptions="actionNext"
-                        android:inputType="text"
+                        android:inputType="textEmailAddress"
                         android:maxLines="1"
                         android:singleLine="true" />
 
@@ -101,6 +101,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="password"
+                        android:saveEnabled="false"
                         android:imeOptions="actionDone"
                         android:inputType="textPassword"
                         android:maxLines="1"
@@ -108,7 +109,25 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Primary and secondary actions follow the existing app styles. -->
+                <!-- Inline progress and feedback remain visible after a failed request. -->
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/authProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/authMessage"
+                    style="@style/SideQuest.BodySecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/auth_help" />
+
+                <!-- Login signs in, Register creates an account using the same fields. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/loginButton"
                     android:layout_width="match_parent"

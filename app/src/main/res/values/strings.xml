@@ -56,8 +56,21 @@
     <string name="profile_coming_soon">Adventurer Profile coming soon!</string>
     <string name="login_welcome">Your next adventure awaits.</string>
     <string name="login_heading">Welcome, Adventurer</string>
-    <string name="login_username">Username</string>
+    <string name="login_email">Email address</string>
     <string name="login_password">Password</string>
     <string name="login_action">Login</string>
     <string name="register_action">Register</string>
+    <string name="auth_help">Enter your email and password. Choose Register to create a new account.</string>
+    <string name="auth_working">Connecting to your account…</string>
+    <string name="auth_invalid_email">Enter a valid email address.</string>
+    <string name="auth_password_required">Enter your password.</string>
+    <string name="auth_password_length">Use at least 6 characters for your password.</string>
+    <string name="auth_weak_password">This password does not meet the account password policy. Try a longer password with uppercase and lowercase letters, numbers and symbols.</string>
+    <string name="auth_network_error">Unable to connect. Check your internet connection and try again.</string>
+    <string name="auth_too_many_requests">Too many attempts. Please wait a while before trying again.</string>
+    <string name="auth_provider_disabled">Email/password sign-in is unavailable. Check the Firebase Authentication configuration.</string>
+    <string name="auth_register_failed">Unable to register with these details. If you already have an account, choose Login.</string>
+    <string name="auth_login_failed">Unable to sign in. Check your email and password and try again.</string>
+    <string name="auth_generic_error">Authentication is unavailable right now. Please try again.</string>
+    <string name="sign_out">Sign out</string>
 </resources>
