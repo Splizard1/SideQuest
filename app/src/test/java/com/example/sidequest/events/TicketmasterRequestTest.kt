@@ -65,4 +65,46 @@ class TicketmasterRequestTest {
             "test-key", EventSearchSettings(), keyword = "   "))
         assertFalse(query.containsKey("keyword"))
     }
+
+    @Test
+    fun categoryAndKeywordAreAppliedTogetherOnEveryPage() {
+        for (page in listOf(0, 1, 2)) {
+            val query = parameters(TicketmasterRequest.eventsUrl(
+                "test-key", EventSearchSettings(radiusMiles = 40),
+                segmentName = "Music", page = page, keyword = "live"))
+            assertEquals("Music", query["segmentName"])
+            assertEquals("live", query["keyword"])
+            assertEquals("40", query["radius"])
+            assertEquals(page.toString(), query["page"])
+        }
+    }
+
+    @Test
+    fun allCategoriesOmitsSegmentButKeepsKeywordAndLocation() {
+        val query = parameters(TicketmasterRequest.eventsUrl(
+            "test-key", EventSearchSettings(), segmentName = "", keyword = "comedy"))
+        assertFalse(query.containsKey("segmentName"))
+        assertEquals("comedy", query["keyword"])
+        assertTrue(query.containsKey("geoPoint"))
+    }
+
+    @Test
+    fun comedyChipUsesGenreClassificationOnEveryPage() {
+        val filter = TicketmasterCategories.filters.getValue("Comedy")
+        for (page in listOf(0, 1)) {
+            val query = parameters(TicketmasterRequest.eventsUrl(
+                "test-key", EventSearchSettings(), segmentName = filter.segmentName,
+                classificationName = filter.classificationName, page = page, keyword = "live"))
+            assertEquals("Comedy", query["classificationName"])
+            assertFalse(query.containsKey("segmentName"))
+            assertEquals("live", query["keyword"])
+            assertEquals(page.toString(), query["page"])
+        }
+    }
+
+    @Test
+    fun friendlyOtherLabelMapsToMiscellaneousAndAllHasNoRestrictions() {
+        assertEquals("Miscellaneous", TicketmasterCategories.filters.getValue("Other").segmentName)
+        assertEquals(CategoryFilter(), TicketmasterCategories.filters.getValue(""))
+    }
 }

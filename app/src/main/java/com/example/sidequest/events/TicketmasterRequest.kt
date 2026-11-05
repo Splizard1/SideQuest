@@ -15,7 +15,8 @@ object TicketmasterRequest {
         settings: EventSearchSettings,
         segmentName: String? = null,
         page: Int = 0,
-        keyword: String = ""
+        keyword: String = "",
+        classificationName: String? = null
     ): String {
         require(apiKey.isNotBlank()) { "A Ticketmaster API key is required" }
         require(page >= 0) { "Page must not be negative" }
@@ -37,6 +38,8 @@ object TicketmasterRequest {
         )
 
         if (!segmentName.isNullOrBlank()) parameters["segmentName"] = segmentName
+        // This can match a specific genre, such as Comedy, as well as broader classifications.
+        if (!classificationName.isNullOrBlank()) parameters["classificationName"] = classificationName
         // Ticketmaster performs this search across its catalogue, not just our loaded page.
         if (keyword.isNotBlank()) parameters["keyword"] = keyword.trim()
 

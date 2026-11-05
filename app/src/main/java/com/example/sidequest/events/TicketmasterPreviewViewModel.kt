@@ -33,6 +33,11 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
         private set
     var keyword: String = ""
         private set
+    var selectedCategory: String = ""
+        private set
+
+    // Keep our useful choices visible, including Comedy even if the first page has none.
+    val categories = TicketmasterCategories.filters.keys.toList()
     private var request: Future<Response<JsonObject>>? = null
     private var generation = 0
     private var cleared = false
@@ -65,14 +70,25 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
     }
 
     fun search(query: String) {
+        updateFilters(query, selectedCategory)
+    }
+
+    fun selectCategory(category: String) {
+        updateFilters(keyword, category)
+    }
+
+    fun updateFilters(query: String, category: String) {
         val cleaned = query.trim()
-        if (keyword == cleaned) return
+        val label = if (category == "Miscellaneous") "Other" else category
+        val supportedCategory = label.takeIf { it in categories }.orEmpty()
+        if (keyword == cleaned && selectedCategory == supportedCategory) return
         keyword = cleaned
+        selectedCategory = supportedCategory
         restartSearch()
     }
 
     private fun restartSearch() {
-        // A new location or keyword resets pagination and invalidates the previous request.
+        // New filters reset pagination; generation stops old results mixing into the new search.
         generation++
         request?.cancel()
         busy = false
@@ -98,8 +114,11 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
             loading = page == 0, loadingMore = page > 0, error = null)
 
         // Page numbers start at zero. Ion supplies a JSON object and a completion callback.
+        val categoryFilter = TicketmasterCategories.filters.getValue(selectedCategory)
         val address = TicketmasterRequest.eventsUrl(
-            BuildConfig.TICKETMASTER_API_KEY, settings, page = page, keyword = keyword)
+            BuildConfig.TICKETMASTER_API_KEY, settings, segmentName = categoryFilter.segmentName,
+            page = page, keyword = keyword,
+            classificationName = categoryFilter.classificationName)
         request = Ion.with(getApplication<Application>())
             .load(address)
             .setTimeout(15_000)

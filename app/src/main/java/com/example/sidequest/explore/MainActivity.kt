@@ -100,7 +100,10 @@ class MainActivity : AppCompatActivity() {
         // Search is submitted with the keyboard's Search key, rather than on every keystroke.
         // Restoring the query also covers Activity recreation after process death.
         if (savedInstanceState != null) {
-            model.search(savedInstanceState.getString("search_keyword", model.keyword))
+            // Restore keyword and category together, so we only start one new request.
+            model.updateFilters(
+                savedInstanceState.getString("search_keyword", model.keyword),
+                savedInstanceState.getString("category_name", model.selectedCategory))
         }
         val searchItem = findViewById<MaterialToolbar>(R.id.exploreToolbar)
             .menu.findItem(R.id.action_search_quests)
@@ -141,7 +144,6 @@ class MainActivity : AppCompatActivity() {
         val summary = findViewById<TextView>(R.id.ticketmasterPreview)
         val retry = findViewById<MaterialButton>(R.id.retryTicketmasterButton)
         val empty = findViewById<TextView>(R.id.emptyQuestsMessage)
-        var selectedCategory = savedInstanceState?.getString("category_name").orEmpty()
         var events: List<Event> = emptyList()
         var changingChips = false
         val adapter = QuestAdapter(emptyList()) { event ->
@@ -152,22 +154,19 @@ class MainActivity : AppCompatActivity() {
         recyclerView.adapter = ConcatAdapter(adapter, loadMoreFooter)
 
         fun showEvents() {
-            val filtered = events.filter { selectedCategory.isEmpty() || it.category == selectedCategory }
-            adapter.submitList(filtered) {
+            // Ticketmaster already applied the category to the entire search, not just this page.
+            adapter.submitList(events) {
                 // ListAdapter applies changes asynchronously.
                 model.preview.value?.let { loadMoreFooter.update(it) }
             }
-            empty.setText(R.string.loaded_category_empty)
-            empty.visibility = if (filtered.isEmpty() && events.isNotEmpty()) View.VISIBLE else View.GONE
+            empty.visibility = View.GONE
         }
 
         fun updateCategories() {
-            // Build chips from the API categories
+            // Stable categories remain available during loading and when a search returns nothing.
             changingChips = true
             chips.removeAllViews()
-            val categories = listOf("") + events.map { it.category }.distinct().sorted()
-            if (selectedCategory !in categories) selectedCategory = ""
-            categories.forEach { category ->
+            model.categories.forEach { category ->
                 val chip = (layoutInflater.inflate(R.layout.item_category_filter, chips, false)
                     as com.google.android.material.chip.Chip).apply {
                     id = View.generateViewId()
@@ -177,22 +176,24 @@ class MainActivity : AppCompatActivity() {
                     chipIcon = androidx.appcompat.content.res.AppCompatResources.getDrawable(
                         this@MainActivity, when (category) {
                             "Music" -> R.drawable.ic_music
+                            "Comedy" -> R.drawable.ic_comedy
                             "Sports" -> R.drawable.ic_sports
                             "Arts & Theatre" -> R.drawable.ic_arts
                             else -> R.drawable.ic_compass
                         })
                 }
                 chips.addView(chip)
-                if (category == selectedCategory) chips.check(chip.id)
+                if (category == model.selectedCategory) chips.check(chip.id)
             }
             changingChips = false
         }
         chips.setOnCheckedStateChangeListener { group, ids ->
             if (!changingChips) {
-                selectedCategory = ids.firstOrNull()?.let {
+                val selectedCategory = ids.firstOrNull()?.let {
                     group.findViewById<View>(it)?.tag as? String
                 }.orEmpty()
-                showEvents()
+                // Each chip maps to its API segment or genre, keeping the keyword and search area.
+                model.selectCategory(selectedCategory)
             }
         }
         model.preview.observe(this) { result ->
@@ -205,6 +206,11 @@ class MainActivity : AppCompatActivity() {
             summary.text = when {
                 result.loading -> getString(R.string.ticketmaster_loading)
                 result.error != null -> getString(result.error)
+                events.isEmpty() && model.selectedCategory.isNotEmpty() -> getString(
+                    R.string.ticketmaster_category_empty, model.selectedCategory,
+                    model.settings.radiusMiles, model.settings.locationName,
+                    if (model.keyword.isBlank()) "" else getString(
+                        R.string.ticketmaster_keyword_suffix, model.keyword))
                 events.isEmpty() && model.keyword.isNotEmpty() -> getString(
                     R.string.ticketmaster_search_empty, model.keyword,
                     model.settings.radiusMiles, model.settings.locationName)
@@ -240,9 +246,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("search_keyword", eventModel.keyword)
-        val group = findViewById<ChipGroup>(R.id.categoryChipGroup)
-        outState.putString("category_name",
-            group.findViewById<View>(group.checkedChipId)?.tag as? String)
+        outState.putString("category_name", eventModel.selectedCategory)
         super.onSaveInstanceState(outState)
     }
 }
