@@ -8,8 +8,10 @@ recyclerview = "1.4.0"
 firebaseAuth = "25.0.0"
 ion = "3.1.0"
 playServicesLocation = "21.4.0"
+playServicesMaps = "20.0.0"
 
 [libraries]
+play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 ion = { group = "com.koushikdutta.ion", name = "ion", version.ref = "ion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

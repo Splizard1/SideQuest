@@ -25,6 +25,8 @@ android {
         versionCode = 1
         versionName = "1.0"
         buildConfigField("String", "TICKETMASTER_API_KEY", "\"$escapedTicketmasterKey\"")
+        // Supplied from the ignored local.properties file, not committed in the manifest.
+        manifestPlaceholders["MAPS_API_KEY"] = localSettings.getProperty("MAPS_API_KEY", "").trim()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -49,6 +51,7 @@ android {
 dependencies {
     implementation(libs.ion)
     implementation(libs.play.services.location)
+    implementation(libs.play.services.maps)
     implementation(libs.androidx.appcompat)
     implementation(libs.firebase.auth)
     implementation(libs.material)
