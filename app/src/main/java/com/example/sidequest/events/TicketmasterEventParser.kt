@@ -18,6 +18,12 @@ object TicketmasterEventParser {
                 ?.firstOrNull()?.asJsonObject
             val classification = item.getAsJsonArray("classifications")
                 ?.firstOrNull()?.asJsonObject?.getAsJsonObject("segment")
+            // Coordinates belong to the venue. Invalid or missing values must not become (0, 0).
+            val coordinates = venue?.getAsJsonObject("location")
+            val latitude = coordinates?.text("latitude")?.toDoubleOrNull()
+                ?.takeIf { it.isFinite() && it in -90.0..90.0 }
+            val longitude = coordinates?.text("longitude")?.toDoubleOrNull()
+                ?.takeIf { it.isFinite() && it in -180.0..180.0 }
 
             // Choose a reasonably sized landscape photo, use a drawable if none is available.
             val images = item.getAsJsonArray("images")?.map { it.asJsonObject }.orEmpty()
@@ -44,7 +50,9 @@ object TicketmasterEventParser {
                 imageUrl = imageUrl,
                 entryCost = price(item),
                 description = listOfNotNull(item.text("info"), item.text("pleaseNote"))
-                    .joinToString("\n\n").ifBlank { "No further description is available." }
+                    .joinToString("\n\n").ifBlank { "No further description is available." },
+                latitude = latitude,
+                longitude = longitude
             )
         }.orEmpty()
 

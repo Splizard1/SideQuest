@@ -27,6 +27,15 @@
         android:gravity="center"
         android:text="@string/map_loading" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/mapLoadMoreButton"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone"
+        android:text="@string/load_more_events" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -51,42 +60,7 @@
                 android:layout_height="0dp"
                 android:layout_weight="1">
 
-                <!-- Legacy preview slots stay hidden until real coordinate-based markers are added. -->
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mapQuestMarker"
-                    android:visibility="gone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top|start"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/filter_outdoors"
-                    app:backgroundTint="@color/forest_green"
-                    app:icon="@drawable/ic_location_pin"
-                    app:cornerRadius="24dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mapFoodMarker"
-                    android:visibility="gone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/filter_food"
-                    app:backgroundTint="@color/map_food"
-                    app:icon="@drawable/ic_location_pin"
-                    app:cornerRadius="24dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/mapMusicMarker"
-                    android:visibility="gone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/filter_music"
-                    app:backgroundTint="@color/map_music"
-                    app:icon="@drawable/ic_location_pin"
-                    app:cornerRadius="24dp" />
+                <!-- Venue markers are drawn by the Google Maps SDK using API coordinates. -->
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -94,7 +68,7 @@
                     android:layout_gravity="top|end"
                     android:orientation="vertical">
 
-                    <!-- Search area control; opens the shared location/radius dialog. -->
+                    <!-- Search area control -->
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/mapFilterButton"
@@ -196,6 +170,14 @@
                             android:drawablePadding="10dp"
                             android:drawableTint="@color/forest_green"
                             android:gravity="center_vertical" />
+
+                        <TextView
+                            android:id="@+id/mapEventCost"
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="Price unavailable" />
 
                         <!-- Open details for the currently selected marker. -->
 

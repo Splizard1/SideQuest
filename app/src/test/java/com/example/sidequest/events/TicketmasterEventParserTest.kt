@@ -58,4 +58,38 @@ class TicketmasterEventParserTest {
         assertEquals(1, events.size)
         assertEquals("Time to be confirmed", events.single().time)
     }
+
+    @Test
+    fun readsVenueCoordinatesFromTicketmasterStringValues() {
+        val event = parse("""
+            {"_embedded":{"events":[{"id":"one","name":"Concert",
+              "_embedded":{"venues":[{"location":{"latitude":"51.6214","longitude":"-3.9436"}}]}
+            }]}}
+        """.trimIndent()).single()
+        assertEquals(51.6214, event.latitude!!, 0.000001)
+        assertEquals(-3.9436, event.longitude!!, 0.000001)
+        assertTrue(event.hasCoordinates)
+    }
+
+    @Test
+    fun missingCoordinatesAreNotConvertedToZero() {
+        val event = parse("""{"_embedded":{"events":[{"id":"one","name":"Concert"}]}}""").single()
+        assertNull(event.latitude)
+        assertNull(event.longitude)
+        assertFalse(event.hasCoordinates)
+    }
+
+    @Test
+    fun invalidCoordinatesDoNotDiscardTheEvent() {
+        for ((latitude, longitude) in listOf("not-a-number" to "-3.9",
+                "91" to "-3.9", "51.6" to "181", "NaN" to "Infinity")) {
+            val event = parse("""
+                {"_embedded":{"events":[{"id":"one","name":"Concert",
+                  "_embedded":{"venues":[{"location":{"latitude":"$latitude","longitude":"$longitude"}}]}
+                }]}}
+            """.trimIndent()).single()
+            assertEquals("Concert", event.title)
+            assertFalse(event.hasCoordinates)
+        }
+    }
 }

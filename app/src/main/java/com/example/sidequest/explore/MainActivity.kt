@@ -66,7 +66,11 @@ class MainActivity : AppCompatActivity() {
                     val intent = Intent(
                         this,
                         QuestMapActivity::class.java
-                    )
+                    ).apply {
+                        // Keep Map on the same keyword and category as the Quest Board.
+                        putExtra("search_keyword", eventModel.keyword)
+                        putExtra("category_name", eventModel.selectedCategory)
+                    }
                     startActivity(intent)
                     true
                 }

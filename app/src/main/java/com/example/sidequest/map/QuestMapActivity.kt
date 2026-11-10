@@ -1,63 +1,112 @@
 package com.example.sidequest.map
 
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.R
+import com.example.sidequest.events.Event
+import com.example.sidequest.events.TicketmasterPreview
 import com.example.sidequest.events.TicketmasterPreviewViewModel
 import com.example.sidequest.location.EventSearchSettings
 import com.example.sidequest.location.SearchLocationController
+import com.example.sidequest.navigation.eventDetailsIntent
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.Circle
 import com.google.android.gms.maps.model.CircleOptions
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
-import androidx.core.content.ContextCompat
 import kotlin.math.ln
 
-/** First real-map step: display the chosen area; event markers are added separately. */
+/** Real venue pins with an XML preview card - the API search uses Explore's filters. */
 class QuestMapActivity : AppCompatActivity() {
     private lateinit var eventModel: TicketmasterPreviewViewModel
     private var map: GoogleMap? = null
     private var radiusCircle: Circle? = null
     private var displayedArea: EventSearchSettings? = null
+    private var events: List<Event> = emptyList()
+    private var selectedEventId: String? = null
+    private val markers = mutableListOf<Marker>()
+    private val markerEvents = mutableMapOf<String, List<Event>>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_quest_map)
         eventModel = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
+        selectedEventId = savedInstanceState?.getString("selected_event")
+        supportFragmentManager.setFragmentResultListener(VenueEventsBottomSheet.RESULT, this) { _, result ->
+            events.firstOrNull { it.id == result.getString(VenueEventsBottomSheet.EVENT_ID) }
+                ?.let { selectEvent(it) }
+        }
         val locationControls = SearchLocationController(this, eventModel)
+        val previewCard = findViewById<View>(R.id.selectedEventCard)
 
-        // getMapAsync waits until the SDK supplies a usable map. Do not access it before this.
+        // Keep the selected pin above the floating card.
+        previewCard.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateMapPadding() }
+        findViewById<MaterialButton>(R.id.mapViewQuestButton).setOnClickListener {
+            events.firstOrNull { it.id == selectedEventId }?.let {
+                startActivity(eventDetailsIntent(this, it))
+            }
+        }
+
         val fragment = supportFragmentManager.findFragmentById(R.id.googleMapContainer)
             as SupportMapFragment
         fragment.getMapAsync { googleMap ->
             map = googleMap
             googleMap.uiSettings.isMapToolbarEnabled = false
             googleMap.uiSettings.isMyLocationButtonEnabled = false
-            // Keep the SDK's compass and gestures. Our own button requests approximate location.
+            googleMap.setOnMarkerClickListener { marker ->
+                val choices = markerEvents[marker.id].orEmpty()
+                if (choices.size == 1) selectEvent(choices.single())
+                else if (choices.isNotEmpty()) {
+                    // Image cards make the available choices clear and keep long lists scrollable.
+                    if (supportFragmentManager.findFragmentByTag(VenueEventsBottomSheet.TAG) == null) {
+                        VenueEventsBottomSheet.newInstance(choices)
+                            .show(supportFragmentManager, VenueEventsBottomSheet.TAG)
+                    }
+                }
+                true // Use our own card instead of Google's default information window.
+            }
+            googleMap.setOnMapClickListener { hidePreview() }
             updateSearchArea(recentre = savedInstanceState == null)
+            renderMarkers()
         }
 
         findViewById<FloatingActionButton>(R.id.mapFilterButton).setOnClickListener {
             locationControls.showDialog()
         }
         findViewById<FloatingActionButton>(R.id.currentLocationButton).setOnClickListener {
-            locationControls.requestCurrentLocation {
-                updateSearchArea(recentre = true)
-            }
+            locationControls.requestCurrentLocation { updateSearchArea(recentre = true) }
+        }
+        findViewById<MaterialButton>(R.id.mapLoadMoreButton).setOnClickListener {
+            eventModel.loadMore()
         }
 
-        // A location/radius change is shared with Explore and recentres the map.
-        // No initial event fetch is needed until we connect event markers in the next step.
-        eventModel.preview.observe(this) {
+        eventModel.preview.observe(this) { result ->
             if (displayedArea != eventModel.settings) updateSearchArea(recentre = true)
+            if (events != result.events) {
+                events = result.events
+                renderMarkers()
+            }
+            updateStatus(result)
         }
+
+        val filterSource = savedInstanceState ?: intent.extras
+        eventModel.updateFilters(
+            filterSource?.getString("search_keyword") ?: eventModel.keyword,
+            filterSource?.getString("category_name") ?: eventModel.selectedCategory
+        )
+        eventModel.load()
 
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.selectedItemId = R.id.nav_map
@@ -78,15 +127,102 @@ class QuestMapActivity : AppCompatActivity() {
         }
     }
 
+    private fun renderMarkers() {
+        val googleMap = map ?: return
+        // Remove pins only: map.clear() would also remove our search-radius circle.
+        markers.forEach { it.remove() }
+        markers.clear()
+        markerEvents.clear()
+        groupEventsForMap(events).forEach { group ->
+            val event = group.first()
+            val hue = when (event.category) {
+                "Music" -> BitmapDescriptorFactory.HUE_ORANGE
+                "Sports" -> BitmapDescriptorFactory.HUE_GREEN
+                "Arts & Theatre" -> BitmapDescriptorFactory.HUE_VIOLET
+                "Film" -> BitmapDescriptorFactory.HUE_AZURE
+                else -> BitmapDescriptorFactory.HUE_RED
+            }
+            val marker = googleMap.addMarker(MarkerOptions()
+                .position(LatLng(event.latitude!!, event.longitude!!))
+                .title(if (group.size == 1) event.title
+                    else getString(R.string.map_shared_venue, group.size))
+                .snippet(event.location)
+                .icon(BitmapDescriptorFactory.defaultMarker(hue)))
+            if (marker != null) {
+                markers.add(marker)
+                markerEvents[marker.id] = group
+            }
+        }
+        val selected = events.firstOrNull { it.id == selectedEventId && it.hasCoordinates }
+        if (selected != null) selectEvent(selected, moveCamera = false) else hidePreview()
+    }
+
+    private fun selectEvent(event: Event, moveCamera: Boolean = true) {
+        selectedEventId = event.id
+        findViewById<TextView>(R.id.mapEventCategory).text =
+            getString(R.string.map_selected_category, event.category)
+        findViewById<TextView>(R.id.mapEventTitle).text = event.title
+        findViewById<TextView>(R.id.mapEventLocation).text = event.location
+        findViewById<TextView>(R.id.mapEventDate).text =
+            getString(R.string.map_event_datetime, event.date, event.time)
+        findViewById<TextView>(R.id.mapEventCost).text = event.entryCost
+        val card = findViewById<View>(R.id.selectedEventCard)
+        card.visibility = View.VISIBLE
+        card.post {
+            if (isDestroyed) return@post
+            updateMapPadding()
+            if (moveCamera && event.hasCoordinates) {
+                map?.animateCamera(CameraUpdateFactory.newLatLng(
+                    LatLng(event.latitude!!, event.longitude!!)))
+            }
+        }
+    }
+
+    private fun hidePreview() {
+        selectedEventId = null
+        findViewById<View>(R.id.selectedEventCard).visibility = View.GONE
+        updateMapPadding()
+    }
+
+    private fun updateMapPadding() {
+        val card = findViewById<View>(R.id.selectedEventCard)
+        val margin = (24 * resources.displayMetrics.density).toInt()
+        map?.setPadding(0, 0, 0, if (card.visibility == View.VISIBLE) card.height + margin else 0)
+    }
+
+    private fun updateStatus(result: TicketmasterPreview) {
+        val settings = eventModel.settings
+        val missing = events.count { !it.hasCoordinates }
+        val status = when {
+            result.loading -> getString(R.string.ticketmaster_loading)
+            result.error != null -> getString(result.error)
+            events.isEmpty() -> getString(R.string.ticketmaster_empty,
+                settings.radiusMiles, settings.locationName)
+            events.all { !it.hasCoordinates } -> getString(R.string.map_no_coordinates)
+            else -> getString(R.string.map_events_status, settings.locationName,
+                settings.radiusMiles, events.size, result.totalEvents) +
+                if (missing > 0) "\n" + getString(R.string.map_events_unmapped, missing) else ""
+        }
+        findViewById<TextView>(R.id.mapStatus).text = status
+        findViewById<MaterialButton>(R.id.mapLoadMoreButton).apply {
+            visibility = if (result.hasMore || result.error != null) View.VISIBLE else View.GONE
+            isEnabled = !result.loading && !result.loadingMore
+            setText(when {
+                result.error != null -> R.string.ticketmaster_retry
+                result.loadingMore -> R.string.loading_more_events
+                else -> R.string.load_more_events
+            })
+            setOnClickListener {
+                if (result.error != null) eventModel.retry() else eventModel.loadMore()
+            }
+        }
+    }
+
     private fun updateSearchArea(recentre: Boolean) {
         val googleMap = map ?: return
         val settings = eventModel.settings
         val centre = LatLng(settings.latitude, settings.longitude)
         displayedArea = settings
-        findViewById<TextView>(R.id.mapStatus).text =
-            getString(R.string.map_search_area, settings.locationName, settings.radiusMiles)
-
-        // This circle is the actual search radius, rather than an illustrative map marker.
         radiusCircle?.remove()
         radiusCircle = googleMap.addCircle(CircleOptions()
             .center(centre)
@@ -94,17 +230,23 @@ class QuestMapActivity : AppCompatActivity() {
             .strokeColor(ContextCompat.getColor(this, R.color.forest_green))
             .strokeWidth(3f)
             .fillColor(0x18244B3C))
-
         if (recentre) {
-            // A larger radius needs a wider camera view. Users can pan and zoom freely afterwards.
             val zoom = (12.0 - ln(settings.radiusMiles / 5.0) / ln(2.0)).toFloat()
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(centre, zoom))
         }
+        eventModel.preview.value?.let { updateStatus(it) }
     }
 
     override fun onStart() {
         super.onStart()
         if (::eventModel.isInitialized) eventModel.refreshSettings()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString("selected_event", selectedEventId)
+        outState.putString("search_keyword", eventModel.keyword)
+        outState.putString("category_name", eventModel.selectedCategory)
+        super.onSaveInstanceState(outState)
     }
 }
 

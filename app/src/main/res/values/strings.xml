@@ -108,4 +108,15 @@
     <string name="ticketmaster_keyword_suffix">\u0020matching “%1$s”</string>
     <string name="map_loading">Loading map…</string>
     <string name="map_search_area">%1$s · %2$d miles</string>
+    <string name="map_events_status">%1$s · %2$d miles · %3$d of %4$d events loaded\nTap a pin to preview an event.</string>
+    <string name="map_events_unmapped">%1$d loaded events have no venue coordinates.</string>
+    <string name="map_no_coordinates">No loaded events have venue coordinates. Try loading more or another search area.</string>
+    <string name="map_shared_venue">%1$d events at this location</string>
+    <string name="map_event_choice">%1$s — %2$s, %3$s</string>
+    <string name="venue_events_heading">Choose your quest</string>
+    <string name="venue_events_help">Select an event to preview it on the map.</string>
+    <string name="select_venue_event">Select event</string>
+    <string name="close_venue_events">Back to map</string>
+    <string name="venue_events_unavailable">These events are unavailable. Return to the map and try again.</string>
+    <string name="select_venue_event_description">Select %1$s</string>
 </resources>
