@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="56dp"
+    android:viewportWidth="48"
+    android:viewportHeight="56">
+    <!-- A subtle halo and brighter border identify the selected quest. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#F1D17A"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="7"
+        android:strokeLineJoin="round"
+        android:pathData="M24,4 C30,8 36,8 42,8 L42,28 C42,39 33,46 24,53 C15,46 6,39 6,28 L6,8 C12,8 18,8 24,4 Z" />
+    <path
+        android:fillColor="@color/forest_green"
+        android:strokeColor="#F1D17A"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M24,4 C30,8 36,8 42,8 L42,28 C42,39 33,46 24,53 C15,46 6,39 6,28 L6,8 C12,8 18,8 24,4 Z" />
+</vector>

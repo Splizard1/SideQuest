@@ -16,7 +16,6 @@ import com.example.sidequest.navigation.eventDetailsIntent
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.Circle
 import com.google.android.gms.maps.model.CircleOptions
 import com.google.android.gms.maps.model.LatLng
@@ -38,6 +37,7 @@ class QuestMapActivity : AppCompatActivity() {
     private var selectedEventId: String? = null
     private val markers = mutableListOf<Marker>()
     private val markerEvents = mutableMapOf<String, List<Event>>()
+    private val markerIcons by lazy { QuestMarkerIcons(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -135,19 +135,15 @@ class QuestMapActivity : AppCompatActivity() {
         markerEvents.clear()
         groupEventsForMap(events).forEach { group ->
             val event = group.first()
-            val hue = when (event.category) {
-                "Music" -> BitmapDescriptorFactory.HUE_ORANGE
-                "Sports" -> BitmapDescriptorFactory.HUE_GREEN
-                "Arts & Theatre" -> BitmapDescriptorFactory.HUE_VIOLET
-                "Film" -> BitmapDescriptorFactory.HUE_AZURE
-                else -> BitmapDescriptorFactory.HUE_RED
-            }
             val marker = googleMap.addMarker(MarkerOptions()
                 .position(LatLng(event.latitude!!, event.longitude!!))
                 .title(if (group.size == 1) event.title
                     else getString(R.string.map_shared_venue, group.size))
                 .snippet(event.location)
-                .icon(BitmapDescriptorFactory.defaultMarker(hue)))
+                // The shield tip, rather than its centre, sits at the venue coordinate.
+                .anchor(0.5f, 53f / 56f)
+                .icon(markerIcons.icon(event.category, group.size,
+                    group.any { it.id == selectedEventId })))
             if (marker != null) {
                 markers.add(marker)
                 markerEvents[marker.id] = group
@@ -159,6 +155,7 @@ class QuestMapActivity : AppCompatActivity() {
 
     private fun selectEvent(event: Event, moveCamera: Boolean = true) {
         selectedEventId = event.id
+        updateMarkerAppearance()
         findViewById<TextView>(R.id.mapEventCategory).text =
             getString(R.string.map_selected_category, event.category)
         findViewById<TextView>(R.id.mapEventTitle).text = event.title
@@ -180,6 +177,7 @@ class QuestMapActivity : AppCompatActivity() {
 
     private fun hidePreview() {
         selectedEventId = null
+        updateMarkerAppearance()
         findViewById<View>(R.id.selectedEventCard).visibility = View.GONE
         updateMapPadding()
     }
@@ -188,6 +186,17 @@ class QuestMapActivity : AppCompatActivity() {
         val card = findViewById<View>(R.id.selectedEventCard)
         val margin = (24 * resources.displayMetrics.density).toInt()
         map?.setPadding(0, 0, 0, if (card.visibility == View.VISIBLE) card.height + margin else 0)
+    }
+
+    private fun updateMarkerAppearance() {
+        // Reuse cached images, save calls.
+        markers.forEach { marker ->
+            val group = markerEvents[marker.id].orEmpty()
+            val event = group.firstOrNull() ?: return@forEach
+            val selected = group.any { it.id == selectedEventId }
+            marker.setIcon(markerIcons.icon(event.category, group.size, selected))
+            marker.zIndex = if (selected) 2f else 1f
+        }
     }
 
     private fun updateStatus(result: TicketmasterPreview) {
