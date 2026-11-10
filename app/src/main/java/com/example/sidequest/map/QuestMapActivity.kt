@@ -1,6 +1,7 @@
 package com.example.sidequest.map
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -18,9 +19,12 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.Circle
 import com.google.android.gms.maps.model.CircleOptions
+import com.google.android.gms.maps.model.Dash
+import com.google.android.gms.maps.model.Gap
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -63,6 +67,14 @@ class QuestMapActivity : AppCompatActivity() {
             as SupportMapFragment
         fragment.getMapAsync { googleMap ->
             map = googleMap
+            // A flat atlas presentation suits the journal theme better than modern 3D buildings.
+            googleMap.isBuildingsEnabled = false
+            googleMap.setIndoorEnabled(false)
+
+            val style = MapStyleOptions.loadRawResourceStyle(this, R.raw.quest_map_style)
+            if (!googleMap.setMapStyle(style)) {
+                Log.w("QuestMap", "Custom map styling was rejected - using the default map.")
+            }
             googleMap.uiSettings.isMapToolbarEnabled = false
             googleMap.uiSettings.isMyLocationButtonEnabled = false
             googleMap.setOnMarkerClickListener { marker ->
@@ -236,9 +248,11 @@ class QuestMapActivity : AppCompatActivity() {
         radiusCircle = googleMap.addCircle(CircleOptions()
             .center(centre)
             .radius(settings.radiusMiles * 1609.344)
-            .strokeColor(ContextCompat.getColor(this, R.color.forest_green))
-            .strokeWidth(3f)
-            .fillColor(0x18244B3C))
+            .strokeColor(ContextCompat.getColor(this, R.color.antique_gold))
+            .strokeWidth(2 * resources.displayMetrics.density)
+            .strokePattern(listOf(Dash(8 * resources.displayMetrics.density),
+                Gap(5 * resources.displayMetrics.density)))
+            .fillColor(0x06C59A48))
         if (recentre) {
             val zoom = (12.0 - ln(settings.radiusMiles / 5.0) / ln(2.0)).toFloat()
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(centre, zoom))
