@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.widget.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,13 +8,13 @@
     android:padding="20dp">
 
     <!-- Keep the venue heading visible while the selectable event cards scroll. -->
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         style="@style/SideQuest.SectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/venue_events_heading" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/venueEventsLocation"
         style="@style/SideQuest.BodySecondary"
         android:layout_width="match_parent"
@@ -25,16 +25,16 @@
         android:drawableTint="@color/forest_green"
         tools:text="Swansea Arena, Swansea" />
 
-    <View style="@style/SideQuest.JournalDivider" />
+    <android.view.View style="@style/SideQuest.JournalDivider" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         style="@style/SideQuest.BodySecondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
         android:text="@string/venue_events_help" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/venueEventsStatus"
         style="@style/SideQuest.BodySecondary"
         android:layout_width="match_parent"
@@ -57,4 +57,4 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="@string/close_venue_events" />
-</LinearLayout>
+</android.widget.LinearLayout>

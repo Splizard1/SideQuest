@@ -12,14 +12,14 @@
     app:strokeColor="@color/antique_gold"
     app:strokeWidth="1dp">
 
-    <LinearLayout
+    <android.widget.LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_journal_page"
         android:orientation="vertical"
         android:padding="12dp">
 
-        <LinearLayout
+        <android.widget.LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -35,7 +35,7 @@
                 app:shapeAppearanceOverlay="@style/SideQuest.ThumbnailShape"
                 tools:src="@drawable/waterfall" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/venueEventTitle"
                 style="@style/SideQuest.QuestTitle"
                 android:layout_width="0dp"
@@ -43,9 +43,9 @@
                 android:layout_weight="1"
                 android:textSize="17sp"
                 tools:text="Live Music at the Arena" />
-        </LinearLayout>
+        </android.widget.LinearLayout>
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/venueEventDate"
             style="@style/SideQuest.BodySecondary"
             android:layout_width="match_parent"
@@ -53,7 +53,7 @@
             android:layout_marginTop="12dp"
             tools:text="Sat, 12 Dec 2026 · 7:30 pm" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/venueEventPrice"
             style="@style/SideQuest.BodySecondary"
             android:layout_width="match_parent"
@@ -70,5 +70,5 @@
             android:text="@string/select_venue_event"
             app:icon="@drawable/ic_arrow_forward"
             app:iconGravity="textEnd" />
-    </LinearLayout>
+    </android.widget.LinearLayout>
 </com.google.android.material.card.MaterialCardView>

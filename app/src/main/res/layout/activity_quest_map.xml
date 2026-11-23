@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<android.widget.LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -18,7 +18,7 @@
         app:title="@string/quest_map" />
 
     <!-- Search area feedback -->
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/mapStatus"
         style="@style/SideQuest.BodySecondary"
         android:layout_width="match_parent"
@@ -36,7 +36,7 @@
         android:visibility="gone"
         android:text="@string/load_more_events" />
 
-    <FrameLayout
+    <android.widget.FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -49,20 +49,20 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <LinearLayout
+        <android.widget.LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <FrameLayout
+            <android.widget.FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1">
 
                 <!-- Venue markers are drawn by the Google Maps SDK using API coordinates. -->
 
-                <LinearLayout
+                <android.widget.LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
@@ -94,11 +94,11 @@
                         app:tint="@color/forest_green"
                         app:srcCompat="@drawable/ic_my_location" />
 
-                </LinearLayout>
+                </android.widget.LinearLayout>
 
-            </FrameLayout>
+            </android.widget.FrameLayout>
 
-            <FrameLayout
+            <android.widget.FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
@@ -116,14 +116,14 @@
                     app:strokeColor="@color/antique_gold"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <android.widget.LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="16dp"
                         android:background="@drawable/bg_journal_page">
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/mapEventCategory"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -134,7 +134,7 @@
                             android:drawableTint="@color/forest_green"
                             android:gravity="center_vertical" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/mapEventTitle"
                             style="@style/SideQuest.SectionTitle"
                             android:layout_width="match_parent"
@@ -144,10 +144,10 @@
                             android:text="@string/example_quest_title"
                             android:textSize="20sp" />
 
-                        <View
+                        <android.view.View
                             style="@style/SideQuest.JournalDivider" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/mapEventLocation"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -159,7 +159,7 @@
                             android:drawableTint="@color/forest_green"
                             android:gravity="center_vertical" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/mapEventDate"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -171,7 +171,7 @@
                             android:drawableTint="@color/forest_green"
                             android:gravity="center_vertical" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/mapEventCost"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -190,15 +190,15 @@
                             app:icon="@drawable/ic_arrow_forward"
                             app:iconGravity="textEnd" />
 
-                    </LinearLayout>
+                    </android.widget.LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 
-            </FrameLayout>
+            </android.widget.FrameLayout>
 
-        </LinearLayout>
+        </android.widget.LinearLayout>
 
-    </FrameLayout>
+    </android.widget.FrameLayout>
 
     <!-- Shared navigation styling, separate to scrolling -->
 
@@ -208,4 +208,4 @@
         android:layout_height="wrap_content"
         app:menu="@menu/bottom_nav_menu" />
 
-</LinearLayout>
+</android.widget.LinearLayout>

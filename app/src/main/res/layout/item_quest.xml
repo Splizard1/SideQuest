@@ -10,18 +10,18 @@
     app:strokeColor="@color/antique_gold"
     app:strokeWidth="1dp">
 
-    <LinearLayout
+    <android.widget.LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <FrameLayout
+        <android.widget.FrameLayout
             android:layout_width="match_parent"
             android:layout_height="180dp">
 
             <!-- Event photograph fills the image area using centerCrop. -->
 
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/questImage"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -31,9 +31,9 @@
                 android:scaleType="centerCrop"
                 tools:src="@drawable/waterfall" />
 
-        </FrameLayout>
+        </android.widget.FrameLayout>
 
-        <LinearLayout
+        <android.widget.LinearLayout
             style="@style/SideQuest.JournalPage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,17 +54,17 @@
 
             <!-- Quest information populated by the RecyclerView -->
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/questTitle"
                 style="@style/SideQuest.QuestTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 tools:text="@string/example_quest_title" />
 
-            <View
+            <android.view.View
                 style="@style/SideQuest.JournalDivider" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/questDate"
                 style="@style/SideQuest.BodySecondary"
                 android:layout_width="match_parent"
@@ -75,7 +75,7 @@
                 android:drawableTint="@color/forest_green"
                 android:gravity="center_vertical" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/questLocation"
                 style="@style/SideQuest.BodySecondary"
                 android:layout_width="match_parent"
@@ -98,8 +98,8 @@
                 app:icon="@drawable/ic_arrow_forward"
                 app:iconGravity="textEnd" />
 
-        </LinearLayout>
+        </android.widget.LinearLayout>
 
-    </LinearLayout>
+    </android.widget.LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

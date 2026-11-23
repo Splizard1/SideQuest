@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<android.widget.ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -10,7 +10,7 @@
     tools:context=".auth.LoginActivity">
 
     <!-- Scrollable journal page accommodates the keyboard and larger text. -->
-    <LinearLayout
+    <android.widget.LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
@@ -18,7 +18,7 @@
         android:padding="24dp">
 
         <!-- Decorative compass and the Cinzel heading style. -->
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_marginBottom="16dp"
@@ -26,7 +26,7 @@
             app:srcCompat="@drawable/ic_compass"
             app:tint="@color/forest_green" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             style="@style/SideQuest.SectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,7 +34,7 @@
             android:text="@string/app_name"
             android:textSize="36sp" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             style="@style/SideQuest.BodySecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -42,7 +42,7 @@
             android:gravity="center"
             android:text="@string/login_welcome" />
 
-        <View
+        <android.view.View
             style="@style/SideQuest.JournalDivider"
             android:layout_width="160dp"
             android:layout_marginTop="20dp"
@@ -53,13 +53,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <LinearLayout
+            <android.widget.LinearLayout
                 style="@style/SideQuest.JournalPage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     style="@style/SideQuest.SectionTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -118,7 +118,7 @@
                     android:indeterminate="true"
                     android:visibility="gone" />
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/authMessage"
                     style="@style/SideQuest.BodySecondary"
                     android:layout_width="match_parent"
@@ -145,10 +145,10 @@
                     android:minHeight="52dp"
                     android:text="@string/register_action" />
 
-            </LinearLayout>
+            </android.widget.LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-    </LinearLayout>
+    </android.widget.LinearLayout>
 
-</ScrollView>
+</android.widget.ScrollView>

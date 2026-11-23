@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<android.widget.FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,7 +8,7 @@
     android:fitsSystemWindows="true"
     tools:background="@color/parchment">
 
-    <LinearLayout
+    <android.widget.LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             app:contentInsetStart="4dp">
 
-            <LinearLayout
+            <android.widget.LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -42,7 +42,7 @@
                     app:iconPadding="0dp"
                     app:iconTint="?attr/colorPrimary" />
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -52,19 +52,19 @@
                     android:text="@string/quest_details"
                     android:textAppearance="@style/TextAppearance.SideQuest.ToolbarTitle" />
 
-            </LinearLayout>
+            </android.widget.LinearLayout>
 
         </com.google.android.material.appbar.MaterialToolbar>
 
         <!-- Event content scrolls independently of the bottom action buttons. -->
 
-        <ScrollView
+        <android.widget.ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:fillViewport="true">
 
-            <LinearLayout
+            <android.widget.LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -76,7 +76,7 @@
 
                     <!-- Rounded event image card. -->
 
-                    <ImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/detailImage"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -90,7 +90,7 @@
 
                 <!-- Selected quest title and category. -->
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/detailTitle"
                     style="@style/SideQuest.QuestTitle"
                     android:layout_width="match_parent"
@@ -114,13 +114,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp">
 
-                    <LinearLayout
+                    <android.widget.LinearLayout
                         style="@style/SideQuest.JournalPage"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             style="@style/SideQuest.Heading"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -134,7 +134,7 @@
 
                         <!-- Date and time, populated from the selected event. -->
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/detailDate"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -142,7 +142,7 @@
                             android:textColor="@color/dark_ink"
                             tools:text="Saturday, 24 October" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/detailTime"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -150,10 +150,10 @@
                             android:layout_marginTop="6dp"
                             tools:text="10:00 AM – 5:00 PM" />
 
-                        <View
+                        <android.view.View
                             style="@style/SideQuest.JournalDivider" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             style="@style/SideQuest.Heading"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -167,7 +167,7 @@
 
                         <!-- Venue information and a visual placeholder for viewing the location on a map. -->
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/detailLocation"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -189,10 +189,10 @@
                             app:iconPadding="8dp"
                             app:strokeColor="@color/antique_gold" />
 
-                        <View
+                        <android.view.View
                             style="@style/SideQuest.JournalDivider" />
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             style="@style/SideQuest.Heading"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -206,7 +206,7 @@
 
                         <!-- Entry price or booking cost information. -->
 
-                        <TextView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/detailEntryCost"
                             style="@style/SideQuest.BodySecondary"
                             android:layout_width="match_parent"
@@ -214,11 +214,11 @@
                             android:layout_marginTop="6dp"
                             tools:text="Free entry" />
 
-                    </LinearLayout>
+                    </android.widget.LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     style="@style/SideQuest.SectionTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -232,7 +232,7 @@
 
                 <!-- Quest description-->
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/detailDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -242,13 +242,13 @@
                     android:textSize="16sp"
                     android:textColor="@color/dark_ink" />
 
-            </LinearLayout>
+            </android.widget.LinearLayout>
 
-        </ScrollView>
+        </android.widget.ScrollView>
 
         <!-- Bottom actions, separate to scrolling -->
 
-        <LinearLayout
+        <android.widget.LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -308,8 +308,8 @@
                 app:iconSize="18dp"
                 app:iconPadding="6dp" />
 
-        </LinearLayout>
+        </android.widget.LinearLayout>
 
-    </LinearLayout>
+    </android.widget.LinearLayout>
 
-</FrameLayout>
+</android.widget.FrameLayout>
