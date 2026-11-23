@@ -8,6 +8,7 @@ import com.example.sidequest.events.TicketmasterPreviewViewModel
 import com.example.sidequest.location.SearchLocationController
 import com.example.sidequest.map.QuestMapActivity
 import com.example.sidequest.navigation.eventDetailsIntent
+import com.example.sidequest.saved.SavedQuestsActivity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -35,7 +36,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // The toolbar's overflow menu includes Sign out, defined in top_bar_explore_menu.xml.
         findViewById<MaterialToolbar>(R.id.exploreToolbar).setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_sign_out) {
                 // End the Firebase session before returning to the login screen.
@@ -76,12 +76,10 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_saved -> {
-                    Snackbar.make(
-                        bottomNavigation,
-                        "Quest Log coming soon!",
-                        Snackbar.LENGTH_SHORT
-                    ).show()
-                    false
+                    startActivity(Intent(this, SavedQuestsActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    true
                 }
 
                 R.id.nav_profile -> {
@@ -102,7 +100,6 @@ class MainActivity : AppCompatActivity() {
         val model = ViewModelProvider(this)[TicketmasterPreviewViewModel::class.java]
         eventModel = model
         // Search is submitted with the keyboard's Search key, rather than on every keystroke.
-        // Restoring the query also covers Activity recreation after process death.
         if (savedInstanceState != null) {
             // Restore keyword and category together, so we only start one new request.
             model.updateFilters(

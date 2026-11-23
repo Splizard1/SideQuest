@@ -14,6 +14,8 @@ import com.example.sidequest.events.TicketmasterPreviewViewModel
 import com.example.sidequest.location.EventSearchSettings
 import com.example.sidequest.location.SearchLocationController
 import com.example.sidequest.navigation.eventDetailsIntent
+import com.example.sidequest.saved.SavedQuestsActivity
+import android.content.Intent
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
@@ -31,7 +33,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import kotlin.math.ln
 
-/** Real venue pins with an XML preview card - the API search uses Explore's filters. */
 class QuestMapActivity : AppCompatActivity() {
     private lateinit var eventModel: TicketmasterPreviewViewModel
     private var map: GoogleMap? = null
@@ -127,8 +128,10 @@ class QuestMapActivity : AppCompatActivity() {
                 R.id.nav_explore -> { finish(); true }
                 R.id.nav_map -> true
                 R.id.nav_saved -> {
-                    Snackbar.make(bottomNavigation, R.string.quest_log_coming_soon, Snackbar.LENGTH_SHORT).show()
-                    false
+                    startActivity(Intent(this, SavedQuestsActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    true
                 }
                 R.id.nav_profile -> {
                     Snackbar.make(bottomNavigation, R.string.profile_coming_soon, Snackbar.LENGTH_SHORT).show()
@@ -262,6 +265,7 @@ class QuestMapActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_map
         if (::eventModel.isInitialized) eventModel.refreshSettings()
     }
 

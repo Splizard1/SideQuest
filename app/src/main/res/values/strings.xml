@@ -130,4 +130,13 @@
     <string name="saved_quest_permission_error">Saved quests could not be accessed. Check that the Firestore rules have been published, then retry.</string>
     <string name="saved_quest_connection_error">Could not reach saved quests. Check your connection and retry.</string>
     <string name="saved_quest_error">Could not update saved quests. Please try again.</string>
+    <string name="saved_quests_heading">Quest Log</string>
+    <string name="saved_quests_empty">Your Quest Log is empty. Save an event from Quest Details to find it here.</string>
+    <string name="saved_quests_discover">Discover quests</string>
+    <string name="saved_quests_retry">Refresh saved quests</string>
+    <string name="saved_quests_load_error">Could not load saved quests. Check your connection and try again.</string>
+    <string name="saved_quests_cached">Showing locally stored data. It may not include your latest changes.</string>
+    <string name="saved_quests_no_cache">No saved quests are available locally. Connect to the internet and refresh your list.</string>
+    <string name="saved_quests_invalid">Your saved events could not be displayed. Try saving an event again from Explore.</string>
+    <string name="saved_quests_skipped">Some saved events could not be displayed.</string>
 </resources>

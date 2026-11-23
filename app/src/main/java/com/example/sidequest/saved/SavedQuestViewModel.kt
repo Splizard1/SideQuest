@@ -65,7 +65,7 @@ class SavedQuestViewModel : ViewModel() {
         mutableState.value = SavedQuestState(busy = true, saved = wasSaved)
         val reference = document(uid, selected.id)
         val operation = if (wasSaved) reference.delete() else {
-            // Keep a snapshot for the future Saved screen, in case the API event disappears.
+            // Keep a snapshot for the Saved screen, in case the API event disappears.
             val data = mapOf(
                 "eventId" to selected.id,
                 "title" to selected.title,
@@ -85,7 +85,6 @@ class SavedQuestViewModel : ViewModel() {
         operation.addOnCompleteListener { task ->
             if (!isCurrent(version, uid)) return@addOnCompleteListener
             mutableState.value = if (task.isSuccessful) {
-                // The Save/Unsave button confirms success without an additional message.
                 SavedQuestState(saved = !wasSaved)
             } else {
                 // Preserve the last confirmed state so a failed operation can be attepted again.

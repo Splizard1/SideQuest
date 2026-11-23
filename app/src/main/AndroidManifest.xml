@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Approximate foreground location is sufficient for a nearby event search. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
@@ -37,6 +36,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".map.QuestMapActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".saved.SavedQuestsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
