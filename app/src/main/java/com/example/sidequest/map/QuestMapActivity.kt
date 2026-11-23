@@ -115,6 +115,10 @@ class QuestMapActivity : AppCompatActivity() {
         }
 
         val filterSource = savedInstanceState ?: intent.extras
+        if (filterSource?.containsKey("date_first") == true) {
+            eventModel.selectDates(com.example.sidequest.events.EventDateRange(
+                filterSource.getLong("date_first"), filterSource.getLong("date_last")))
+        }
         eventModel.updateFilters(
             filterSource?.getString("search_keyword") ?: eventModel.keyword,
             filterSource?.getString("category_name") ?: eventModel.selectedCategory
@@ -273,6 +277,10 @@ class QuestMapActivity : AppCompatActivity() {
         outState.putString("selected_event", selectedEventId)
         outState.putString("search_keyword", eventModel.keyword)
         outState.putString("category_name", eventModel.selectedCategory)
+        eventModel.dateRange?.let {
+            outState.putLong("date_first", it.firstDay)
+            outState.putLong("date_last", it.lastDay)
+        }
         super.onSaveInstanceState(outState)
     }
 }

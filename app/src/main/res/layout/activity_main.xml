@@ -51,6 +51,16 @@
             android:layout_marginHorizontal="16dp"
             android:text="@string/change_search_location"
             app:icon="@drawable/ic_location_pin" />
+        <!-- Date selection applies alongside the category and search area. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/eventDateFilterButton"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:text="@string/event_dates_any"
+            app:icon="@drawable/ic_calendar" />
+
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/ticketmasterPreview"
             style="@style/SideQuest.BodySecondary"

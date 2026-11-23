@@ -16,7 +16,8 @@ object TicketmasterRequest {
         segmentName: String? = null,
         page: Int = 0,
         keyword: String = "",
-        classificationName: String? = null
+        classificationName: String? = null,
+        dateRange: EventDateRange? = null
     ): String {
         require(apiKey.isNotBlank()) { "A Ticketmaster API key is required" }
         require(page >= 0) { "Page must not be negative" }
@@ -31,12 +32,13 @@ object TicketmasterRequest {
             "radius" to settings.radiusMiles.toString(),
             "unit" to "miles",
             "countryCode" to "GB",
-            "startDateTime" to dateFormat.format(Date()),
+            "startDateTime" to dateFormat.format(Date(maxOf(System.currentTimeMillis(), dateRange?.startMillis() ?: 0L))),
             "sort" to "date,asc",
             "size" to "20",
             "page" to page.toString()
         )
 
+        dateRange?.let { parameters["endDateTime"] = dateFormat.format(Date(it.endMillis())) }
         if (!segmentName.isNullOrBlank()) parameters["segmentName"] = segmentName
         // This can match a specific genre, such as Comedy, as well as broader classifications.
         if (!classificationName.isNullOrBlank()) parameters["classificationName"] = classificationName

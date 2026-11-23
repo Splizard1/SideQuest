@@ -35,6 +35,14 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
         private set
     var selectedCategory: String = ""
         private set
+    var dateRange: EventDateRange? = null
+        private set
+
+    fun selectDates(range: EventDateRange?) {
+        if (dateRange == range) return
+        dateRange = range
+        restartSearch()
+    }
 
     // Keep our useful choices visible, including Comedy even if the first page has none.
     val categories = TicketmasterCategories.filters.keys.toList()
@@ -88,7 +96,7 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
     }
 
     private fun restartSearch() {
-        // New filters reset pagination; generation stops old results mixing into the new search.
+        // New filters reset pagination
         generation++
         request?.cancel()
         busy = false
@@ -118,7 +126,7 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
         val address = TicketmasterRequest.eventsUrl(
             BuildConfig.TICKETMASTER_API_KEY, settings, segmentName = categoryFilter.segmentName,
             page = page, keyword = keyword,
-            classificationName = categoryFilter.classificationName)
+            classificationName = categoryFilter.classificationName, dateRange = dateRange)
         request = Ion.with(getApplication<Application>())
             .load(address)
             .setTimeout(15_000)
@@ -167,7 +175,7 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
     }
 }
 
-/** Event IDs can repeat between changing pages; append each event only once. */
+/** Append each event only once. */
 internal fun mergeEventPages(existing: List<Event>, incoming: List<Event>): List<Event> =
     (existing + incoming).distinctBy { it.id }
 

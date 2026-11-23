@@ -10,6 +10,45 @@ import java.net.URI
 import java.net.URLDecoder
 
 class TicketmasterRequestTest {
+    private fun utc(value: String): Long = java.text.SimpleDateFormat(
+        "yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US).apply {
+        timeZone = java.util.TimeZone.getTimeZone("UTC")
+    }.parse(value)!!.time
+
+    @Test
+    fun selectedSummerDatesIncludeWholeUkDaysAndSurvivePagination() {
+        val range = EventDateRange(utc("2030-07-01T00:00:00Z"), utc("2030-07-02T00:00:00Z"))
+        for (page in listOf(0, 1)) {
+            val query = parameters(TicketmasterRequest.eventsUrl(
+                "test-key", EventSearchSettings(), segmentName = "Music", page = page,
+                keyword = "live", dateRange = range))
+            assertEquals("2030-06-30T23:00:00Z", query["startDateTime"])
+            assertEquals("2030-07-02T22:59:59Z", query["endDateTime"])
+            assertEquals("Music", query["segmentName"])
+            assertEquals("live", query["keyword"])
+            assertEquals(page.toString(), query["page"])
+        }
+    }
+
+    @Test
+    fun singleDayAtClockChangeUsesActualUkDayLength() {
+        val day = utc("2030-03-31T00:00:00Z")
+        val range = EventDateRange(day, day)
+        assertEquals(utc("2030-03-31T00:00:00Z"), range.startMillis())
+        assertEquals(utc("2030-03-31T22:59:59Z"), range.endMillis())
+    }
+
+    @Test
+    fun clearingDatesRemovesUpperLimit() {
+        val query = parameters(TicketmasterRequest.eventsUrl("test-key", EventSearchSettings()))
+        assertFalse(query.containsKey("endDateTime"))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun reversedDatesAreRejected() {
+        EventDateRange(2L, 1L)
+    }
+
     private fun parameters(url: String) = URI(url).rawQuery.split("&").associate {
         val parts = it.split("=", limit = 2)
         parts[0] to URLDecoder.decode(parts[1], "UTF-8")

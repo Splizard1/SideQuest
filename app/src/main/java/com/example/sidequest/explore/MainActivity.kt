@@ -30,6 +30,7 @@ import com.google.android.material.button.MaterialButton
 
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var dateControls: EventDateFilterController
     private lateinit var eventModel: TicketmasterPreviewViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +42,9 @@ class MainActivity : AppCompatActivity() {
                 // End the Firebase session before returning to the login screen.
                 FirebaseAuth.getInstance().signOut()
                 returnToLogin()
+                true
+            } else if (item.itemId == R.id.action_filter_quests) {
+                dateControls.show()
                 true
             } else false
         }
@@ -70,6 +74,10 @@ class MainActivity : AppCompatActivity() {
                         // Keep Map on the same keyword and category as the Quest Board.
                         putExtra("search_keyword", eventModel.keyword)
                         putExtra("category_name", eventModel.selectedCategory)
+                        eventModel.dateRange?.let {
+                            putExtra("date_first", it.firstDay)
+                            putExtra("date_last", it.lastDay)
+                        }
                     }
                     startActivity(intent)
                     true
@@ -106,6 +114,14 @@ class MainActivity : AppCompatActivity() {
                 savedInstanceState.getString("search_keyword", model.keyword),
                 savedInstanceState.getString("category_name", model.selectedCategory))
         }
+        if (savedInstanceState?.containsKey("date_first") == true) {
+            model.selectDates(com.example.sidequest.events.EventDateRange(
+                savedInstanceState.getLong("date_first"), savedInstanceState.getLong("date_last")))
+        }
+        dateControls = EventDateFilterController(this, model)
+        val dateButton = findViewById<MaterialButton>(R.id.eventDateFilterButton)
+        dateButton.text = dateControls.label()
+        dateButton.setOnClickListener { dateControls.show() }
         val searchItem = findViewById<MaterialToolbar>(R.id.exploreToolbar)
             .menu.findItem(R.id.action_search_quests)
         val searchView = searchItem.actionView as SearchView
@@ -198,6 +214,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         model.preview.observe(this) { result ->
+            dateButton.text = dateControls.label()
             events = result.events
             // Keep useful status messages, but hide the count when event cards are available.
             summary.visibility = if (result.loading || result.error != null || events.isEmpty())
@@ -248,6 +265,10 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("search_keyword", eventModel.keyword)
         outState.putString("category_name", eventModel.selectedCategory)
+        eventModel.dateRange?.let {
+            outState.putLong("date_first", it.firstDay)
+            outState.putLong("date_last", it.lastDay)
+        }
         super.onSaveInstanceState(outState)
     }
 }

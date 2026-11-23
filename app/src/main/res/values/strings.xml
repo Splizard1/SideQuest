@@ -139,4 +139,13 @@
     <string name="saved_quests_no_cache">No saved quests are available locally. Connect to the internet and refresh your list.</string>
     <string name="saved_quests_invalid">Your saved events could not be displayed. Try saving an event again from Explore.</string>
     <string name="saved_quests_skipped">Some saved events could not be displayed.</string>
+    <!-- Date filtering: has no upper date limit. -->
+    <string name="event_dates_title">Filter by date</string>
+    <string name="event_dates_choose">Choose start and end dates</string>
+    <string name="event_dates_any">Dates: Any upcoming</string>
+    <string name="event_dates_selected">Dates: %1$s – %2$s</string>
+    <string-array name="event_date_options">
+        <item>Choose date range</item>
+        <item>Clear dates — any upcoming</item>
+    </string-array>
 </resources>
