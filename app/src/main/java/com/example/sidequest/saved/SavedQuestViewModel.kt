@@ -85,8 +85,8 @@ class SavedQuestViewModel : ViewModel() {
         operation.addOnCompleteListener { task ->
             if (!isCurrent(version, uid)) return@addOnCompleteListener
             mutableState.value = if (task.isSuccessful) {
-                SavedQuestState(saved = !wasSaved, message =
-                    if (wasSaved) R.string.saved_quest_removed else R.string.saved_quest_success)
+                // The Save/Unsave button confirms success without an additional message.
+                SavedQuestState(saved = !wasSaved)
             } else {
                 // Preserve the last confirmed state so a failed operation can be attepted again.
                 SavedQuestState(saved = wasSaved, message = errorMessage(task.exception), failed = true)
