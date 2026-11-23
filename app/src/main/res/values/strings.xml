@@ -119,4 +119,15 @@
     <string name="close_venue_events">Back to map</string>
     <string name="venue_events_unavailable">These events are unavailable. Return to the map and try again.</string>
     <string name="select_venue_event_description">Select %1$s</string>
+    <string name="unsave_quest">Unsave Quest</string>
+    <string name="saved_quest_checking">Checking saved quest…</string>
+    <string name="saved_quest_saving">Saving…</string>
+    <string name="saved_quest_removing">Removing…</string>
+    <string name="saved_quest_retry">Retry saved status</string>
+    <string name="saved_quest_success">Quest saved to your account.</string>
+    <string name="saved_quest_removed">Quest removed from your saved quests.</string>
+    <string name="saved_quest_sign_in">Sign in to save this quest.</string>
+    <string name="saved_quest_permission_error">Saved quests could not be accessed. Check that the Firestore rules have been published, then retry.</string>
+    <string name="saved_quest_connection_error">Could not reach saved quests. Check your connection and retry.</string>
+    <string name="saved_quest_error">Could not update saved quests. Please try again.</string>
 </resources>

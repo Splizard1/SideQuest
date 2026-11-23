@@ -9,6 +9,10 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.koushikdutta.ion.Ion
+import android.view.View
+import androidx.lifecycle.ViewModelProvider
+import com.example.sidequest.events.Event
+import com.example.sidequest.saved.SavedQuestViewModel
 
 class EventDetailsActivity : AppCompatActivity() {
 
@@ -64,6 +68,44 @@ class EventDetailsActivity : AppCompatActivity() {
 
         description.text = intent.getStringExtra("event_description")
             ?: getString(R.string.event_description_unavailable)
+
+        // Use the same event snapshot for the saved document and the SAved screen.
+        val selectedEvent = Event(
+            id = intent.getStringExtra("event_id").orEmpty(),
+            title = eventTitle,
+            date = eventDate,
+            location = eventLocation,
+            category = eventCategory,
+            time = eventTime,
+            entryCost = findViewById<TextView>(R.id.detailEntryCost).text.toString(),
+            imageUrl = intent.getStringExtra("event_image_url"),
+            description = description.text.toString(),
+            latitude = if (intent.hasExtra("event_latitude"))
+                intent.getDoubleExtra("event_latitude", 0.0) else null,
+            longitude = if (intent.hasExtra("event_longitude"))
+                intent.getDoubleExtra("event_longitude", 0.0) else null
+        )
+        val savedModel = ViewModelProvider(this)[SavedQuestViewModel::class.java]
+        val saveButton = findViewById<MaterialButton>(R.id.saveQuestButton)
+        val saveFeedback = findViewById<TextView>(R.id.savedQuestFeedback)
+        saveButton.setOnClickListener { savedModel.toggle() }
+        savedModel.state.observe(this) { state ->
+            saveButton.isEnabled = !state.busy
+            saveButton.setText(when {
+                state.busy && state.saved == null -> R.string.saved_quest_checking
+                state.busy && state.saved == true -> R.string.saved_quest_removing
+                state.busy -> R.string.saved_quest_saving
+                state.saved == null -> R.string.saved_quest_retry
+                state.saved -> R.string.unsave_quest
+                else -> R.string.save_quest
+            })
+            saveFeedback.visibility = if (state.message == null) View.GONE else View.VISIBLE
+            state.message?.let { saveFeedback.setText(it) }
+            saveFeedback.setTextColor(com.google.android.material.color.MaterialColors.getColor(
+                saveFeedback, if (state.failed) androidx.appcompat.R.attr.colorError
+                else com.google.android.material.R.attr.colorOnSurfaceVariant))
+        }
+        savedModel.bind(selectedEvent)
 
         // Return to the previous screen
         backButton.setOnClickListener {
