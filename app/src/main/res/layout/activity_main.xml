@@ -20,47 +20,11 @@
             style="@style/SideQuest.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="@string/app_name"
+            app:title="@string/available_quests"
             app:menu="@menu/top_bar_explore_menu" />
 
-        <!-- Quest Board heading with ornamental divider. -->
-
-        <androidx.appcompat.widget.AppCompatTextView
-            style="@style/SideQuest.SectionTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"
-            android:text="@string/available_quests"
-            android:textSize="24sp"
-            android:gravity="center" />
-
-        <android.view.View
-            style="@style/SideQuest.JournalDivider"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp" />
-
-        <!-- Live search summary, loading feedback and retry action. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/changeSearchLocationButton"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:text="@string/change_search_location"
-            app:icon="@drawable/ic_location_pin" />
-        <!-- Date selection applies alongside the category and search area. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/eventDateFilterButton"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:text="@string/event_dates_any"
-            app:icon="@drawable/ic_calendar" />
-
+        <!-- Location, radius and dates are accessed from the toolbar filter action. -->
+        <!-- Only loading, empty and error messages take space above the category chips. -->
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/ticketmasterPreview"
             style="@style/SideQuest.BodySecondary"

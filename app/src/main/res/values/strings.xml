@@ -18,7 +18,7 @@
     <string name="view_quest">View Quest</string>
     <string name="nav_explore">Explore</string>
     <string name="nav_map">Map</string>
-    <string name="nav_saved">Saved</string>
+    <string name="nav_saved">Journal</string>
     <string name="nav_profile">Profile</string>
     <string name="example_quest_title">Waterfall Adventure</string>
     <string name="example_quest_location">Bannau Brycheiniog</string>
@@ -130,7 +130,7 @@
     <string name="saved_quest_permission_error">Saved quests could not be accessed. Check that the Firestore rules have been published, then retry.</string>
     <string name="saved_quest_connection_error">Could not reach saved quests. Check your connection and retry.</string>
     <string name="saved_quest_error">Could not update saved quests. Please try again.</string>
-    <string name="saved_quests_heading">Quest Log</string>
+    <string name="saved_quests_heading">Quest Journal</string>
     <string name="saved_quests_empty">Your Quest Log is empty. Save an event from Quest Details to find it here.</string>
     <string name="saved_quests_discover">Discover quests</string>
     <string name="saved_quests_retry">Refresh saved quests</string>
@@ -159,4 +159,16 @@
     <string name="scheduled_quest_permission_error">Schedule could not be accessed. Check that the Firestore schedule rules have been published, then retry.</string>
     <string name="scheduled_quest_connection_error">Could not reach your schedule. Check your connection and retry.</string>
     <string name="scheduled_quest_error">Could not update your schedule. Please try again.</string>
+    <string name="journal_saved_tab">Saved</string>
+    <string name="journal_schedule_tab">Schedule</string>
+    <string name="schedule_empty">Your schedule is empty. Open a quest and tap Add to Schedule to plan your next adventure.</string>
+    <string name="schedule_load_error">Could not load your schedule. Please try again.</string>
+    <string name="schedule_no_cache">No scheduled quests are available offline. Connect and refresh to check your schedule.</string>
+    <string name="schedule_cached">Showing your offline schedule. Connect and refresh for the latest changes.</string>
+    <string name="schedule_invalid">Your scheduled quests could not be displayed because their stored details are incomplete.</string>
+    <string name="schedule_skipped">Some scheduled quests have incomplete details and could not be displayed.</string>
+    <string name="schedule_unknown_day">Date to be confirmed</string>
+    <string name="board_filter_location">Location and radius: %1$s</string>
+    <string name="board_filter_clear_dates">Clear date filter</string>
+    <string name="board_filter_close">Close</string>
 </resources>

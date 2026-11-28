@@ -27,6 +27,16 @@ class SavedQuestsViewModel : ViewModel() {
     private var listener: ListenerRegistration? = null
     private var userId: String? = null
     private var generation = 0
+    var showingSchedule = false
+        private set
+
+    fun selectSchedule(schedule: Boolean) {
+        if (showingSchedule == schedule) return
+        stop()
+        showingSchedule = schedule
+        mutableState.value = SavedQuestsState()
+        start()
+    }
     private val mutableState = MutableLiveData(SavedQuestsState())
     val state: LiveData<SavedQuestsState> = mutableState
 
@@ -45,15 +55,18 @@ class SavedQuestsViewModel : ViewModel() {
         if (listener != null) return
         val version = ++generation
         mutableState.value = mutableState.value!!.copy(loading = true, error = null)
-        listener = database.collection("users").document(uid).collection("savedQuests")
-            .orderBy("savedAt", Query.Direction.DESCENDING)
+        // Query the two collections independently; switching tabs clears the previous list.
+        val collection = if (showingSchedule) "scheduledQuests" else "savedQuests"
+        val query = database.collection("users").document(uid).collection(collection)
+        listener = (if (showingSchedule) query else query.orderBy("savedAt", Query.Direction.DESCENDING))
             .addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
                 if (version != generation || auth.currentUser?.uid != uid) return@addSnapshotListener
                 if (error != null || snapshot == null) {
                     val message = when (error?.code) {
-                        FirebaseFirestoreException.Code.PERMISSION_DENIED -> R.string.saved_quest_permission_error
+                        FirebaseFirestoreException.Code.PERMISSION_DENIED -> if (showingSchedule)
+                            R.string.scheduled_quest_permission_error else R.string.saved_quest_permission_error
                         FirebaseFirestoreException.Code.UNAUTHENTICATED -> R.string.saved_quest_sign_in
-                        else -> R.string.saved_quests_load_error
+                        else -> if (showingSchedule) R.string.schedule_load_error else R.string.saved_quests_load_error
                     }
                     mutableState.value = mutableState.value!!.copy(loading = false, error = message)
                 } else {

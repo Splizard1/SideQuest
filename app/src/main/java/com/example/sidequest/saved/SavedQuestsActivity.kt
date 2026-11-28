@@ -8,6 +8,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.ConcatAdapter
+import com.google.android.material.tabs.TabLayout
+import com.example.sidequest.events.Event
+import com.example.sidequest.schedule.groupSchedule
+import com.example.sidequest.schedule.ScheduleDayAdapter
 import com.example.sidequest.R
 import com.example.sidequest.auth.LoginActivity
 import com.example.sidequest.explore.MainActivity
@@ -25,6 +30,16 @@ class SavedQuestsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_quests)
         model = ViewModelProvider(this)[SavedQuestsViewModel::class.java]
+        model.selectSchedule(savedInstanceState?.getBoolean("journal_schedule") ?: model.showingSchedule)
+        val tabs = findViewById<TabLayout>(R.id.journalTabs)
+        tabs.getTabAt(if (model.showingSchedule) 1 else 0)?.select()
+        tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) { model.selectSchedule(tab.position == 1) }
+            override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+            override fun onTabReselected(tab: TabLayout.Tab) = Unit
+        })
+        var displayedEvents: List<Event>? = null
+        var displayedSchedule: Boolean? = null
         val list = findViewById<RecyclerView>(R.id.savedQuestsList)
         val adapter = QuestAdapter(emptyList()) { startActivity(eventDetailsIntent(this, it)) }
         list.layoutManager = LinearLayoutManager(this)
@@ -33,16 +48,40 @@ class SavedQuestsActivity : AppCompatActivity() {
         findViewById<View>(R.id.discoverQuestsButton).setOnClickListener { openExplore() }
 
         model.state.observe(this) { state ->
-            adapter.submitList(state.events)
+            val schedule = model.showingSchedule
+            // Rebuild day sections only when the collection or events change, not cache metadata.
+            if (displayedSchedule != schedule || displayedEvents != state.events) {
+                if (schedule) {
+                    val sections = ConcatAdapter()
+                    groupSchedule(state.events).forEach { (day, events) ->
+                        sections.addAdapter(ScheduleDayAdapter(day, getString(R.string.schedule_unknown_day)))
+                        sections.addAdapter(QuestAdapter(events) {
+                            startActivity(eventDetailsIntent(this, it))
+                        })
+                    }
+                    list.adapter = sections
+                } else {
+                    list.adapter = adapter
+                    adapter.submitList(state.events)
+                }
+                if (displayedSchedule != schedule) list.scrollToPosition(0)
+                displayedSchedule = schedule
+                displayedEvents = state.events
+            }
             findViewById<View>(R.id.savedQuestsProgress).visibility =
                 if (state.loading) View.VISIBLE else View.GONE
             val empty = !state.loading && state.error == null && state.events.isEmpty()
             findViewById<View>(R.id.savedQuestsEmpty).visibility = if (empty) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.savedQuestsEmptyText).setText(
-                if (state.fromCache) R.string.saved_quests_no_cache
+                if (schedule && state.fromCache) R.string.schedule_no_cache
+                else if (schedule && state.skippedDocuments > 0) R.string.schedule_invalid
+                else if (schedule) R.string.schedule_empty
+                else if (state.fromCache) R.string.saved_quests_no_cache
                 else if (state.skippedDocuments > 0) R.string.saved_quests_invalid
                 else R.string.saved_quests_empty)
             val message = state.error ?: when {
+                schedule && state.fromCache -> R.string.schedule_cached
+                schedule && state.skippedDocuments > 0 -> R.string.schedule_skipped
                 state.fromCache -> R.string.saved_quests_cached
                 state.skippedDocuments > 0 -> R.string.saved_quests_skipped
                 else -> null
@@ -93,6 +132,11 @@ class SavedQuestsActivity : AppCompatActivity() {
             })
             finish()
         } else model.start()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("journal_schedule", model.showingSchedule)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onStop() {

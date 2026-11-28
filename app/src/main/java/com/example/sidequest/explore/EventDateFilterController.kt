@@ -44,7 +44,7 @@ class EventDateFilterController(
             format.format(Date(range.firstDay)), format.format(Date(range.lastDay)))
     }
 
-    private fun showCalendar() {
+    fun showCalendar() {
         if (activity.supportFragmentManager.findFragmentByTag(TAG) != null) return
         val builder = MaterialDatePicker.Builder.dateRangePicker()
             .setTitleText(R.string.event_dates_choose)

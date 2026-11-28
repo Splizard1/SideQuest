@@ -30,6 +30,7 @@ import com.google.android.material.button.MaterialButton
 
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var locationControls: SearchLocationController
     private lateinit var dateControls: EventDateFilterController
     private lateinit var eventModel: TicketmasterPreviewViewModel
 
@@ -44,7 +45,7 @@ class MainActivity : AppCompatActivity() {
                 returnToLogin()
                 true
             } else if (item.itemId == R.id.action_filter_quests) {
-                dateControls.show()
+                showFilters()
                 true
             } else false
         }
@@ -119,9 +120,6 @@ class MainActivity : AppCompatActivity() {
                 savedInstanceState.getLong("date_first"), savedInstanceState.getLong("date_last")))
         }
         dateControls = EventDateFilterController(this, model)
-        val dateButton = findViewById<MaterialButton>(R.id.eventDateFilterButton)
-        dateButton.text = dateControls.label()
-        dateButton.setOnClickListener { dateControls.show() }
         val searchItem = findViewById<MaterialToolbar>(R.id.exploreToolbar)
             .menu.findItem(R.id.action_search_quests)
         val searchView = searchItem.actionView as SearchView
@@ -152,9 +150,7 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
         })
-        val locationControls = SearchLocationController(this, model)
-        val changeLocation = findViewById<MaterialButton>(R.id.changeSearchLocationButton)
-        changeLocation.setOnClickListener { locationControls.showDialog() }
+        locationControls = SearchLocationController(this, model)
         val recyclerView = findViewById<RecyclerView>(R.id.questRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
         val chips = findViewById<ChipGroup>(R.id.categoryChipGroup)
@@ -214,13 +210,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
         model.preview.observe(this) { result ->
-            dateButton.text = dateControls.label()
             events = result.events
             // Keep useful status messages, but hide the count when event cards are available.
             summary.visibility = if (result.loading || result.error != null || events.isEmpty())
                 View.VISIBLE else View.GONE
-            changeLocation.text = getString(R.string.search_area_button,
-                model.settings.locationName, model.settings.radiusMiles)
             summary.text = when {
                 result.loading -> getString(R.string.ticketmaster_loading)
                 result.error != null -> getString(result.error)
@@ -252,6 +245,27 @@ class MainActivity : AppCompatActivity() {
         // Check whenever Explore becomes visible, including when returning from another screen.
         if (FirebaseAuth.getInstance().currentUser == null) returnToLogin()
         else if (::eventModel.isInitialized) eventModel.refreshSettings()
+    }
+
+    private fun showFilters() {
+        // Keep the board compact; show the current values where they can be changed.
+        val area = getString(R.string.search_area_button,
+            eventModel.settings.locationName, eventModel.settings.radiusMiles)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.action_filter_quests)
+            .setItems(arrayOf(
+                getString(R.string.board_filter_location, area),
+                dateControls.label(),
+                getString(R.string.board_filter_clear_dates)
+            )) { _, selected ->
+                when (selected) {
+                    0 -> locationControls.showDialog()
+                    1 -> dateControls.showCalendar()
+                    2 -> eventModel.selectDates(null)
+                }
+            }
+            .setNegativeButton(R.string.board_filter_close, null)
+            .show()
     }
 
     private fun returnToLogin() {
