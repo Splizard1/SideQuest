@@ -32,6 +32,7 @@ class ProfileActivity : AppCompatActivity() {
         val save = findViewById<MaterialButton>(R.id.profileSaveButton)
         val reset = findViewById<MaterialButton>(R.id.profileResetButton)
         val logout = findViewById<MaterialButton>(R.id.profileSignOutButton)
+        com.example.sidequest.notifications.ReminderSettingsController(this)
         save.setOnClickListener { model.save(name.text.toString()) }
         reset.setOnClickListener {
             MaterialAlertDialogBuilder(this).setTitle(R.string.profile_reset)

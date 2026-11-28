@@ -191,4 +191,23 @@
     <string name="profile_reset_sent">Password-reset email sent. Check your inbox and spam folder.</string>
     <string name="profile_reset_failed">Could not send the password-reset email. Please try again later.</string>
     <string name="personal_journal_heading">%1$s\'s Journal</string>
+    <string name="notification_channel_name">Quest reminders</string>
+    <string name="notification_channel_description">Reminders about events in your personal schedule.</string>
+    <string name="notification_reminder_body">Starts at %1$s · %2$s. Tap to view your quest.</string>
+    <string name="reminder_settings_help">Choose when to receive reminders on this device. Use Android settings to adjust sound, vibration and other notification behaviour. Delivery times are approximate; quests without a confirmed start time are skipped.</string>
+    <string name="reminders_enabled">Event reminders</string>
+    <string name="reminder_lead_title">Remind me before an event</string>
+    <string name="reminder_lead_label">Remind me: %1$s before</string>
+    <string name="reminder_allow">Allow notifications</string>
+    <string name="reminder_system_settings">Sound, vibration and notification settings</string>
+    <string name="reminder_status_off">Reminders are switched off for this account on this device.</string>
+    <string name="reminder_status_blocked">Reminders are enabled here, but blocked by Android. Allow notifications or check system settings.</string>
+    <string name="reminder_status_on">Reminders are enabled. Changes update pending reminders automatically.</string>
+    <string-array name="reminder_lead_options">
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+        <item>2 hours</item>
+        <item>1 day</item>
+    </string-array>
 </resources>

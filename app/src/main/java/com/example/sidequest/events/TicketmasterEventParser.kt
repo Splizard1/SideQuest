@@ -53,7 +53,10 @@ object TicketmasterEventParser {
                     .joinToString("\n\n").ifBlank { "No further description is available." },
                 latitude = latitude,
                 longitude = longitude,
-                startDateTime = start?.text("dateTime"),
+                startDateTime = if (start?.get("timeTBA")?.asBoolean == true ||
+                    start?.get("noSpecificTime")?.asBoolean == true ||
+                    start?.get("dateTBA")?.asBoolean == true ||
+                    start?.get("dateTBD")?.asBoolean == true) null else start?.text("dateTime"),
                 timeZone = item.getAsJsonObject("dates")?.text("timezone") ?: venue?.text("timezone"),
                 localDate = start?.text("localDate"),
                 localTime = if (start?.get("timeTBA")?.asBoolean == true ||

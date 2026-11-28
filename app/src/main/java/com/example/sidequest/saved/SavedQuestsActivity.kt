@@ -30,7 +30,8 @@ class SavedQuestsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_quests)
         model = ViewModelProvider(this)[SavedQuestsViewModel::class.java]
-        model.selectSchedule(savedInstanceState?.getBoolean("journal_schedule") ?: model.showingSchedule)
+        model.selectSchedule(savedInstanceState?.getBoolean("journal_schedule") ?: intent.getBooleanExtra(
+            com.example.sidequest.notifications.QuestNotifications.OPEN_SCHEDULE, model.showingSchedule))
         val tabs = findViewById<TabLayout>(R.id.journalTabs)
         tabs.getTabAt(if (model.showingSchedule) 1 else 0)?.select()
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
@@ -139,6 +140,15 @@ class SavedQuestsActivity : AppCompatActivity() {
             })
             finish()
         } else model.start()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // The notification can reuse a Journal that is already open on Saved.
+        if (intent.getBooleanExtra(com.example.sidequest.notifications.QuestNotifications.OPEN_SCHEDULE, false)) {
+            findViewById<TabLayout>(R.id.journalTabs).getTabAt(1)?.select()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

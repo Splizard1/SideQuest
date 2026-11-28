@@ -75,13 +75,14 @@ class TicketmasterEventParserTest {
     fun unknownTimeIsNotShownAsMidnightAndInvalidRecordsAreSkipped() {
         val events = parse("""
             {"_embedded":{"events":[
-                {"id":"one","name":"TBA Event","dates":{"start":{"timeTBA":true,"localTime":"00:00:00"}}},
+                {"id":"one","name":"TBA Event","dates":{"start":{"timeTBA":true,"localTime":"00:00:00","dateTime":"2030-07-01T00:00:00Z"}}},
                 {"name":"Missing ID"}
             ]}}
         """.trimIndent())
         assertEquals(1, events.size)
         assertEquals("Time to be confirmed", events.single().time)
         assertNull(events.single().localTime)
+        assertNull(events.single().startDateTime)
     }
 
     @Test

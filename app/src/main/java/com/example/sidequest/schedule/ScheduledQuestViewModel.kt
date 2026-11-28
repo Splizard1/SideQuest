@@ -2,7 +2,8 @@ package com.example.sidequest.schedule
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import com.example.sidequest.R
 import com.example.sidequest.events.Event
 import com.google.firebase.auth.FirebaseAuth
@@ -20,7 +21,7 @@ data class ScheduledQuestState(
 )
 
 
-class ScheduledQuestViewModel : ViewModel() {
+class ScheduledQuestViewModel(application: Application) : AndroidViewModel(application) {
     private val auth = FirebaseAuth.getInstance()
     private val database = FirebaseFirestore.getInstance()
     private val mutableState = MutableLiveData(ScheduledQuestState())
@@ -87,6 +88,13 @@ class ScheduledQuestViewModel : ViewModel() {
             reference.set(data)
         }
         operation.addOnCompleteListener { task ->
+            // Update the local alarm after server confirmation, even if Details was closed.
+            if (task.isSuccessful && auth.currentUser?.uid == uid) {
+                if (wasScheduled) com.example.sidequest.notifications.QuestReminderScheduler.cancel(
+                    getApplication(), uid, selected.id)
+                else com.example.sidequest.notifications.QuestReminderScheduler.schedule(
+                    getApplication(), uid, selected)
+            }
             if (!isCurrent(version, uid)) return@addOnCompleteListener
             mutableState.value = if (task.isSuccessful) {
                 ScheduledQuestState(scheduled = !wasScheduled)

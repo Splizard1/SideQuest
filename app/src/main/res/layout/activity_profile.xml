@@ -88,7 +88,63 @@
                 </android.widget.LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Account actions use Firebase Authentication; email is read-only here. -->
+            <!-- Reminder timing belongs to the app, sound and vibration belong to Android settings. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/notification_channel_name"
+                android:textSize="20sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/reminder_settings_help" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/remindersEnabledSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/reminders_enabled" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reminderStatus"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reminderLeadButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_calendar"
+                android:text="@string/reminder_lead_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/allowNotificationsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/reminder_allow" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/notificationSettingsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon="@drawable/ic_notification_quest"
+                android:text="@string/reminder_system_settings" />
+
+            <!-- Account actions use Firebase Authentication -->
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/SideQuest.SectionTitle"
                 android:layout_width="match_parent"
