@@ -40,12 +40,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         findViewById<MaterialToolbar>(R.id.exploreToolbar).setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_sign_out) {
-                // End the Firebase session before returning to the login screen.
-                FirebaseAuth.getInstance().signOut()
-                returnToLogin()
-                true
-            } else if (item.itemId == R.id.action_filter_quests) {
+            if (item.itemId == R.id.action_filter_quests) {
                 showFilters()
                 true
             } else false

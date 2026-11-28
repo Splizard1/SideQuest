@@ -30,7 +30,14 @@ object SavedQuestMapper {
             startDateTime = text("startDateTime"),
             timeZone = text("timeZone"),
             localDate = text("localDate"),
-            localTime = text("localTime")
+            localTime = text("localTime"),
+            ticketUrl = com.example.sidequest.events.EventLinks.bookingUrl(text("ticketUrl")),
+            genres = text("genres"),
+            performers = text("performers"),
+            status = text("status"),
+            importantInfo = text("importantInfo"),
+            venueAddress = text("venueAddress"),
+            venueInfo = text("venueInfo")
         )
     }
 }

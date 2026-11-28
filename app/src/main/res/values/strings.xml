@@ -210,4 +210,17 @@
         <item>2 hours</item>
         <item>1 day</item>
     </string-array>
+    <string name="get_tickets">Get tickets</string>
+    <string name="view_ticketmaster">View on Ticketmaster</string>
+    <string name="check_ticket_prices">Check Ticketmaster for prices</string>
+    <string name="ticket_price_note">Prices and availability may change. Check the booking page for current prices, fees and event information.</string>
+    <string name="booking_browser_unavailable">No app is available to open the booking page.</string>
+    <string name="event_performers">Artists and performers</string>
+    <string name="event_important_info">Important information</string>
+    <string name="event_venue_info">Venue and access information</string>
+    <string name="event_status_onsale">Tickets on sale</string>
+    <string name="event_status_offsale">Tickets currently off sale</string>
+    <string name="event_status_cancelled">Event cancelled</string>
+    <string name="event_status_postponed">Event postponed</string>
+    <string name="event_status_rescheduled">Event rescheduled</string>
 </resources>

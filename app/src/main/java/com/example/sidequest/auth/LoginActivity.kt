@@ -16,7 +16,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
 
-/** Displays the XML login form; LoginViewModel handles the Firebase requests. */
+/** Displays the XML login form, oginViewModel handles the Firebase requests. */
 class LoginActivity : AppCompatActivity() {
     private lateinit var model: LoginViewModel
     private lateinit var emailInput: TextInputEditText

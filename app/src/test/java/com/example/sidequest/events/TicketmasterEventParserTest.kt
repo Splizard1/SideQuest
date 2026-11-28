@@ -68,7 +68,8 @@ class TicketmasterEventParserTest {
         assertEquals("https://example.com/photo.jpg", event.imageUrl)
         assertTrue(event.entryCost.contains("20.00"))
         assertTrue(event.entryCost.contains("40.00"))
-        assertEquals("Event information\n\nDoors at seven", event.description)
+        assertEquals("Event information", event.description)
+        assertEquals("Doors at seven", event.importantInfo)
     }
 
     @Test

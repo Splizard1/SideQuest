@@ -7,19 +7,10 @@
         android:icon="@drawable/ic_search"
         android:title="@string/action_search_quests"
         app:actionLayout="@layout/view_search_quests"
-        app:showAsAction="ifRoom|collapseActionView" />
+        app:showAsAction="always|collapseActionView" />
     <item
         android:id="@+id/action_filter_quests"
         android:icon="@drawable/ic_filter_markers"
         android:title="@string/action_filter_quests"
         app:showAsAction="always" />
-    <item
-        android:id="@+id/action_notifications"
-        android:icon="@drawable/ic_notifications"
-        android:title="@string/action_notifications"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_sign_out"
-        android:title="@string/sign_out"
-        app:showAsAction="never" />
 </menu>

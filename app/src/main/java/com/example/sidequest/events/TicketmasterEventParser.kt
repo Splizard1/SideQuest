@@ -49,8 +49,27 @@ object TicketmasterEventParser {
                 category = classification?.text("name") ?: "Other",
                 imageUrl = imageUrl,
                 entryCost = price(item),
-                description = listOfNotNull(item.text("info"), item.text("pleaseNote"))
-                    .joinToString("\n\n").ifBlank { "No further description is available." },
+                description = item.text("info") ?: "No further description is available.",
+                ticketUrl = EventLinks.bookingUrl(item.text("url")),
+                genres = item.getAsJsonArray("classifications")?.flatMap { classificationItem ->
+                    listOfNotNull(classificationItem.asJsonObject.getAsJsonObject("genre")?.text("name"),
+                        classificationItem.asJsonObject.getAsJsonObject("subGenre")?.text("name"))
+                }?.filterNot { it.equals("Undefined", true) || it.equals("Other", true) }
+                    ?.distinct()?.joinToString(" \u00b7 ")?.takeIf { it.isNotBlank() },
+                performers = item.getAsJsonObject("_embedded")?.getAsJsonArray("attractions")
+                    ?.mapNotNull { it.asJsonObject.text("name") }?.distinct()
+                    ?.joinToString(", ")?.takeIf { it.isNotBlank() },
+                status = item.getAsJsonObject("dates")?.getAsJsonObject("status")?.text("code"),
+                importantInfo = item.text("pleaseNote"),
+                venueAddress = listOfNotNull(venue?.getAsJsonObject("address")?.text("line1"),
+                    venue?.getAsJsonObject("address")?.text("line2"),
+                    venue?.getAsJsonObject("city")?.text("name"), venue?.text("postalCode"))
+                    .distinct().joinToString(", ").takeIf { it.isNotBlank() },
+                venueInfo = listOfNotNull(
+                    venue?.getAsJsonObject("generalInfo")?.text("generalRule"),
+                    venue?.getAsJsonObject("generalInfo")?.text("childRule"),
+                    venue?.text("accessibleSeatingDetail"), venue?.text("parkingDetail"))
+                    .distinct().joinToString("\n\n").takeIf { it.isNotBlank() },
                 latitude = latitude,
                 longitude = longitude,
                 startDateTime = if (start?.get("timeTBA")?.asBoolean == true ||
@@ -75,19 +94,31 @@ object TicketmasterEventParser {
         } catch (_: java.text.ParseException) { null }
     }
 
+    private data class PriceRange(val min: Double, val max: Double, val currency: String, val type: String?)
+
     private fun price(item: JsonObject): String {
-        val range = item.getAsJsonArray("priceRanges")?.firstOrNull()?.asJsonObject
-            ?: return "Price unavailable"
-        val minimum = range.get("min")?.takeUnless { it.isJsonNull }?.asDouble
-            ?: return "Price unavailable"
-        val maximum = range.get("max")?.takeUnless { it.isJsonNull }?.asDouble ?: minimum
-        val currency = range.text("currency") ?: return "Price unavailable"
+        // Some events contain several ranges or an incomplete first range. Prefer standard
+        // tickets, then combine valid ranges in the same currency (never mix currencies).
+        val ranges = item.getAsJsonArray("priceRanges")?.mapNotNull { element ->
+            val range = element.asJsonObject
+            val min = range.text("min")?.toDoubleOrNull() ?: return@mapNotNull null
+            val max = range.text("max")?.toDoubleOrNull() ?: min
+            val currency = range.text("currency") ?: return@mapNotNull null
+            if (!min.isFinite() || !max.isFinite() || min < 0 || max < min) return@mapNotNull null
+            try { Currency.getInstance(currency) } catch (_: IllegalArgumentException) { return@mapNotNull null }
+            PriceRange(min, max, currency, range.text("type"))
+        }.orEmpty()
+        val preferred = ranges.filter { it.type == "standard" }.ifEmpty { ranges }
+        val currency = preferred.firstOrNull()?.currency ?: return "Price unavailable"
+        val matching = preferred.filter { it.currency == currency }
+        val minimum = matching.minOf { it.min }
+        val maximum = matching.maxOf { it.max }
         return try {
             val formatter = NumberFormat.getCurrencyInstance(Locale.UK).apply {
                 this.currency = Currency.getInstance(currency)
             }
             if (minimum == 0.0 && maximum == 0.0) "Free entry"
-            else if (maximum > minimum) "${formatter.format(minimum)} – ${formatter.format(maximum)}"
+            else if (maximum > minimum) "${formatter.format(minimum)} \u2013 ${formatter.format(maximum)}"
             else formatter.format(minimum)
         } catch (_: IllegalArgumentException) { "Price unavailable" }
     }

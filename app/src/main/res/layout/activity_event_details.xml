@@ -109,6 +109,23 @@
                     tools:text="Outdoors"
                     style="@style/SideQuest.CategoryBadge" />
 
+                <!-- More specific classifications and current ticket-sale status. -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/detailGenres"
+                    style="@style/SideQuest.BodySecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/detailStatus"
+                    style="@style/SideQuest.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -165,7 +182,7 @@
                             android:drawableTint="@color/forest_green"
                             android:gravity="center_vertical" />
 
-                        <!-- Venue information and a visual placeholder for viewing the location on a map. -->
+                        <!-- Venue information and external map action. -->
 
                         <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/detailLocation"
@@ -174,6 +191,14 @@
                             android:layout_marginTop="4dp"
                             android:textColor="@color/dark_ink"
                             tools:text="@string/example_quest_location" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/detailAddress"
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:visibility="gone" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewLocationButton"
@@ -214,6 +239,23 @@
                             android:layout_marginTop="6dp"
                             tools:text="Free entry" />
 
+                        <!-- Booking takes place on the provider website, outside SideQuest. -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/getTicketsButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/get_tickets"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_ticket" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/SideQuest.BodySecondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/ticket_price_note" />
+
                     </android.widget.LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
@@ -241,6 +283,81 @@
                     tools:text="Explore beautiful locations, meet new people and discover new adventures in your local area."
                     android:textSize="16sp"
                     android:textColor="@color/dark_ink" />
+
+                <!-- Hidden together with its heading when the API supplies no information. -->
+                <android.widget.LinearLayout
+                    android:id="@+id/detailPerformersSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SideQuest.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/event_performers"
+                        android:textSize="20sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/detailPerformers"
+                        style="@style/SideQuest.BodySecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp" />
+                </android.widget.LinearLayout>
+
+                <!-- Hidden together with its heading when the API supplies no information. -->
+                <android.widget.LinearLayout
+                    android:id="@+id/detailImportantSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SideQuest.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/event_important_info"
+                        android:textSize="20sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/detailImportant"
+                        style="@style/SideQuest.BodySecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp" />
+                </android.widget.LinearLayout>
+
+                <!-- Hidden together with its heading when the API supplies no information. -->
+                <android.widget.LinearLayout
+                    android:id="@+id/detailVenueInfoSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SideQuest.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/event_venue_info"
+                        android:textSize="20sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/detailVenueInfo"
+                        style="@style/SideQuest.BodySecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp" />
+                </android.widget.LinearLayout>
 
             </android.widget.LinearLayout>
 

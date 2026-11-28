@@ -19,7 +19,14 @@ data class Event(
     val startDateTime: String? = null,
     val timeZone: String? = null,
     val localDate: String? = null,
-    val localTime: String? = null
+    val localTime: String? = null,
+    val ticketUrl: String? = null,
+    val genres: String? = null,
+    val performers: String? = null,
+    val status: String? = null,
+    val importantInfo: String? = null,
+    val venueAddress: String? = null,
+    val venueInfo: String? = null
 ) {
     val hasCoordinates: Boolean get() =
         latitude != null && longitude != null &&

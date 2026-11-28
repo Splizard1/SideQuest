@@ -75,6 +75,13 @@ class EventDetailsActivity : AppCompatActivity() {
 
         // Use the same event snapshot for the saved document and the SAved screen.
         val selectedEvent = Event(
+            ticketUrl = intent.getStringExtra("event_ticketUrl"),
+            genres = intent.getStringExtra("event_genres"),
+            performers = intent.getStringExtra("event_performers"),
+            status = intent.getStringExtra("event_status"),
+            importantInfo = intent.getStringExtra("event_importantInfo"),
+            venueAddress = intent.getStringExtra("event_venueAddress"),
+            venueInfo = intent.getStringExtra("event_venueInfo"),
             startDateTime = intent.getStringExtra("event_start_datetime"),
             timeZone = intent.getStringExtra("event_timezone"),
             localDate = intent.getStringExtra("event_local_date"),
@@ -93,6 +100,41 @@ class EventDetailsActivity : AppCompatActivity() {
             longitude = if (intent.hasExtra("event_longitude"))
                 intent.getDoubleExtra("event_longitude", 0.0) else null
         )
+        fun showInfo(groupId: Int, textId: Int, value: String?) {
+            findViewById<View>(groupId).visibility = if (value.isNullOrBlank()) View.GONE else View.VISIBLE
+            findViewById<TextView>(textId).text = value
+        }
+        showInfo(R.id.detailGenres, R.id.detailGenres, selectedEvent.genres)
+        showInfo(R.id.detailPerformersSection, R.id.detailPerformers, selectedEvent.performers)
+        showInfo(R.id.detailImportantSection, R.id.detailImportant, selectedEvent.importantInfo)
+        showInfo(R.id.detailVenueInfoSection, R.id.detailVenueInfo, selectedEvent.venueInfo)
+        showInfo(R.id.detailAddress, R.id.detailAddress, selectedEvent.venueAddress)
+        val statusText = when (selectedEvent.status) {
+            "onsale" -> R.string.event_status_onsale
+            "offsale" -> R.string.event_status_offsale
+            "cancelled", "canceled" -> R.string.event_status_cancelled
+            "postponed" -> R.string.event_status_postponed
+            "rescheduled" -> R.string.event_status_rescheduled
+            else -> null
+        }
+        showInfo(R.id.detailStatus, R.id.detailStatus, statusText?.let { getString(it) })
+        val ticketButton = findViewById<MaterialButton>(R.id.getTicketsButton)
+        val bookingUrl = com.example.sidequest.events.EventLinks.bookingUrl(selectedEvent.ticketUrl)
+        ticketButton.visibility = if (bookingUrl == null) View.GONE else View.VISIBLE
+        if (selectedEvent.status != null && selectedEvent.status != "onsale") {
+            ticketButton.setText(R.string.view_ticketmaster)
+        }
+        if (selectedEvent.entryCost == "Price unavailable") {
+            findViewById<TextView>(R.id.detailEntryCost).setText(R.string.check_ticket_prices)
+        }
+        ticketButton.setOnClickListener {
+            bookingUrl?.let { url ->
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                catch (_: ActivityNotFoundException) {
+                    Snackbar.make(ticketButton, R.string.booking_browser_unavailable, Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
         val locationButton = findViewById<MaterialButton>(R.id.viewLocationButton)
         locationButton.isEnabled = selectedEvent.hasCoordinates
         if (!selectedEvent.hasCoordinates) {
