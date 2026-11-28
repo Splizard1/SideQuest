@@ -75,6 +75,10 @@ class EventDetailsActivity : AppCompatActivity() {
 
         // Use the same event snapshot for the saved document and the SAved screen.
         val selectedEvent = Event(
+            startDateTime = intent.getStringExtra("event_start_datetime"),
+            timeZone = intent.getStringExtra("event_timezone"),
+            localDate = intent.getStringExtra("event_local_date"),
+            localTime = intent.getStringExtra("event_local_time"),
             id = intent.getStringExtra("event_id").orEmpty(),
             title = eventTitle,
             date = eventDate,
@@ -129,6 +133,30 @@ class EventDetailsActivity : AppCompatActivity() {
                 else com.google.android.material.R.attr.colorOnSurfaceVariant))
         }
         savedModel.bind(selectedEvent)
+
+        // Scheduling is different to bookmarking: each has its own Firestore document.
+        val scheduleModel = ViewModelProvider(this)[
+            com.example.sidequest.schedule.ScheduledQuestViewModel::class.java]
+        val scheduleButton = findViewById<MaterialButton>(R.id.addToScheduleButton)
+        val scheduleFeedback = findViewById<TextView>(R.id.scheduleQuestFeedback)
+        scheduleButton.setOnClickListener { scheduleModel.toggle() }
+        scheduleModel.state.observe(this) { state ->
+            scheduleButton.isEnabled = !state.busy
+            scheduleButton.setText(when {
+                state.busy && state.scheduled == null -> R.string.scheduled_quest_checking
+                state.busy && state.scheduled == true -> R.string.scheduled_quest_removing
+                state.busy -> R.string.scheduled_quest_saving
+                state.scheduled == null -> R.string.scheduled_quest_retry
+                state.scheduled -> R.string.remove_from_schedule
+                else -> R.string.add_to_schedule
+            })
+
+            scheduleFeedback.visibility = if (state.message == null) View.GONE else View.VISIBLE
+            state.message?.let { scheduleFeedback.setText(it) }
+            scheduleFeedback.setTextColor(com.google.android.material.color.MaterialColors.getColor(
+                scheduleFeedback, androidx.appcompat.R.attr.colorError))
+        }
+        scheduleModel.bind(selectedEvent)
 
         // Return to the previous screen
         backButton.setOnClickListener {

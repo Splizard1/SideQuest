@@ -78,6 +78,10 @@ class SavedQuestViewModel : ViewModel() {
                 "description" to selected.description,
                 "latitude" to selected.latitude,
                 "longitude" to selected.longitude,
+                "startDateTime" to selected.startDateTime,
+                "timeZone" to selected.timeZone,
+                "localDate" to selected.localDate,
+                "localTime" to selected.localTime,
                 "savedAt" to FieldValue.serverTimestamp()
             )
             reference.set(data)

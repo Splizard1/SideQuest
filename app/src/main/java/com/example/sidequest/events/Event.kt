@@ -14,7 +14,12 @@ data class Event(
     val imageUrl: String? = null,
     val description: String = "No further description is available.",
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
+    // Preserve API values for sorting and future reminders, independently of display text.
+    val startDateTime: String? = null,
+    val timeZone: String? = null,
+    val localDate: String? = null,
+    val localTime: String? = null
 ) {
     val hasCoordinates: Boolean get() =
         latitude != null && longitude != null &&

@@ -52,7 +52,12 @@ object TicketmasterEventParser {
                 description = listOfNotNull(item.text("info"), item.text("pleaseNote"))
                     .joinToString("\n\n").ifBlank { "No further description is available." },
                 latitude = latitude,
-                longitude = longitude
+                longitude = longitude,
+                startDateTime = start?.text("dateTime"),
+                timeZone = item.getAsJsonObject("dates")?.text("timezone") ?: venue?.text("timezone"),
+                localDate = start?.text("localDate"),
+                localTime = if (start?.get("timeTBA")?.asBoolean == true ||
+                    start?.get("noSpecificTime")?.asBoolean == true) null else start?.text("localTime")
             )
         }.orEmpty()
 

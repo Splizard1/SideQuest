@@ -17,6 +17,10 @@ fun eventDetailsIntent(context: Context, event: Event) =
         putExtra("event_time", event.time)
         putExtra("event_cost", event.entryCost)
         putExtra("event_description", event.description)
+        putExtra("event_start_datetime", event.startDateTime)
+        putExtra("event_timezone", event.timeZone)
+        putExtra("event_local_date", event.localDate)
+        putExtra("event_local_time", event.localTime)
         event.latitude?.let { putExtra("event_latitude", it) }
         event.longitude?.let { putExtra("event_longitude", it) }
     }

@@ -26,7 +26,11 @@ object SavedQuestMapper {
             imageUrl = text("imageUrl")?.takeIf { it.startsWith("https://") },
             description = text("description") ?: "No further description is available.",
             latitude = coordinate("latitude")?.takeIf { it in -90.0..90.0 },
-            longitude = coordinate("longitude")?.takeIf { it in -180.0..180.0 }
+            longitude = coordinate("longitude")?.takeIf { it in -180.0..180.0 },
+            startDateTime = text("startDateTime"),
+            timeZone = text("timeZone"),
+            localDate = text("localDate"),
+            localTime = text("localTime")
         )
     }
 }

@@ -247,7 +247,17 @@
         </android.widget.ScrollView>
 
         <!-- Bottom actions, separate to scrolling -->
-        <!-- Save feedback is separate from the scrollable event description. -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/scheduleQuestFeedback"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
+
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/savedQuestFeedback"
             style="@style/SideQuest.BodySecondary"

@@ -5,6 +5,30 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class TicketmasterEventParserTest {
+    @Test
+    fun preservesOriginalTimestampAndTimezoneForScheduling() {
+        val event = parse("""{"_embedded":{"events":[{
+            "id":"scheduled", "name":"Summer concert",
+            "dates":{"timezone":"Europe/London","start":{
+                "dateTime":"2030-07-01T18:30:00Z",
+                "localDate":"2030-07-01","localTime":"19:30:00"}}
+        }]}}""").single()
+        assertEquals("2030-07-01T18:30:00Z", event.startDateTime)
+        assertEquals("Europe/London", event.timeZone)
+        assertEquals("2030-07-01", event.localDate)
+        assertEquals("19:30:00", event.localTime)
+    }
+
+    @Test
+    fun oldSavedEventsRemainReadableWithoutSchedulingFields() {
+        val event = com.example.sidequest.saved.SavedQuestMapper.fromMap(
+            "old", mapOf("title" to "Previously saved event"))!!
+        assertNull(event.startDateTime)
+        assertNull(event.timeZone)
+        assertNull(event.localDate)
+        assertNull(event.localTime)
+    }
+
     private fun parse(body: String) =
         TicketmasterEventParser.parse(JsonParser().parse(body).asJsonObject)
 
@@ -57,6 +81,7 @@ class TicketmasterEventParserTest {
         """.trimIndent())
         assertEquals(1, events.size)
         assertEquals("Time to be confirmed", events.single().time)
+        assertNull(events.single().localTime)
     }
 
     @Test

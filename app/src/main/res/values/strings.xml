@@ -150,4 +150,13 @@
     </string-array>
     <string name="event_location_unavailable">Location unavailable</string>
     <string name="event_map_app_unavailable">No map app is installed to open this location.</string>
+    <string name="remove_from_schedule">Remove from Schedule</string>
+    <string name="scheduled_quest_checking">Checking schedule…</string>
+    <string name="scheduled_quest_saving">Adding…</string>
+    <string name="scheduled_quest_removing">Removing…</string>
+    <string name="scheduled_quest_retry">Retry schedule status</string>
+    <string name="scheduled_quest_sign_in">Sign in to schedule this quest.</string>
+    <string name="scheduled_quest_permission_error">Schedule could not be accessed. Check that the Firestore schedule rules have been published, then retry.</string>
+    <string name="scheduled_quest_connection_error">Could not reach your schedule. Check your connection and retry.</string>
+    <string name="scheduled_quest_error">Could not update your schedule. Please try again.</string>
 </resources>
