@@ -24,7 +24,6 @@
             app:menu="@menu/top_bar_explore_menu" />
 
         <!-- Location, radius and dates are accessed from the toolbar filter action. -->
-        <!-- Only loading, empty and error messages take space above the category chips. -->
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/ticketmasterPreview"
             style="@style/SideQuest.BodySecondary"

@@ -49,7 +49,7 @@ class SavedQuestsActivity : AppCompatActivity() {
 
         model.state.observe(this) { state ->
             val schedule = model.showingSchedule
-            // Rebuild day sections only when the collection or events change, not cache metadata.
+            // Rebuild day sections only when the collection or events change
             if (displayedSchedule != schedule || displayedEvents != state.events) {
                 if (schedule) {
                     val sections = ConcatAdapter()

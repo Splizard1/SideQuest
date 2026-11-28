@@ -30,6 +30,7 @@ import com.google.android.material.button.MaterialButton
 
 
 class MainActivity : AppCompatActivity() {
+    private var filterSheet: com.google.android.material.bottomsheet.BottomSheetDialog? = null
     private lateinit var locationControls: SearchLocationController
     private lateinit var dateControls: EventDateFilterController
     private lateinit var eventModel: TicketmasterPreviewViewModel
@@ -248,24 +249,48 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showFilters() {
-        // Keep the board compact; show the current values where they can be changed.
-        val area = getString(R.string.search_area_button,
-            eventModel.settings.locationName, eventModel.settings.radiusMiles)
-        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.action_filter_quests)
-            .setItems(arrayOf(
-                getString(R.string.board_filter_location, area),
-                dateControls.label(),
-                getString(R.string.board_filter_clear_dates)
-            )) { _, selected ->
-                when (selected) {
-                    0 -> locationControls.showDialog()
-                    1 -> dateControls.showCalendar()
-                    2 -> eventModel.selectDates(null)
-                }
-            }
-            .setNegativeButton(R.string.board_filter_close, null)
-            .show()
+        if (supportFragmentManager.isStateSaved || filterSheet?.isShowing == true) return
+        val sheet = com.google.android.material.bottomsheet.BottomSheetDialog(this)
+        filterSheet = sheet
+        val content = layoutInflater.inflate(R.layout.sheet_quest_filters, null)
+        sheet.setContentView(content)
+
+        // Keep the summaries current when the location dialog or calendar changes a filter.
+        val observer = androidx.lifecycle.Observer<com.example.sidequest.events.TicketmasterPreview> {
+            content.findViewById<TextView>(R.id.filterAreaSummary).text = getString(
+                R.string.search_area_button, eventModel.settings.locationName,
+                eventModel.settings.radiusMiles)
+            content.findViewById<TextView>(R.id.filterDatesSummary).text = dateControls.label()
+            content.findViewById<View>(R.id.filterClearDatesButton).visibility =
+                if (eventModel.dateRange == null) View.GONE else View.VISIBLE
+        }
+        eventModel.preview.observe(this, observer)
+        content.findViewById<View>(R.id.filterAreaButton).setOnClickListener {
+            locationControls.showDialog()
+        }
+        content.findViewById<View>(R.id.filterDatesButton).setOnClickListener {
+            dateControls.showCalendar()
+        }
+        content.findViewById<View>(R.id.filterClearDatesButton).setOnClickListener {
+            eventModel.selectDates(null)
+        }
+        content.findViewById<View>(R.id.filterDoneButton).setOnClickListener { sheet.dismiss() }
+        sheet.setOnDismissListener {
+            eventModel.preview.removeObserver(observer)
+            filterSheet = null
+        }
+        sheet.setOnShowListener {
+            // Open fully so both cards are visible
+            sheet.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+            sheet.behavior.skipCollapsed = true
+        }
+        sheet.show()
+    }
+
+    override fun onDestroy() {
+        // Release the dialog and its observer when this Activity is replaced or rotated.
+        filterSheet?.dismiss()
+        super.onDestroy()
     }
 
     private fun returnToLogin() {

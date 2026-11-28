@@ -30,7 +30,7 @@
         style="@style/SideQuest.JournalDivider"
         android:layout_marginHorizontal="16dp" />
 
-    <!-- Both account collections live in the Journal; only the selected one is observed. -->
+    <!-- Both account collections live in the Journal-->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/journalTabs"
         android:layout_width="match_parent"

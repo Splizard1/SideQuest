@@ -20,7 +20,7 @@ class EventDateFilterController(
     private val model: TicketmasterPreviewViewModel
 ) {
     init {
-        // FragmentManager restores an open picker after rotation. Reconnect its callback.
+        // FragmentManager restores an open picker
         @Suppress("UNCHECKED_CAST")
         val restored = activity.supportFragmentManager.findFragmentByTag(TAG)
             as? MaterialDatePicker<Pair<Long, Long>>

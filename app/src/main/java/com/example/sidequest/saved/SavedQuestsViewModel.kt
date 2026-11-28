@@ -55,7 +55,7 @@ class SavedQuestsViewModel : ViewModel() {
         if (listener != null) return
         val version = ++generation
         mutableState.value = mutableState.value!!.copy(loading = true, error = null)
-        // Query the two collections independently; switching tabs clears the previous list.
+        // switching tabs clears the previous list.
         val collection = if (showingSchedule) "scheduledQuests" else "savedQuests"
         val query = database.collection("users").document(uid).collection(collection)
         listener = (if (showingSchedule) query else query.orderBy("savedAt", Query.Direction.DESCENDING))

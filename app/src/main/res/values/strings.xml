@@ -171,4 +171,9 @@
     <string name="board_filter_location">Location and radius: %1$s</string>
     <string name="board_filter_clear_dates">Clear date filter</string>
     <string name="board_filter_close">Close</string>
+    <string name="quest_filters_heading">Plan your adventure</string>
+    <string name="quest_filters_help">Choose where and when to discover quests. Changes update your results automatically.</string>
+    <string name="quest_filters_area">Search area</string>
+    <string name="quest_filters_change_area">Change location and radius</string>
+    <string name="quest_filters_done">View quests</string>
 </resources>
