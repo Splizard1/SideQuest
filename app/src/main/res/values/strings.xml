@@ -148,4 +148,6 @@
         <item>Choose date range</item>
         <item>Clear dates — any upcoming</item>
     </string-array>
+    <string name="event_location_unavailable">Location unavailable</string>
+    <string name="event_map_app_unavailable">No map app is installed to open this location.</string>
 </resources>

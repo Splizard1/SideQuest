@@ -3,11 +3,15 @@ package com.example.sidequest.details
 import com.example.sidequest.R
 
 import android.os.Bundle
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+import com.google.android.material.snackbar.Snackbar
 import com.koushikdutta.ion.Ion
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
@@ -85,6 +89,25 @@ class EventDetailsActivity : AppCompatActivity() {
             longitude = if (intent.hasExtra("event_longitude"))
                 intent.getDoubleExtra("event_longitude", 0.0) else null
         )
+        val locationButton = findViewById<MaterialButton>(R.id.viewLocationButton)
+        locationButton.isEnabled = selectedEvent.hasCoordinates
+        if (!selectedEvent.hasCoordinates) {
+            locationButton.setText(R.string.event_location_unavailable)
+        }
+        locationButton.setOnClickListener {
+            // A geo intent lets the user use their preferred map app without another API call.
+            // Encode the label so punctuation in venue names cannot alter the query.
+            val coordinates = "${selectedEvent.latitude},${selectedEvent.longitude}"
+            val venue = Uri.encode("$coordinates (${selectedEvent.location})")
+            val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse("geo:$coordinates?q=$venue"))
+            try {
+                startActivity(mapIntent)
+            } catch (_: ActivityNotFoundException) {
+                Snackbar.make(locationButton, R.string.event_map_app_unavailable,
+                    Snackbar.LENGTH_LONG).show()
+            }
+        }
+
         val savedModel = ViewModelProvider(this)[SavedQuestViewModel::class.java]
         val saveButton = findViewById<MaterialButton>(R.id.saveQuestButton)
         val saveFeedback = findViewById<TextView>(R.id.savedQuestFeedback)
