@@ -17,6 +17,7 @@
 
     <!-- Journal heading matches the Quest Board without repeating its search controls. -->
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/journalHeading"
         style="@style/SideQuest.SectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

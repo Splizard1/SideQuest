@@ -176,4 +176,19 @@
     <string name="quest_filters_area">Search area</string>
     <string name="quest_filters_change_area">Change location and radius</string>
     <string name="quest_filters_done">View quests</string>
+    <!-- Adventurer profile and Firebase account actions. -->
+    <string name="profile_heading">Adventurer Profile</string>
+    <string name="profile_name">Display name</string>
+    <string name="profile_account">Account</string>
+    <string name="profile_save">Save profile</string>
+    <string name="profile_working">Please wait?</string>
+    <string name="profile_reset">Reset password</string>
+    <string name="profile_reset_confirm">Send a password-reset email to %1$s?</string>
+    <string name="profile_send_email">Send email</string>
+    <string name="profile_invalid_name">Enter a display name between 1 and 40 characters.</string>
+    <string name="profile_saved">Profile updated.</string>
+    <string name="profile_save_failed">Could not save your profile. Check your connection and try again.</string>
+    <string name="profile_reset_sent">Password-reset email sent. Check your inbox and spam folder.</string>
+    <string name="profile_reset_failed">Could not send the password-reset email. Please try again later.</string>
+    <string name="personal_journal_heading">%1$s\'s Journal</string>
 </resources>

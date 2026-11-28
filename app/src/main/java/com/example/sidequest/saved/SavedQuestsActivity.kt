@@ -108,8 +108,10 @@ class SavedQuestsActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_profile -> {
-                    Snackbar.make(navigation, R.string.profile_coming_soon, Snackbar.LENGTH_SHORT).show()
-                    false
+                    startActivity(Intent(this, com.example.sidequest.profile.ProfileActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    true
                 }
                 else -> false
             }
@@ -125,6 +127,11 @@ class SavedQuestsActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        // Refresh on return so a name changed in Profile appears immediately.
+        val displayName = FirebaseAuth.getInstance().currentUser?.displayName?.trim()
+        findViewById<TextView>(R.id.journalHeading).text =
+            if (displayName.isNullOrEmpty()) getString(R.string.saved_quests_heading)
+            else getString(R.string.personal_journal_heading, displayName)
         findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_saved
         if (FirebaseAuth.getInstance().currentUser == null) {
             startActivity(Intent(this, LoginActivity::class.java).apply {

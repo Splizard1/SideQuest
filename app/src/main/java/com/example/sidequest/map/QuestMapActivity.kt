@@ -138,8 +138,10 @@ class QuestMapActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_profile -> {
-                    Snackbar.make(bottomNavigation, R.string.profile_coming_soon, Snackbar.LENGTH_SHORT).show()
-                    false
+                    startActivity(Intent(this, com.example.sidequest.profile.ProfileActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    true
                 }
                 else -> false
             }
