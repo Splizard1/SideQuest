@@ -1,5 +1,6 @@
 package com.example.sidequest.saved
 
+import com.example.sidequest.navigation.openMainTab
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -72,7 +73,7 @@ class SavedQuestsActivity : AppCompatActivity() {
                 displayedEvents = state.events
             }
             findViewById<View>(R.id.savedQuestsProgress).visibility =
-                if (state.loading) View.VISIBLE else View.GONE
+                if (state.loading && state.events.isEmpty()) View.VISIBLE else View.GONE
             val empty = !state.loading && state.error == null && state.events.isEmpty()
             findViewById<View>(R.id.savedQuestsEmpty).visibility = if (empty) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.savedQuestsEmptyText).setText(
@@ -103,17 +104,11 @@ class SavedQuestsActivity : AppCompatActivity() {
                 R.id.nav_saved -> true
                 R.id.nav_explore -> { openExplore(); true }
                 R.id.nav_map -> {
-                    // Reuse an existing Map Activity instead of creating a second copy.
-                    startActivity(Intent(this, QuestMapActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
-                    finish()
+                    openMainTab(this, QuestMapActivity::class.java)
                     true
                 }
                 R.id.nav_profile -> {
-                    startActivity(Intent(this, com.example.sidequest.profile.ProfileActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
+                    openMainTab(this, com.example.sidequest.profile.ProfileActivity::class.java)
                     true
                 }
                 else -> false
@@ -122,10 +117,7 @@ class SavedQuestsActivity : AppCompatActivity() {
     }
 
     private fun openExplore() {
-        startActivity(Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        })
-        finish()
+        openMainTab(this, MainActivity::class.java)
     }
 
     override fun onStart() {

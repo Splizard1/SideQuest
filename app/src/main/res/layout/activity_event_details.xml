@@ -414,6 +414,16 @@
                             android:accessibilityLiveRegion="polite"
                             android:text="@string/attendance_help" />
 
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/attendanceProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:indeterminate="true"
+                            android:visibility="gone"
+                            app:indicatorColor="@color/forest_green"
+                            app:trackColor="@color/parchment_border" />
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/attendanceButton"
                             android:layout_width="match_parent"

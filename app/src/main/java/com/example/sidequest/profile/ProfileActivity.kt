@@ -1,5 +1,6 @@
 package com.example.sidequest.profile
 
+import com.example.sidequest.navigation.openMainTab
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
@@ -29,10 +30,12 @@ class ProfileActivity : AppCompatActivity() {
         if (account == null) { openLogin(); return }
         progressModel = ViewModelProvider(this)[
             com.example.sidequest.progress.AdventurerProgressViewModel::class.java]
+        val achievements = AchievementProfileSection(this)
         progressModel.state.observe(this) { state ->
+            achievements.render(state.achievements)
             val progress = state.progress
             findViewById<android.view.View>(R.id.profileProgressLoading).visibility =
-                if (state.loading) android.view.View.VISIBLE else android.view.View.GONE
+                if (state.loading && progress == null) android.view.View.VISIBLE else android.view.View.GONE
             findViewById<android.view.View>(R.id.profileProgressValues).visibility =
                 if (progress == null) android.view.View.GONE else android.view.View.VISIBLE
             if (progress != null) {
@@ -58,6 +61,13 @@ class ProfileActivity : AppCompatActivity() {
                 if (state.retry && !state.loading) android.view.View.VISIBLE else android.view.View.GONE
         }
         findViewById<android.view.View>(R.id.profileProgressRetry).setOnClickListener { progressModel.retry() }
+        findViewById<MaterialButton>(R.id.progressExplanationButton).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.progress_explanation_title)
+                .setMessage(R.string.progress_explanation)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
         val name = findViewById<TextInputEditText>(R.id.profileNameInput)
         if (savedInstanceState == null) name.setText(account.displayName.orEmpty())
         findViewById<TextView>(R.id.profileEmail).text = account.email
@@ -94,10 +104,7 @@ class ProfileActivity : AppCompatActivity() {
                     else -> null
                 }
                 if (destination != null) {
-                    startActivity(Intent(this@ProfileActivity, destination).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
-                    finish()
+                    openMainTab(this@ProfileActivity, destination)
                 }
                 true
             }

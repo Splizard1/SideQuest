@@ -25,7 +25,8 @@ import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.Source
 
 data class AttendanceState(val busy: Boolean = false, val checkedIn: Boolean? = null,
-    val message: Int = R.string.attendance_help)
+    val message: Int = R.string.attendance_help,
+    val reward: com.example.sidequest.progress.CheckInReward? = null)
 
 /** A one-shot location check followed by an online, Firestore transaction. */
 class AttendanceViewModel(application: Application) : AndroidViewModel(application) {
@@ -46,7 +47,26 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
         uid = auth.currentUser?.uid
         refresh()
     }
-    fun setScheduled(value: Boolean?) { scheduled = value }
+    fun setScheduled(value: Boolean?) {
+        val changed = scheduled != value
+        scheduled = value
+        if (changed) updateAvailability()
+    }
+    private fun updateAvailability() {
+        val previous = state.value ?: return
+        if (previous.busy || previous.checkedIn != false) return
+        val selected = event ?: return
+        val text = when (scheduled) {
+            null -> R.string.attendance_schedule_loading
+            false -> R.string.attendance_schedule_first
+            true -> AttendancePolicy.eligibility(selected, System.currentTimeMillis())?.let { message(it) }
+                ?: R.string.attendance_ready
+        }
+        mutableState.value = previous.copy(message = text)
+    }
+    fun consumeReward() {
+        mutableState.value = mutableState.value?.copy(reward = null)
+    }
     private fun current(version: Int, user: String) = generation == version && auth.currentUser?.uid == user
     private fun reference(user: String, id: String) = database.collection("users").document(user)
         .collection("attendance").document(id)
@@ -62,6 +82,7 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             mutableState.value = if (task.isSuccessful) AttendanceState(checkedIn = task.result.exists(),
                 message = if (task.result.exists()) R.string.attendance_recorded else R.string.attendance_help)
             else AttendanceState(message = error(task.exception))
+            if (task.isSuccessful) updateAvailability()
         }
     }
 
@@ -71,7 +92,10 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
         val selected = event ?: return false
         if (uid == null || auth.currentUser?.uid != uid) { fail(R.string.attendance_sign_in); return false }
         if (state.value?.checkedIn == null) { refresh(); return false }
-        if (scheduled != true) { fail(R.string.attendance_schedule_first); return false }
+        if (scheduled != true) {
+            fail(if (scheduled == null) R.string.attendance_schedule_loading else R.string.attendance_schedule_first)
+            return false
+        }
         val failure = AttendancePolicy.eligibility(selected, System.currentTimeMillis())
         if (failure != null) { fail(message(failure)); return false }
         return true
@@ -122,7 +146,7 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             val attendance = reference(user, id)
             val previous = transaction.get(attendance)
             // A retry or a second device cannot create another record for the same event.
-            if (previous.exists()) return@runTransaction true
+            if (previous.exists()) return@runTransaction false
             if (auth.currentUser?.uid != user) throw CheckFailure(R.string.attendance_sign_in)
             val planned = transaction.get(database.collection("users").document(user)
                 .collection("scheduledQuests").document(id))
@@ -143,9 +167,42 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             true
         }.addOnCompleteListener { task ->
             if (!current(version, user)) return@addOnCompleteListener
-            if (task.isSuccessful) mutableState.value = AttendanceState(checkedIn = true, message = R.string.attendance_recorded)
-            else fail(error(task.exception))
+            if (task.isSuccessful) {
+                mutableState.value = AttendanceState(checkedIn = true, message = R.string.attendance_recorded)
+                // Only a newly created record gets a celebration. Existing records never replay it.
+                if (task.result == true) loadReward(user, id, version)
+            } else fail(error(task.exception))
         }
+    }
+
+    private fun loadReward(user: String, id: String, version: Int) {
+        var finished = false
+        fun publish(reward: com.example.sidequest.progress.CheckInReward) {
+            if (finished || !current(version, user)) return
+            finished = true
+            mutableState.value = mutableState.value?.copy(reward = reward)
+        }
+        // The attendance is already committed.
+        val timeout = Runnable { publish(com.example.sidequest.progress.CheckInReward()) }
+        handler.postDelayed(timeout, 8_000)
+        database.collection("users").document(user).collection("attendance").get(Source.SERVER)
+            .addOnCompleteListener { task ->
+                handler.removeCallbacks(timeout)
+                val valid = if (task.isSuccessful) task.result.documents.filter { doc ->
+                    doc.id == doc.get("eventId") && !(doc.get("title") as? String).isNullOrBlank() &&
+                        doc.get("checkedInAt") is com.google.firebase.Timestamp &&
+                        doc.get("method") == "device_location_and_time"
+                }.sortedWith(compareBy<com.google.firebase.firestore.DocumentSnapshot> {
+                    it.getTimestamp("checkedInAt")
+                }.thenBy { it.id }) else emptyList()
+                // Ignore later check-ins made concurrently on another device.
+                val index = valid.indexOfFirst { it.id == id }
+                val records = valid.take(if (index >= 0) index + 1 else 0).map { doc ->
+                    com.example.sidequest.progress.AttendedEvent(doc.id, (doc.get("category") as? String).orEmpty())
+                }
+                publish(com.example.sidequest.progress.CheckInReward.calculate(id, records, created = true)
+                    ?: com.example.sidequest.progress.CheckInReward())
+            }
     }
 
     private fun fail(resource: Int) {

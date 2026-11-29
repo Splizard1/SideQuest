@@ -11,7 +11,8 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.MetadataChanges
 
 data class ProgressState(val loading: Boolean = true, val progress: AdventurerProgress? = null,
-    val message: Int? = null, val retry: Boolean = false)
+    val message: Int? = null, val retry: Boolean = false,
+    val achievements: List<AchievementProgress>? = null)
 
 /**  Only while Profile is visible. XP changes when confirmed attendance changes. */
 class AdventurerProgressViewModel : ViewModel() {
@@ -54,10 +55,14 @@ class AdventurerProgressViewModel : ViewModel() {
                         (doc.get("method") as? String) == "device_location_and_time"
                 }
                 val cached = snapshot.metadata.isFromCache
-                // An empty cache cannot establish that the account has zero attendance.
+                // An empty cache won't establish that the account has zero attendance.
                 val progress = if (cached && snapshot.isEmpty) mutableState.value?.progress
                     else AdventurerProgress.fromEventIds(valid.map { it.id })
-                mutableState.value = ProgressState(loading = false, progress = progress,
+                val achievements = if (cached && snapshot.isEmpty) mutableState.value?.achievements
+                    else Achievements.calculate(valid.map { doc ->
+                        AttendedEvent(doc.id, (doc.get("category") as? String).orEmpty())
+                    })
+                mutableState.value = ProgressState(loading = false, progress = progress, achievements = achievements,
                     message = when {
                         cached && progress == null -> R.string.progress_no_cache
                         cached -> R.string.progress_cached

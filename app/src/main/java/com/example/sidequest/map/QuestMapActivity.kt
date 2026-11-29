@@ -15,6 +15,7 @@ import com.example.sidequest.location.EventSearchSettings
 import com.example.sidequest.location.SearchLocationController
 import com.example.sidequest.navigation.eventDetailsIntent
 import com.example.sidequest.saved.SavedQuestsActivity
+import com.example.sidequest.navigation.openMainTab
 import android.content.Intent
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -118,32 +119,26 @@ class QuestMapActivity : AppCompatActivity() {
         }
 
         val filterSource = savedInstanceState ?: intent.extras
-        if (filterSource?.containsKey("date_first") == true) {
-            eventModel.selectDates(com.example.sidequest.events.EventDateRange(
-                filterSource.getLong("date_first"), filterSource.getLong("date_last")))
-        }
+        val dates = if (filterSource?.containsKey("date_first") == true)
+            com.example.sidequest.events.EventDateRange(filterSource.getLong("date_first"),
+                filterSource.getLong("date_last")) else eventModel.dateRange
         eventModel.updateFilters(
             filterSource?.getString("search_keyword") ?: eventModel.keyword,
-            filterSource?.getString("category_name") ?: eventModel.selectedCategory
-        )
+            filterSource?.getString("category_name") ?: eventModel.selectedCategory, dates)
         eventModel.load()
 
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.selectedItemId = R.id.nav_map
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_explore -> { finish(); true }
+                R.id.nav_explore -> { openMainTab(this, com.example.sidequest.explore.MainActivity::class.java); true }
                 R.id.nav_map -> true
                 R.id.nav_saved -> {
-                    startActivity(Intent(this, SavedQuestsActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
+                    openMainTab(this, SavedQuestsActivity::class.java)
                     true
                 }
                 R.id.nav_profile -> {
-                    startActivity(Intent(this, com.example.sidequest.profile.ProfileActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
+                    openMainTab(this, com.example.sidequest.profile.ProfileActivity::class.java)
                     true
                 }
                 else -> false
@@ -270,6 +265,18 @@ class QuestMapActivity : AppCompatActivity() {
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(centre, zoom))
         }
         eventModel.preview.value?.let { updateStatus(it) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra("apply_explore_filters", false)) {
+            val dates = if (intent.hasExtra("date_first")) com.example.sidequest.events.EventDateRange(
+                intent.getLongExtra("date_first", 0), intent.getLongExtra("date_last", 0)) else null
+            // Apply all filters together, including a cleared date range, with one API request.
+            eventModel.updateFilters(intent.getStringExtra("search_keyword").orEmpty(),
+                intent.getStringExtra("category_name").orEmpty(), dates)
+        }
     }
 
     override fun onStart() {

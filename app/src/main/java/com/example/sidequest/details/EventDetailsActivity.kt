@@ -19,6 +19,22 @@ import com.example.sidequest.events.Event
 import com.example.sidequest.saved.SavedQuestViewModel
 
 class EventDetailsActivity : AppCompatActivity() {
+    private lateinit var attendanceModel: com.example.sidequest.attendance.AttendanceViewModel
+
+    private fun showPendingReward() {
+        if (!::attendanceModel.isInitialized || supportFragmentManager.isStateSaved) return
+        val reward = attendanceModel.state.value?.reward ?: return
+        if (supportFragmentManager.findFragmentByTag(
+                com.example.sidequest.attendance.CheckInRewardDialog.TAG) != null) return
+        com.example.sidequest.attendance.CheckInRewardDialog.newInstance(reward).show(
+            supportFragmentManager, com.example.sidequest.attendance.CheckInRewardDialog.TAG)
+        attendanceModel.consumeReward()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showPendingReward()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,13 +198,14 @@ class EventDetailsActivity : AppCompatActivity() {
         // Scheduling is different to bookmarking: each has its own Firestore document.
         val scheduleModel = ViewModelProvider(this)[
             com.example.sidequest.schedule.ScheduledQuestViewModel::class.java]
-        val attendanceModel = ViewModelProvider(this)[
+        attendanceModel = ViewModelProvider(this)[
             com.example.sidequest.attendance.AttendanceViewModel::class.java]
         attendanceModel.bind(selectedEvent)
         com.example.sidequest.attendance.AttendanceController(this, attendanceModel)
         attendanceModel.state.observe(this) { state ->
             findViewById<MaterialButton>(R.id.attendanceButton).apply {
                 isEnabled = !state.busy && state.checkedIn != true
+                setIconResource(if (state.checkedIn == true) R.drawable.ic_achievement_medal else R.drawable.ic_location_pin)
                 setText(when {
                     state.busy -> R.string.attendance_working
                     state.checkedIn == true -> R.string.attendance_completed
@@ -197,6 +214,9 @@ class EventDetailsActivity : AppCompatActivity() {
                 })
             }
             findViewById<TextView>(R.id.attendanceFeedback).setText(state.message)
+            findViewById<View>(R.id.attendanceProgress).visibility = if (state.busy) View.VISIBLE else View.GONE
+            // onResume handles any reward while the Activity state was saved.
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) showPendingReward()
         }
         val scheduleButton = findViewById<MaterialButton>(R.id.addToScheduleButton)
         val scheduleFeedback = findViewById<TextView>(R.id.scheduleQuestFeedback)

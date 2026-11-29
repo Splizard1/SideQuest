@@ -135,15 +135,42 @@
                         android:textColor="@color/light_cream"
                         android:visibility="gone" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="match_parent"
+                    <!-- Keep help available without displaying the full explanation in the card. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/progressExplanationButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="@string/progress_explanation"
-                        android:textColor="@color/light_cream"
-                        android:textSize="13sp" />
+                        android:layout_marginTop="8dp"
+                        android:text="@string/progress_explanation_title"
+                        android:textColor="@color/light_cream" />
                 </android.widget.LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Milestones use the same confirmed attendance history as the XP card. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/achievements_heading"
+                android:textSize="22sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/achievementSummary"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/achievements_unknown" />
+
+            <android.widget.LinearLayout
+                android:id="@+id/profileAchievements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

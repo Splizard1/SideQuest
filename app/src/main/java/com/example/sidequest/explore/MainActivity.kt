@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ConcatAdapter
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
+import com.example.sidequest.navigation.openMainTab
 import android.content.Intent
 import android.view.View
 import android.view.MenuItem
@@ -64,11 +65,9 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_map -> {
-                    val intent = Intent(
-                        this,
-                        QuestMapActivity::class.java
-                    ).apply {
-                        // Keep Map on the same keyword and category as the Quest Board.
+                    openMainTab(this, QuestMapActivity::class.java) {
+                        // A reused Map receives the current Explore search
+                        putExtra("apply_explore_filters", true)
                         putExtra("search_keyword", eventModel.keyword)
                         putExtra("category_name", eventModel.selectedCategory)
                         eventModel.dateRange?.let {
@@ -76,21 +75,16 @@ class MainActivity : AppCompatActivity() {
                             putExtra("date_last", it.lastDay)
                         }
                     }
-                    startActivity(intent)
                     true
                 }
 
                 R.id.nav_saved -> {
-                    startActivity(Intent(this, SavedQuestsActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
+                    openMainTab(this, SavedQuestsActivity::class.java)
                     true
                 }
 
                 R.id.nav_profile -> {
-                    startActivity(Intent(this, com.example.sidequest.profile.ProfileActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    })
+                    openMainTab(this, com.example.sidequest.profile.ProfileActivity::class.java)
                     true
                 }
 

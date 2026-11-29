@@ -39,9 +39,7 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
         private set
 
     fun selectDates(range: EventDateRange?) {
-        if (dateRange == range) return
-        dateRange = range
-        restartSearch()
+        updateFilters(keyword, selectedCategory, range)
     }
 
     // Keep our useful choices visible, including Comedy even if the first page has none.
@@ -85,13 +83,14 @@ class TicketmasterPreviewViewModel(application: Application) : AndroidViewModel(
         updateFilters(keyword, category)
     }
 
-    fun updateFilters(query: String, category: String) {
+    fun updateFilters(query: String, category: String, dates: EventDateRange? = dateRange) {
         val cleaned = query.trim()
         val label = if (category == "Miscellaneous") "Other" else category
         val supportedCategory = label.takeIf { it in categories }.orEmpty()
-        if (keyword == cleaned && selectedCategory == supportedCategory) return
+        if (keyword == cleaned && selectedCategory == supportedCategory && dateRange == dates) return
         keyword = cleaned
         selectedCategory = supportedCategory
+        dateRange = dates
         restartSearch()
     }
 
