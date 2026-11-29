@@ -105,6 +105,8 @@
     </style>
 
     <style name="SideQuest.CategoryBadge" parent="Widget.Material3.Chip.Assist">
+        <item name="chipIconSize">18dp</item>
+        <item name="chipIconTint">@color/light_cream</item>
         <item name="chipBackgroundColor">@color/forest_green</item>
         <item name="android:textColor">@color/light_cream</item>
         <item name="chipStrokeColor">@color/antique_gold</item>
@@ -112,6 +114,8 @@
     </style>
 
     <style name="SideQuest.CategoryLabel" parent="Widget.Material3.Chip.Assist">
+        <item name="chipIconSize">14dp</item>
+        <item name="chipIconTint">@color/warm_brown</item>
         <item name="chipBackgroundColor">@color/parchment</item>
         <item name="android:textColor">@color/warm_brown</item>
         <item name="android:textSize">12sp</item>

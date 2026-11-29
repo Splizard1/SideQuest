@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.AppCompatTextView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/SideQuest.SectionTitle"
+<!-- Chapter-style dates keep the itinerary readable. -->
+<android.widget.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="20dp"
-    android:paddingBottom="12dp"
-    android:accessibilityHeading="true"
-    android:textSize="18sp" />
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/bg_journal_page"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/SideQuest.BodySecondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/journal_adventure_day"
+        android:textSize="11sp"
+        android:letterSpacing="0.12"
+        android:textColor="@color/warm_brown" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/scheduleDayTitle"
+        style="@style/SideQuest.SectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:accessibilityHeading="true"
+        android:textSize="18sp" />
+
+    <android.view.View
+        style="@style/SideQuest.JournalDivider"
+        android:layout_marginBottom="0dp" />
+</android.widget.LinearLayout>

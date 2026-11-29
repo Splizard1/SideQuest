@@ -27,6 +27,15 @@
         android:text="@string/saved_quests_heading"
         android:textSize="24sp" />
 
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/SideQuest.BodySecondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="@string/journal_greeting" />
+
     <android.view.View
         style="@style/SideQuest.JournalDivider"
         android:layout_marginHorizontal="16dp" />
@@ -104,11 +113,22 @@
             android:visibility="gone">
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/bg_journal_seal"
                 android:importantForAccessibility="no"
-                app:srcCompat="@drawable/ic_bookmark"
+                app:srcCompat="@drawable/ic_quest_journal"
                 app:tint="@color/forest_green" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/journalEmptyHeading"
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="@string/journal_empty_saved_title"
+                android:textSize="20sp" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/savedQuestsEmptyText"

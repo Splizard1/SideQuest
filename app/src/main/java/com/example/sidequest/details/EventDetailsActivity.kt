@@ -61,6 +61,9 @@ class EventDetailsActivity : AppCompatActivity() {
         date.text = eventDate
         location.text = eventLocation
         category.text = eventCategory
+        category.chipIcon = androidx.appcompat.content.res.AppCompatResources.getDrawable(
+            this, com.example.sidequest.events.QuestCategoryIcons.drawable(eventCategory))
+        category.isChipIconVisible = true
         Ion.with(image)
             .placeholder(eventImage)
             .error(eventImage)

@@ -54,6 +54,9 @@ class QuestMapActivity : AppCompatActivity() {
                 ?.let { selectEvent(it) }
         }
         val locationControls = SearchLocationController(this, eventModel)
+        val dateControls = com.example.sidequest.explore.EventDateFilterController(this, eventModel)
+        val filterControls = com.example.sidequest.explore.QuestFilterSheetController(
+            this, eventModel, locationControls, dateControls, R.string.map_filter_done)
         val previewCard = findViewById<View>(R.id.selectedEventCard)
 
         // Keep the selected pin above the floating card.
@@ -96,7 +99,7 @@ class QuestMapActivity : AppCompatActivity() {
         }
 
         findViewById<FloatingActionButton>(R.id.mapFilterButton).setOnClickListener {
-            locationControls.showDialog()
+            filterControls.show()
         }
         findViewById<FloatingActionButton>(R.id.currentLocationButton).setOnClickListener {
             locationControls.requestCurrentLocation { updateSearchArea(recentre = true) }

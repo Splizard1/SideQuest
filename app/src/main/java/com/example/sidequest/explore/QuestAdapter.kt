@@ -12,7 +12,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.DiffUtil
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.koushikdutta.ion.Ion
 
@@ -52,8 +51,6 @@ class QuestAdapter(
         val category: Chip =
             itemView.findViewById(R.id.questCategory)
 
-        val button: MaterialButton =
-            itemView.findViewById(R.id.viewQuestButton)
     }
 
     // Creates a card layout when RecyclerView needs one
@@ -84,8 +81,12 @@ class QuestAdapter(
         holder.date.text = event.date
         holder.location.text = event.location
         holder.category.text = event.category
+        holder.category.chipIcon = androidx.appcompat.content.res.AppCompatResources.getDrawable(
+            holder.itemView.context, com.example.sidequest.events.QuestCategoryIcons.drawable(event.category))
+        holder.category.isChipIconVisible = true
 
-        holder.button.setOnClickListener {
+        // The entire card is touchable
+        holder.itemView.setOnClickListener {
             onQuestClick(event)
         }
     }

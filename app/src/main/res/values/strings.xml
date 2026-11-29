@@ -8,7 +8,7 @@
     <string name="quest_image_description">Quest illustration</string>
     <string name="date_label">Date</string>
     <string name="location_label">Location</string>
-    <string name="about_quest">About this Quest</string>
+    <string name="about_quest">Quest Briefing</string>
     <string name="save_to_quest_log">Save to Quest Log</string>
     <string name="quest_map">Quest Map</string>
     <string name="map_subtitle">Explore adventures around you</string>
@@ -131,7 +131,7 @@
     <string name="saved_quest_connection_error">Could not reach saved quests. Check your connection and retry.</string>
     <string name="saved_quest_error">Could not update saved quests. Please try again.</string>
     <string name="saved_quests_heading">Quest Journal</string>
-    <string name="saved_quests_empty">Your Quest Log is empty. Save an event from Quest Details to find it here.</string>
+    <string name="saved_quests_empty">Found an adventure worth keeping? Tap Save Quest on an event to add it to these pages.</string>
     <string name="saved_quests_discover">Discover quests</string>
     <string name="saved_quests_retry">Refresh saved quests</string>
     <string name="saved_quests_load_error">Could not load saved quests. Check your connection and try again.</string>
@@ -161,7 +161,7 @@
     <string name="scheduled_quest_error">Could not update your schedule. Please try again.</string>
     <string name="journal_saved_tab">Saved</string>
     <string name="journal_schedule_tab">Schedule</string>
-    <string name="schedule_empty">Your schedule is empty. Open a quest and tap Add to Schedule to plan your next adventure.</string>
+    <string name="schedule_empty">Your next chapter starts with a plan. Open an event and tap Add to Schedule to build your itinerary.</string>
     <string name="schedule_load_error">Could not load your schedule. Please try again.</string>
     <string name="schedule_no_cache">No scheduled quests are available offline. Connect and refresh to check your schedule.</string>
     <string name="schedule_cached">Showing your offline schedule. Connect and refresh for the latest changes.</string>
@@ -194,7 +194,7 @@
     <string name="notification_channel_name">Quest reminders</string>
     <string name="notification_channel_description">Reminders about events in your personal schedule.</string>
     <string name="notification_reminder_body">Starts at %1$s · %2$s. Tap to view your quest.</string>
-    <string name="reminder_settings_help">Choose when to receive reminders on this device. Use Android settings to adjust sound, vibration and other notification behaviour. Delivery times are approximate; quests without a confirmed start time are skipped.</string>
+    <string name="reminder_settings_help">Choose when to receive reminders on this device. Use Android settings to adjust sound, vibration and other notification behaviour.</string>
     <string name="reminders_enabled">Event reminders</string>
     <string name="reminder_lead_title">Remind me before an event</string>
     <string name="reminder_lead_label">Remind me: %1$s before</string>
@@ -223,4 +223,9 @@
     <string name="event_status_cancelled">Event cancelled</string>
     <string name="event_status_postponed">Event postponed</string>
     <string name="event_status_rescheduled">Event rescheduled</string>
+    <string name="journal_greeting">Your next adventure awaits.</string>
+    <string name="journal_adventure_day">ADVENTURE ITINERARY</string>
+    <string name="journal_empty_saved_title">Unwritten adventures</string>
+    <string name="journal_empty_schedule_title">A chapter yet to begin</string>
+    <string name="map_filter_done">View map</string>
 </resources>

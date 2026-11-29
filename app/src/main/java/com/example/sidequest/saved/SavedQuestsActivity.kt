@@ -50,6 +50,8 @@ class SavedQuestsActivity : AppCompatActivity() {
 
         model.state.observe(this) { state ->
             val schedule = model.showingSchedule
+            findViewById<TextView>(R.id.journalEmptyHeading).setText(
+                if (schedule) R.string.journal_empty_schedule_title else R.string.journal_empty_saved_title)
             // Rebuild day sections only when the collection or events change
             if (displayedSchedule != schedule || displayedEvents != state.events) {
                 if (schedule) {
