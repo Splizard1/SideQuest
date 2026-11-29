@@ -56,7 +56,7 @@ class EventDetailsActivity : AppCompatActivity() {
             R.drawable.ic_quest_landscape
         )
 
-        // Update our XML views
+        // Update the  XML views
         title.text = eventTitle
         date.text = eventDate
         location.text = eventLocation
@@ -182,10 +182,27 @@ class EventDetailsActivity : AppCompatActivity() {
         // Scheduling is different to bookmarking: each has its own Firestore document.
         val scheduleModel = ViewModelProvider(this)[
             com.example.sidequest.schedule.ScheduledQuestViewModel::class.java]
+        val attendanceModel = ViewModelProvider(this)[
+            com.example.sidequest.attendance.AttendanceViewModel::class.java]
+        attendanceModel.bind(selectedEvent)
+        com.example.sidequest.attendance.AttendanceController(this, attendanceModel)
+        attendanceModel.state.observe(this) { state ->
+            findViewById<MaterialButton>(R.id.attendanceButton).apply {
+                isEnabled = !state.busy && state.checkedIn != true
+                setText(when {
+                    state.busy -> R.string.attendance_working
+                    state.checkedIn == true -> R.string.attendance_completed
+                    state.checkedIn == null -> R.string.attendance_retry
+                    else -> R.string.attendance_action
+                })
+            }
+            findViewById<TextView>(R.id.attendanceFeedback).setText(state.message)
+        }
         val scheduleButton = findViewById<MaterialButton>(R.id.addToScheduleButton)
         val scheduleFeedback = findViewById<TextView>(R.id.scheduleQuestFeedback)
         scheduleButton.setOnClickListener { scheduleModel.toggle() }
         scheduleModel.state.observe(this) { state ->
+            attendanceModel.setScheduled(state.scheduled)
             scheduleButton.isEnabled = !state.busy
             scheduleButton.setText(when {
                 state.busy && state.scheduled == null -> R.string.scheduled_quest_checking
