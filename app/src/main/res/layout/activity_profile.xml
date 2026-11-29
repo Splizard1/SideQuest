@@ -36,6 +36,115 @@
 
             <android.view.View style="@style/SideQuest.JournalDivider" />
 
+            <!-- XP is from confirmed attendance, not saves or scheduled plans. -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/forest_green"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/antique_gold"
+                app:strokeWidth="1dp">
+
+                <android.widget.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SideQuest.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/progress_heading"
+                        android:textColor="@color/light_cream"
+                        android:textSize="20sp" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/profileProgressLoading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:indeterminate="true"
+                        app:indicatorColor="@color/antique_gold"
+                        app:trackColor="@color/sage_green" />
+
+                    <android.widget.LinearLayout
+                        android:id="@+id/profileProgressValues"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileLevel"
+                            style="@style/SideQuest.SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="28sp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileTotalXp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/profileXpBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:indeterminate="false"
+                            android:max="300"
+                            app:indicatorColor="@color/antique_gold"
+                            app:trackColor="@color/sage_green"
+                            app:trackThickness="8dp"
+                            app:trackCornerRadius="4dp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileNextLevel"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="14sp" />
+                    </android.widget.LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/profileProgressMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/light_cream"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profileProgressRetry"
+                        style="@style/SideQuest.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/progress_retry"
+                        android:textColor="@color/light_cream"
+                        android:visibility="gone" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/progress_explanation"
+                        android:textColor="@color/light_cream"
+                        android:textSize="13sp" />
+                </android.widget.LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

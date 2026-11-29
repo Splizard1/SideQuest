@@ -18,6 +18,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 
 class ProfileActivity : AppCompatActivity() {
+    private lateinit var progressModel: com.example.sidequest.progress.AdventurerProgressViewModel
     private lateinit var model: ProfileViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +27,37 @@ class ProfileActivity : AppCompatActivity() {
         model = ViewModelProvider(this)[ProfileViewModel::class.java]
         val account = model.user
         if (account == null) { openLogin(); return }
+        progressModel = ViewModelProvider(this)[
+            com.example.sidequest.progress.AdventurerProgressViewModel::class.java]
+        progressModel.state.observe(this) { state ->
+            val progress = state.progress
+            findViewById<android.view.View>(R.id.profileProgressLoading).visibility =
+                if (state.loading) android.view.View.VISIBLE else android.view.View.GONE
+            findViewById<android.view.View>(R.id.profileProgressValues).visibility =
+                if (progress == null) android.view.View.GONE else android.view.View.VISIBLE
+            if (progress != null) {
+                findViewById<TextView>(R.id.profileLevel).text = getString(R.string.progress_level, progress.level)
+                findViewById<TextView>(R.id.profileTotalXp).text = getString(R.string.progress_total_xp,
+                    progress.totalXp, progress.attendedEvents)
+                findViewById<TextView>(R.id.profileNextLevel).text = if (progress.isMaxLevel)
+                    getString(R.string.progress_max_level)
+                    else getString(R.string.progress_next_level, progress.xpToNextLevel, progress.level + 1)
+                findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(
+                    R.id.profileXpBar).apply {
+                    max = if (progress.isMaxLevel) 1 else progress.levelRequirement
+                    setProgressCompat(if (progress.isMaxLevel) 1 else progress.levelXp, false)
+                    contentDescription = if (progress.isMaxLevel) getString(R.string.progress_max_level)
+                        else getString(R.string.progress_bar_description, progress.levelXp, progress.levelRequirement)
+                }
+            }
+            findViewById<TextView>(R.id.profileProgressMessage).apply {
+                visibility = if (state.message == null) android.view.View.GONE else android.view.View.VISIBLE
+                state.message?.let { setText(it) }
+            }
+            findViewById<android.view.View>(R.id.profileProgressRetry).visibility =
+                if (state.retry && !state.loading) android.view.View.VISIBLE else android.view.View.GONE
+        }
+        findViewById<android.view.View>(R.id.profileProgressRetry).setOnClickListener { progressModel.retry() }
         val name = findViewById<TextInputEditText>(R.id.profileNameInput)
         if (savedInstanceState == null) name.setText(account.displayName.orEmpty())
         findViewById<TextView>(R.id.profileEmail).text = account.email
@@ -75,7 +107,14 @@ class ProfileActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         if (FirebaseAuth.getInstance().currentUser == null) openLogin()
-        else findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_profile
+        else {
+            findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_profile
+            if (::progressModel.isInitialized) progressModel.start()
+        }
+    }
+    override fun onStop() {
+        if (::progressModel.isInitialized) progressModel.stop()
+        super.onStop()
     }
     private fun openLogin() {
         startActivity(Intent(this, LoginActivity::class.java).apply {

@@ -240,7 +240,7 @@
     <string name="attendance_checking">Checking your attendance record…</string>
     <string name="attendance_locating">Getting a fresh location. This may take a few seconds…</string>
     <string name="attendance_recording">Confirming your schedule and recording attendance…</string>
-    <string name="attendance_recorded">Your check-in is recorded. This event can only be checked in once.</string>
+    <string name="attendance_recorded">Check-in recorded. This event contributes 100 XP to your Adventurer Profile and can only be counted once.</string>
     <string name="attendance_sign_in">Sign in to check in to this event.</string>
     <string name="attendance_schedule_first">Add this event to your Schedule before checking in.</string>
     <string name="attendance_no_details">Check-in needs a confirmed start time and venue coordinates. Older saved events may need to be scheduled again from fresh results.</string>
@@ -254,4 +254,17 @@
     <string name="attendance_too_far">You need to be within 300 metres of the venue, allowing for location accuracy. Move closer and try again.</string>
     <string name="attendance_rules_error">Attendance could not be accessed. Publish the attendance Firestore rules, then retry.</string>
     <string name="attendance_network_error">Could not confirm attendance online. Check your connection and try again.</string>
+    <string name="progress_heading">Adventurer progress</string>
+    <string name="progress_level">Level %1$d</string>
+    <string name="progress_total_xp">%1$d XP · Check-ins: %2$d</string>
+    <string name="progress_next_level">%1$d XP to Level %2$d</string>
+    <string name="progress_bar_description">%1$d of %2$d XP towards the next level</string>
+    <string name="progress_explanation">Earn 100 XP per recorded check-in. Reaching Level 2 takes 300 XP; each following level costs 100 XP more. The current level cap is 20. Saving or scheduling an event does not earn XP.</string>
+    <string name="progress_rules_error">Could not access attendance. Check that your attendance Firestore rules are published.</string>
+    <string name="progress_load_error">Could not load your progress. Check your connection and retry.</string>
+    <string name="progress_cached">Showing offline progress. Connect to confirm the latest check-ins.</string>
+    <string name="progress_no_cache">Connect to load your progress. No attendance records are available offline yet.</string>
+    <string name="progress_incomplete">Some attendance records are incomplete and have not been counted.</string>
+    <string name="progress_retry">Refresh progress</string>
+    <string name="progress_max_level">Maximum level reached! You can keep earning XP.</string>
 </resources>
