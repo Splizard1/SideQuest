@@ -235,10 +235,10 @@
     },
     {
         "featureType": "road",
-        "elementType": "labels",
+        "elementType": "labels.text",
         "stylers": [
             {
-                "visibility": "off"
+                "visibility": "on"
             }
         ]
     },
