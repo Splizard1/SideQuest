@@ -32,7 +32,10 @@ class ScheduledQuestViewModel(application: Application) : AndroidViewModel(appli
 
     fun bind(selected: Event, retry: Boolean = false) {
         val uid = auth.currentUser?.uid
-        if (!retry && event?.id == selected.id && userId == uid) return
+        if (!retry && event?.id == selected.id && userId == uid) {
+            event = selected // Refresh status without restarting the saved-state check.
+            return
+        }
         event = selected
         userId = uid
         val version = ++generation
@@ -62,6 +65,11 @@ class ScheduledQuestViewModel(application: Application) : AndroidViewModel(appli
             bind(selected, retry = true)
             return
         }
+        if (!wasScheduled && com.example.sidequest.community.CommunityCancellation.isCancelled(selected.status)) {
+            mutableState.value = ScheduledQuestState(scheduled = false,
+                message = R.string.community_cancelled_no_schedule, failed = true)
+            return
+        }
         val version = ++generation
         mutableState.value = ScheduledQuestState(busy = true, scheduled = wasScheduled)
         val reference = document(uid, selected.id)
@@ -69,6 +77,9 @@ class ScheduledQuestViewModel(application: Application) : AndroidViewModel(appli
             // Keep a snapshot for the schedule screen, in case the API event disappears.
             val data = mapOf(
                 "eventId" to selected.id,
+                "source" to selected.source,
+                "communityQuestId" to selected.communityQuestId,
+                "cancellationReason" to selected.cancellationReason,
                 "title" to selected.title,
                 "date" to selected.date,
                 "time" to selected.time,

@@ -231,17 +231,20 @@ class QuestMapActivity : AppCompatActivity() {
                 settings.radiusMiles, events.size, result.totalEvents) +
                 if (missing > 0) "\n" + getString(R.string.map_events_unmapped, missing) else ""
         }
-        findViewById<TextView>(R.id.mapStatus).text = status
+        findViewById<TextView>(R.id.mapStatus).text = status +
+            (result.notice?.takeIf { result.error == null && !result.loading }?.let { "\n" + getString(it) } ?: "")
         findViewById<MaterialButton>(R.id.mapLoadMoreButton).apply {
-            visibility = if (result.hasMore || result.error != null) View.VISIBLE else View.GONE
+            visibility = if (result.hasMore || result.error != null || result.notice != null) View.VISIBLE else View.GONE
             isEnabled = !result.loading && !result.loadingMore
             setText(when {
-                result.error != null -> R.string.ticketmaster_retry
+                result.error != null || result.notice != null -> R.string.ticketmaster_retry
                 result.loadingMore -> R.string.loading_more_events
                 else -> R.string.load_more_events
             })
             setOnClickListener {
-                if (result.error != null) eventModel.retry() else eventModel.loadMore()
+                if (result.error != null || result.notice != null) eventModel.retry()
+                // A community cache/error notice should not prevent paging through API events.
+                if (result.hasMore && result.ticketmasterError == null) eventModel.loadMore()
             }
         }
     }
@@ -283,6 +286,11 @@ class QuestMapActivity : AppCompatActivity() {
         super.onStart()
         findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_map
         if (::eventModel.isInitialized) eventModel.refreshSettings()
+    }
+
+    override fun onStop() {
+        if (::eventModel.isInitialized) eventModel.stopCommunityFeed()
+        super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

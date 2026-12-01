@@ -30,6 +30,13 @@ class SavedQuestsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_quests)
+        findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.journalToolbar)
+            .setOnMenuItemClickListener { item ->
+                if (item.itemId == R.id.action_my_submissions) {
+                    startActivity(Intent(this, com.example.sidequest.community.MySubmissionsActivity::class.java))
+                    true
+                } else false
+            }
         model = ViewModelProvider(this)[SavedQuestsViewModel::class.java]
         model.selectSchedule(savedInstanceState?.getBoolean("journal_schedule") ?: intent.getBooleanExtra(
             com.example.sidequest.notifications.QuestNotifications.OPEN_SCHEDULE, model.showingSchedule))

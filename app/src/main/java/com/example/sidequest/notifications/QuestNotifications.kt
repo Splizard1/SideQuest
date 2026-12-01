@@ -14,9 +14,10 @@ import androidx.core.content.ContextCompat
 import com.example.sidequest.R
 import androidx.core.net.toUri
 
-/** Build local event reminders using the user-controlled Quest reminders channel. */
+/** Reminders and cancellation updates have separate user-controlled Android channels. */
 object QuestNotifications {
     const val CHANNEL_ID = "quest_reminders"
+    const val UPDATES_CHANNEL_ID = "quest_updates"
     const val OPEN_SCHEDULE = "open_schedule"
 
     fun showReminder(context: Context, uid: String, event: com.example.sidequest.events.Event): Boolean {
@@ -47,22 +48,54 @@ object QuestNotifications {
         } catch (_: SecurityException) { false }
     }
 
+    fun showCancellation(context: Context, uid: String, event: com.example.sidequest.events.Event): Boolean {
+        createChannel(context)
+        if (!canNotify(context, UPDATES_CHANNEL_ID)) return false
+        val intent = com.example.sidequest.navigation.eventDetailsIntent(context, event).apply {
+            data =
+                ("sidequest://cancelled/" + android.net.Uri.encode(uid) + "/" + android.net.Uri.encode(
+                    event.id
+                )).toUri()
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val tap = PendingIntent.getActivity(context, 0, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val body = event.cancellationReason?.takeIf { it.isNotBlank() }
+            ?: context.getString(R.string.cancellation_notification_body)
+        val notification = NotificationCompat.Builder(context, UPDATES_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification_quest)
+            .setContentTitle(context.getString(R.string.cancellation_notification_title, event.title))
+            .setContentText(body).setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(tap).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_EVENT)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build()
+        return try {
+            NotificationManagerCompat.from(context).notify("cancelled/" + android.net.Uri.encode(uid) + "/" +
+                android.net.Uri.encode(event.id), 0, notification)
+            true
+        } catch (_: SecurityException) { false }
+    }
+
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(CHANNEL_ID,
                 context.getString(R.string.notification_channel_name), NotificationManager.IMPORTANCE_DEFAULT)
             channel.description = context.getString(R.string.notification_channel_description)
             // Recreating the same channel is safe and preserves the user's settings.
-            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+            manager.createNotificationChannel(NotificationChannel(UPDATES_CHANNEL_ID,
+                context.getString(R.string.cancellation_channel_name), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = context.getString(R.string.cancellation_channel_description)
+            })
         }
     }
 
-    fun canNotify(context: Context): Boolean {
+    fun canNotify(context: Context, channelId: String = CHANNEL_ID): Boolean {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context,
                 Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
         return Build.VERSION.SDK_INT < 26 || context.getSystemService(NotificationManager::class.java)
-            .getNotificationChannel(CHANNEL_ID)?.importance != NotificationManager.IMPORTANCE_NONE
+            .getNotificationChannel(channelId)?.importance != NotificationManager.IMPORTANCE_NONE
     }
 
 }

@@ -44,6 +44,9 @@ class MainActivity : AppCompatActivity() {
             if (item.itemId == R.id.action_filter_quests) {
                 showFilters()
                 true
+            } else if (item.itemId == R.id.action_create_quest) {
+                startActivity(Intent(this, com.example.sidequest.community.CreateQuestActivity::class.java))
+                true
             } else false
         }
 
@@ -201,11 +204,12 @@ class MainActivity : AppCompatActivity() {
         model.preview.observe(this) { result ->
             events = result.events
             // Keep useful status messages, but hide the count when event cards are available.
-            summary.visibility = if (result.loading || result.error != null || events.isEmpty())
+            summary.visibility = if (result.loading || result.error != null || result.notice != null || events.isEmpty())
                 View.VISIBLE else View.GONE
             summary.text = when {
                 result.loading -> getString(R.string.ticketmaster_loading)
                 result.error != null -> getString(result.error)
+                result.notice != null -> getString(result.notice)
                 events.isEmpty() && model.selectedCategory.isNotEmpty() -> getString(
                     R.string.ticketmaster_category_empty, model.selectedCategory,
                     model.settings.radiusMiles, model.settings.locationName,
@@ -219,7 +223,7 @@ class MainActivity : AppCompatActivity() {
                 else -> getString(R.string.ticketmaster_results, events.size, result.totalEvents,
                     model.settings.radiusMiles, model.settings.locationName)
             }
-            retry.visibility = if (result.error != null) View.VISIBLE else View.GONE
+            retry.visibility = if (result.error != null || result.notice != null) View.VISIBLE else View.GONE
             updateCategories()
             showEvents()
         }
@@ -234,6 +238,11 @@ class MainActivity : AppCompatActivity() {
         // Check whenever Explore becomes visible, including when returning from another screen.
         if (FirebaseAuth.getInstance().currentUser == null) returnToLogin()
         else if (::eventModel.isInitialized) eventModel.refreshSettings()
+    }
+
+    override fun onStop() {
+        if (::eventModel.isInitialized) eventModel.stopCommunityFeed()
+        super.onStop()
     }
 
     private fun showFilters() { filterControls.show() }

@@ -17,6 +17,10 @@ object SavedQuestMapper {
         if (id != documentId || id.isBlank() || "/" in id) return null
         return Event(
             id = id,
+            source = text("source") ?: if (id.startsWith("community_")) "community" else "ticketmaster",
+            cancellationReason = text("cancellationReason"),
+            communityQuestId = text("communityQuestId") ?: id.takeIf { it.startsWith("community_") }
+                ?.removePrefix("community_"),
             title = title,
             date = text("date") ?: "Date to be confirmed",
             location = text("location") ?: "Venue to be confirmed",

@@ -9,6 +9,9 @@ import android.content.Intent
 fun eventDetailsIntent(context: Context, event: Event) =
     Intent(context, EventDetailsActivity::class.java).apply {
         putExtra("event_id", event.id)
+        putExtra("event_source", event.source)
+        putExtra("community_quest_id", event.communityQuestId)
+        putExtra("event_cancellation_reason", event.cancellationReason)
         putExtra("event_title", event.title)
         putExtra("event_date", event.date)
         putExtra("event_location", event.location)

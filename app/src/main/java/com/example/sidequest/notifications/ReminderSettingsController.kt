@@ -30,6 +30,7 @@ class ReminderSettingsController(private val activity: AppCompatActivity) : Defa
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         refresh()
         QuestReminderScheduler.restore(activity)
+        CancellationAlerts.flush(activity)
     }
     init {
         activity.lifecycle.addObserver(this)
@@ -65,6 +66,13 @@ class ReminderSettingsController(private val activity: AppCompatActivity) : Defa
                 Uri.parse("package:${activity.packageName}"))
             activity.startActivity(intent)
         }
+        activity.findViewById<View>(R.id.cancellationSettingsButton).setOnClickListener {
+            val intent = if (Build.VERSION.SDK_INT >= 26) Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
+                .putExtra(Settings.EXTRA_CHANNEL_ID, QuestNotifications.UPDATES_CHANNEL_ID)
+            else Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${activity.packageName}"))
+            activity.startActivity(intent)
+        }
         refresh()
     }
     private fun isCurrent() = FirebaseAuth.getInstance().currentUser?.uid == uid
@@ -81,7 +89,7 @@ class ReminderSettingsController(private val activity: AppCompatActivity) : Defa
         val label = activity.resources.getStringArray(R.array.reminder_lead_options)[
             ReminderPreferences.leadMinutes.indexOf(ReminderPreferences.minutes(activity, uid))]
         lead.text = activity.getString(R.string.reminder_lead_label, label)
-        allow.visibility = if (enabled && needsPermission()) View.VISIBLE else View.GONE
+        allow.visibility = if (needsPermission()) View.VISIBLE else View.GONE
         activity.findViewById<TextView>(R.id.reminderStatus).setText(when {
             !enabled -> R.string.reminder_status_off
             !QuestNotifications.canNotify(activity) -> R.string.reminder_status_blocked
@@ -91,5 +99,6 @@ class ReminderSettingsController(private val activity: AppCompatActivity) : Defa
     override fun onResume(owner: LifecycleOwner) {
         refresh()
         QuestReminderScheduler.restore(activity)
+        CancellationAlerts.flush(activity)
     }
 }

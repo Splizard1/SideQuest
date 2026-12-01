@@ -42,7 +42,11 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
     private var token: CancellationTokenSource? = null
 
     fun bind(selected: Event) {
-        if (event?.id == selected.id && uid == auth.currentUser?.uid) return
+        if (event?.id == selected.id && uid == auth.currentUser?.uid) {
+            event = selected
+            updateAvailability()
+            return
+        }
         event = selected
         uid = auth.currentUser?.uid
         refresh()
@@ -150,8 +154,18 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             if (auth.currentUser?.uid != user) throw CheckFailure(R.string.attendance_sign_in)
             val planned = transaction.get(database.collection("users").document(user)
                 .collection("scheduledQuests").document(id))
-            val actual = planned.data?.let { SavedQuestMapper.fromMap(id, it) }
+            val scheduledEvent = planned.data?.let { SavedQuestMapper.fromMap(id, it) }
                 ?: throw CheckFailure(R.string.attendance_schedule_first)
+            // For a community quest, use its current approved record rather than trusting
+            // an old saved snapshot.
+            val actual = if (scheduledEvent.source == "community") {
+                val communityId = scheduledEvent.communityQuestId
+                    ?.takeIf { it.isNotBlank() && "/" !in it }
+                    ?: throw CheckFailure(R.string.attendance_no_details)
+                val community = transaction.get(database.collection("communityQuests").document(communityId))
+                community.data?.let { com.example.sidequest.community.CommunityEventMapper.fromMap(communityId, it) }
+                    ?: throw CheckFailure(R.string.community_not_approved)
+            } else scheduledEvent
             AttendancePolicy.eligibility(actual, System.currentTimeMillis())?.let { throw CheckFailure(message(it)) }
             val distance = AttendancePolicy.distanceMetres(fix.latitude, fix.longitude,
                 actual.latitude!!, actual.longitude!!)

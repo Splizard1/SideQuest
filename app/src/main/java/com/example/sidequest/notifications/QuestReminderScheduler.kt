@@ -10,6 +10,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.gson.Gson
 import org.json.JSONObject
 import androidx.core.content.edit
+import androidx.core.net.toUri
 
 object QuestReminderScheduler {
     private fun preferences(context: Context) = context.getSharedPreferences("quest_reminders", Context.MODE_PRIVATE)
@@ -19,7 +20,7 @@ object QuestReminderScheduler {
     private fun pending(context: Context, uid: String, id: String): PendingIntent =
         PendingIntent.getBroadcast(context, 0, Intent(context, QuestReminderReceiver::class.java).apply {
             action = "com.example.sidequest.QUEST_REMINDER"
-            data = Uri.parse("sidequest://reminder/" + key(uid, id))
+            data = ("sidequest://reminder/" + key(uid, id)).toUri()
             putExtra("uid", uid)
             putExtra("event_id", id)
         }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -29,6 +30,9 @@ object QuestReminderScheduler {
     } catch (_: RuntimeException) { null }
 
     fun schedule(context: Context, uid: String, event: Event) {
+        if (com.example.sidequest.community.CommunityCancellation.isCancelled(event.status)) {
+            cancel(context, uid, event.id); return
+        }
         val start = ReminderTiming.startMillis(event.startDateTime)
         if (start == null) { cancel(context, uid, event.id); return }
         val old = record(context, uid, event.id)
@@ -85,22 +89,73 @@ object QuestReminderScheduler {
         try { JSONObject(it as String) } catch (_: RuntimeException) { null }
     }
 
-    fun deliver(context: Context, uid: String, id: String) {
-        if (FirebaseAuth.getInstance().currentUser?.uid != uid) { cancel(context, uid, id); return }
-        if (!ReminderPreferences.enabled(context, uid)) return
-        val payload = record(context, uid, id) ?: return
+    fun deliver(context: Context, uid: String, id: String, finished: () -> Unit = {}) {
+        if (FirebaseAuth.getInstance().currentUser?.uid != uid) { cancel(context, uid, id); finished(); return }
+        if (!ReminderPreferences.enabled(context, uid)) { finished(); return }
+        val payload = record(context, uid, id) ?: run { finished(); return }
         val start = payload.getLong("start")
-        if (payload.optBoolean("delivered") || start <= System.currentTimeMillis()) return
-        // Never deliver early
+        if (payload.optBoolean("delivered") || start <= System.currentTimeMillis()) { finished(); return }
         if (System.currentTimeMillis() < start - ReminderPreferences.minutes(context, uid) * 60_000L) {
-            arm(context, uid, id, start)
-            return
+            arm(context, uid, id, start); finished(); return
         }
         val event = try { gson.fromJson(payload.getString("event"), Event::class.java) }
-            catch (_: RuntimeException) { return }
-        if (QuestNotifications.showReminder(context, uid, event)) {
-            payload.put("delivered", true)
-            preferences(context).edit().putString(key(uid, id), payload.toString()).commit()
+            catch (_: RuntimeException) { finished(); return }
+        fun post(current: Event) {
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null ||
+                !ReminderPreferences.enabled(context, uid)) return
+            if (QuestNotifications.showReminder(context, uid, current)) {
+                payload.put("delivered", true)
+                preferences(context).edit(commit = true) {
+                    putString(
+                        key(uid, id),
+                        payload.toString()
+                    )
+                }
+            }
         }
+        if (event.source != "community") { post(event); finished(); return }
+        val communityId = event.communityQuestId?.takeIf { it.isNotBlank() && "/" !in it }
+        if (communityId == null) { cancel(context, uid, id); finished(); return }
+        // A closed app may have missed cancellation. Don't rely on old snapshots.
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        var completed = false
+        fun retryLater() {
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null) return
+            val trigger = minOf(System.currentTimeMillis() + 5 * 60_000, start - 5_000)
+            if (trigger > System.currentTimeMillis()) context.getSystemService(AlarmManager::class.java)
+                .setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pending(context, uid, id))
+        }
+        val timeout = Runnable {
+            if (!completed) { completed = true; retryLater(); finished() }
+        }
+        handler.postDelayed(timeout, 8_000)
+        com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("communityQuests")
+            .document(communityId).get(com.google.firebase.firestore.Source.SERVER).addOnCompleteListener { task ->
+                if (completed) return@addOnCompleteListener
+                completed = true
+                handler.removeCallbacks(timeout)
+                try {
+                    if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null)
+                        return@addOnCompleteListener
+                    if (!task.isSuccessful) {
+                        if ((task.exception as? com.google.firebase.firestore.FirebaseFirestoreException)?.code ==
+                            com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED) cancel(context, uid, id)
+                        else retryLater()
+                    } else {
+                        val data = task.result.data
+                        val status = data?.get("status") as? String
+                        if (com.example.sidequest.community.CommunityCancellation.isCancelled(status)) {
+                            CancellationAlerts.record(context, uid, event.copy(status = "cancelled",
+                                cancellationReason = data?.get("cancellationReason") as? String))
+                            cancel(context, uid, id)
+                        } else {
+                            val current = data?.let { com.example.sidequest.community.CommunityEventMapper.fromMap(communityId, it) }
+                            if (current == null) cancel(context, uid, id)
+                            else if (current.startDateTime != event.startDateTime) schedule(context, uid, current)
+                            else post(current)
+                        }
+                    }
+                } finally { finished() }
+            }
     }
 }

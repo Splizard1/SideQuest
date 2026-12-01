@@ -15,7 +15,7 @@ data class Event(
     val description: String = "No further description is available.",
     val latitude: Double? = null,
     val longitude: Double? = null,
-    // Preserve API values for sorting and future reminders, independently of display text.
+    // Preserve API values for sorting and future reminders, seperate from display text.
     val startDateTime: String? = null,
     val timeZone: String? = null,
     val localDate: String? = null,
@@ -26,7 +26,10 @@ data class Event(
     val status: String? = null,
     val importantInfo: String? = null,
     val venueAddress: String? = null,
-    val venueInfo: String? = null
+    val venueInfo: String? = null,
+    val source: String = "ticketmaster",
+    val communityQuestId: String? = null,
+    val cancellationReason: String? = null
 ) {
     val hasCoordinates: Boolean get() =
         latitude != null && longitude != null &&

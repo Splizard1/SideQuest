@@ -71,6 +71,12 @@ class ProfileActivity : AppCompatActivity() {
         val name = findViewById<TextInputEditText>(R.id.profileNameInput)
         if (savedInstanceState == null) name.setText(account.displayName.orEmpty())
         findViewById<TextView>(R.id.profileEmail).text = account.email
+        findViewById<MaterialButton>(R.id.reviewQuestsButton).setOnClickListener {
+            if (com.example.sidequest.community.ModeratorPolicy.isModerator(
+                    FirebaseAuth.getInstance().currentUser?.uid)) {
+                startActivity(Intent(this, com.example.sidequest.community.ModerationActivity::class.java))
+            }
+        }
         val save = findViewById<MaterialButton>(R.id.profileSaveButton)
         val reset = findViewById<MaterialButton>(R.id.profileResetButton)
         val logout = findViewById<MaterialButton>(R.id.profileSignOutButton)
@@ -113,6 +119,9 @@ class ProfileActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        findViewById<android.view.View>(R.id.reviewQuestsButton).visibility =
+            if (com.example.sidequest.community.ModeratorPolicy.isModerator(
+                FirebaseAuth.getInstance().currentUser?.uid)) android.view.View.VISIBLE else android.view.View.GONE
         if (FirebaseAuth.getInstance().currentUser == null) openLogin()
         else {
             findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_profile

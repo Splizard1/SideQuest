@@ -39,6 +39,11 @@ class SavedQuestsViewModel : ViewModel() {
     }
     private val mutableState = MutableLiveData(SavedQuestsState())
     val state: LiveData<SavedQuestsState> = mutableState
+    private var snapshots: List<Event> = emptyList()
+    private val community = com.example.sidequest.community.CommunityQuestWatcher {
+        mutableState.value = mutableState.value?.copy(events = snapshots.map { communityEvent(it) })
+    }
+    private fun communityEvent(event: Event): Event = community.resolve(event)
 
     fun start() {
         val uid = auth.currentUser?.uid
@@ -46,6 +51,7 @@ class SavedQuestsViewModel : ViewModel() {
             stop()
             userId = uid
             // Do not show a previous account's list while the new account loads.
+            snapshots = emptyList()
             mutableState.value = SavedQuestsState()
         }
         if (uid == null) {
@@ -73,8 +79,10 @@ class SavedQuestsViewModel : ViewModel() {
                     val events = snapshot.documents.mapNotNull { document ->
                         document.data?.let { SavedQuestMapper.fromMap(document.id, it) }
                     }
+                    snapshots = events
+                    community.sync(events)
                     mutableState.value = SavedQuestsState(
-                        loading = false, events = events,
+                        loading = false, events = events.map { community.resolve(it) },
                         fromCache = snapshot.metadata.isFromCache,
                         skippedDocuments = snapshot.size() - events.size
                     )
@@ -91,6 +99,7 @@ class SavedQuestsViewModel : ViewModel() {
         generation++
         listener?.remove()
         listener = null
+        community.stop()
     }
 
     override fun onCleared() {

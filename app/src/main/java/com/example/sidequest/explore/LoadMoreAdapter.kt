@@ -35,7 +35,7 @@ class LoadMoreAdapter(private val onLoadMore: () -> Unit) :
         holder.button.isEnabled = !state.loading && !state.loadingMore
         holder.button.setText(when {
             state.loadingMore -> R.string.loading_more_events
-            state.error != null -> R.string.retry_more_events
+            state.ticketmasterError != null -> R.string.retry_more_events
             else -> R.string.load_more_events
         })
         holder.button.setOnClickListener { onLoadMore() }

@@ -15,9 +15,11 @@ object Achievements {
 
     fun calculate(records: List<AttendedEvent>): List<AchievementProgress> {
         val distinct = records.filter { it.id.isNotBlank() }.distinctBy { it.id }
-        // Only genuine main Ticketmaster categories count.
-        val mainCategories = setOf("Music", "Sports", "Arts & Theatre", "Film", "Miscellaneous")
-        val categories = distinct.map { it.category.trim() }.filter { it in mainCategories }.toSet()
+        val mainCategories = setOf("Music", "Sports", "Arts & Theatre", "Film", "Miscellaneous",
+            "Food & Drink", "Outdoors", "Community")
+        val categories = distinct.map { it.category.trim().let { category ->
+            if (category == "Comedy") "Arts & Theatre" else category
+        } }.filter { it in mainCategories }.toSet()
         return listOf(
             AchievementProgress(AchievementKind.FIRST_ADVENTURE, distinct.size, 1),
             AchievementProgress(AchievementKind.SEASONED_ADVENTURER, distinct.size, 5),

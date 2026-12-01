@@ -224,6 +224,16 @@
                 </android.widget.LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Firebase rules enforce the same fixed moderator UID as the UI. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reviewQuestsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/moderation_title"
+                android:visibility="gone" />
+
             <!-- Reminder timing belongs to the app, sound and vibration belong to Android settings. -->
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/SideQuest.SectionTitle"
@@ -279,6 +289,16 @@
                 android:layout_marginTop="8dp"
                 app:icon="@drawable/ic_notification_quest"
                 android:text="@string/reminder_system_settings" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancellationSettingsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon="@drawable/ic_notification_quest"
+                android:text="@string/cancellation_settings" />
 
             <!-- Account actions use Firebase Authentication -->
             <androidx.appcompat.widget.AppCompatTextView

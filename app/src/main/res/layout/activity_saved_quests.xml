@@ -10,10 +10,12 @@
     tools:context=".saved.SavedQuestsActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/journalToolbar"
         style="@style/SideQuest.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="@string/app_name" />
+        app:title="@string/app_name"
+        app:menu="@menu/journal_toolbar_menu" />
 
     <!-- Journal heading matches the Quest Board without repeating its search controls. -->
     <androidx.appcompat.widget.AppCompatTextView

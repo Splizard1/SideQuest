@@ -4,6 +4,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AchievementsTest {
+    @Test fun communityCategoriesCountAndComedyIsNotAnExtraArtsCategory() {
+        val community = Achievements.calculate(listOf(AttendedEvent("a", "Food & Drink"),
+            AttendedEvent("b", "Outdoors"), AttendedEvent("c", "Community")))
+        assertTrue(community.single { it.kind == AchievementKind.VARIETY_EXPLORER }.unlocked)
+        val arts = Achievements.calculate(listOf(AttendedEvent("a", "Comedy"),
+            AttendedEvent("b", "Arts & Theatre")))
+        assertEquals(1, arts.single { it.kind == AchievementKind.VARIETY_EXPLORER }.current)
+    }
     @Test fun loginAchievementNeedsAnAuthenticatedSessionWithoutAttendance() {
         assertFalse(Achievements.login(false).unlocked)
         assertTrue(Achievements.login(true).unlocked)

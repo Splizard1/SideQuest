@@ -13,7 +13,8 @@ class QuestReminderReceiver : BroadcastReceiver() {
         } else {
             val uid = intent.getStringExtra("uid") ?: return
             val id = intent.getStringExtra("event_id") ?: return
-            QuestReminderScheduler.deliver(context, uid, id)
+            val result = goAsync()
+            QuestReminderScheduler.deliver(context, uid, id) { result.finish() }
         }
     }
 }

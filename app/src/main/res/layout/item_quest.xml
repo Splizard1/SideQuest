@@ -56,6 +56,17 @@
                 android:focusable="false"
                 tools:text="Outdoors" />
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/questCancellation"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/event_status_cancelled"
+                android:textColor="?attr/colorError"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
             <!-- Quest information populated by the RecyclerView -->
 
             <androidx.appcompat.widget.AppCompatTextView

@@ -19,6 +19,8 @@ import com.example.sidequest.events.Event
 import com.example.sidequest.saved.SavedQuestViewModel
 
 class EventDetailsActivity : AppCompatActivity() {
+    private var currentCancelled = false
+    private lateinit var communityStatus: com.example.sidequest.community.CommunityDetailsViewModel
     private lateinit var attendanceModel: com.example.sidequest.attendance.AttendanceViewModel
 
     private fun showPendingReward() {
@@ -29,6 +31,15 @@ class EventDetailsActivity : AppCompatActivity() {
         com.example.sidequest.attendance.CheckInRewardDialog.newInstance(reward).show(
             supportFragmentManager, com.example.sidequest.attendance.CheckInRewardDialog.TAG)
         attendanceModel.consumeReward()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::communityStatus.isInitialized) communityStatus.start()
+    }
+    override fun onStop() {
+        if (::communityStatus.isInitialized) communityStatus.stop()
+        super.onStop()
     }
 
     override fun onResume() {
@@ -94,6 +105,9 @@ class EventDetailsActivity : AppCompatActivity() {
 
         // Use the same event snapshot for the saved document and the SAved screen.
         val selectedEvent = Event(
+            source = intent.getStringExtra("event_source") ?: "ticketmaster",
+            communityQuestId = intent.getStringExtra("community_quest_id"),
+            cancellationReason = intent.getStringExtra("event_cancellation_reason"),
             ticketUrl = intent.getStringExtra("event_ticketUrl"),
             genres = intent.getStringExtra("event_genres"),
             performers = intent.getStringExtra("event_performers"),
@@ -119,6 +133,7 @@ class EventDetailsActivity : AppCompatActivity() {
             longitude = if (intent.hasExtra("event_longitude"))
                 intent.getDoubleExtra("event_longitude", 0.0) else null
         )
+        currentCancelled = com.example.sidequest.community.CommunityCancellation.isCancelled(selectedEvent.status)
         fun showInfo(groupId: Int, textId: Int, value: String?) {
             findViewById<View>(groupId).visibility = if (value.isNullOrBlank()) View.GONE else View.VISIBLE
             findViewById<TextView>(textId).text = value
@@ -202,13 +217,14 @@ class EventDetailsActivity : AppCompatActivity() {
             com.example.sidequest.attendance.AttendanceViewModel::class.java]
         attendanceModel.bind(selectedEvent)
         com.example.sidequest.attendance.AttendanceController(this, attendanceModel)
-        attendanceModel.state.observe(this) { state ->
+        val renderAttendance: (com.example.sidequest.attendance.AttendanceState) -> Unit = { state ->
             findViewById<MaterialButton>(R.id.attendanceButton).apply {
-                isEnabled = !state.busy && state.checkedIn != true
+                isEnabled = !state.busy && state.checkedIn != true && !currentCancelled
                 setIconResource(if (state.checkedIn == true) R.drawable.ic_achievement_medal else R.drawable.ic_location_pin)
                 setText(when {
                     state.busy -> R.string.attendance_working
                     state.checkedIn == true -> R.string.attendance_completed
+                    currentCancelled -> R.string.event_status_cancelled
                     state.checkedIn == null -> R.string.attendance_retry
                     else -> R.string.attendance_action
                 })
@@ -218,18 +234,20 @@ class EventDetailsActivity : AppCompatActivity() {
             // onResume handles any reward while the Activity state was saved.
             if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) showPendingReward()
         }
+        attendanceModel.state.observe(this) { renderAttendance(it) }
         val scheduleButton = findViewById<MaterialButton>(R.id.addToScheduleButton)
         val scheduleFeedback = findViewById<TextView>(R.id.scheduleQuestFeedback)
         scheduleButton.setOnClickListener { scheduleModel.toggle() }
-        scheduleModel.state.observe(this) { state ->
+        val renderSchedule: (com.example.sidequest.schedule.ScheduledQuestState) -> Unit = { state ->
             attendanceModel.setScheduled(state.scheduled)
-            scheduleButton.isEnabled = !state.busy
+            scheduleButton.isEnabled = !state.busy && (!currentCancelled || state.scheduled != false)
             scheduleButton.setText(when {
                 state.busy && state.scheduled == null -> R.string.scheduled_quest_checking
                 state.busy && state.scheduled == true -> R.string.scheduled_quest_removing
                 state.busy -> R.string.scheduled_quest_saving
                 state.scheduled == null -> R.string.scheduled_quest_retry
                 state.scheduled -> R.string.remove_from_schedule
+                currentCancelled -> R.string.event_status_cancelled
                 else -> R.string.add_to_schedule
             })
 
@@ -238,7 +256,32 @@ class EventDetailsActivity : AppCompatActivity() {
             scheduleFeedback.setTextColor(com.google.android.material.color.MaterialColors.getColor(
                 scheduleFeedback, androidx.appcompat.R.attr.colorError))
         }
+        scheduleModel.state.observe(this) { renderSchedule(it) }
         scheduleModel.bind(selectedEvent)
+        communityStatus = ViewModelProvider(this)[
+            com.example.sidequest.community.CommunityDetailsViewModel::class.java]
+        communityStatus.bind(selectedEvent)
+        communityStatus.event.observe(this) { current ->
+            currentCancelled = com.example.sidequest.community.CommunityCancellation.isCancelled(current.status)
+            if (currentCancelled) {
+                findViewById<TextView>(R.id.detailStatus).apply {
+                    visibility = View.VISIBLE
+                    setText(R.string.event_status_cancelled)
+                    setTextColor(com.google.android.material.color.MaterialColors.getColor(
+                        this, androidx.appcompat.R.attr.colorError))
+                }
+                ticketButton.visibility = View.GONE
+            }
+            findViewById<TextView>(R.id.detailCancellationReason).apply {
+                visibility = if (currentCancelled && !current.cancellationReason.isNullOrBlank()) View.VISIBLE else View.GONE
+                text = current.cancellationReason?.let { getString(R.string.community_cancelled_reason, it) }
+            }
+            savedModel.bind(current)
+            scheduleModel.bind(current)
+            attendanceModel.bind(current)
+            attendanceModel.state.value?.let { renderAttendance(it) }
+            scheduleModel.state.value?.let { renderSchedule(it) }
+        }
 
         // Return to the previous screen
         backButton.setOnClickListener {

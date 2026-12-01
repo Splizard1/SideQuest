@@ -31,7 +31,10 @@ class SavedQuestViewModel : ViewModel() {
 
     fun bind(selected: Event, retry: Boolean = false) {
         val uid = auth.currentUser?.uid
-        if (!retry && event?.id == selected.id && userId == uid) return
+        if (!retry && event?.id == selected.id && userId == uid) {
+            event = selected // Refresh status without restarting the saved-state check.
+            return
+        }
         event = selected
         userId = uid
         val version = ++generation
@@ -68,6 +71,9 @@ class SavedQuestViewModel : ViewModel() {
             // Keep a snapshot for the Saved screen, in case the API event disappears.
             val data = mapOf(
                 "eventId" to selected.id,
+                "source" to selected.source,
+                "communityQuestId" to selected.communityQuestId,
+                "cancellationReason" to selected.cancellationReason,
                 "title" to selected.title,
                 "date" to selected.date,
                 "time" to selected.time,

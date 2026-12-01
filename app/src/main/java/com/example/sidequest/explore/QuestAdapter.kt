@@ -77,6 +77,10 @@ class QuestAdapter(
             .placeholder(R.drawable.ic_quest_landscape)
             .error(R.drawable.ic_quest_landscape)
             .load(event.imageUrl)
+        holder.itemView.findViewById<TextView>(R.id.questCancellation).apply {
+            visibility = if (com.example.sidequest.community.CommunityCancellation.isCancelled(event.status))
+                View.VISIBLE else View.GONE
+        }
         holder.title.text = event.title
         holder.date.text = event.date
         holder.location.text = event.location
