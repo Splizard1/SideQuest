@@ -392,5 +392,4 @@
     <string name="cancellation_notification_title">Cancelled: %1$s</string>
     <string name="cancellation_notification_body">An event in your schedule has been cancelled. Tap to view the details.</string>
     <string name="cancellation_settings">Cancellation notification settings</string>
-    <string name="cancellation_settings_help"></string>
 </resources>

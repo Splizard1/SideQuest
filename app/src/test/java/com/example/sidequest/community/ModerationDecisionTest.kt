@@ -38,4 +38,10 @@ class ModerationDecisionTest {
         assertFalse(ModeratorPolicy.matchesUid(null, "account-uid"))
         assertFalse(ModeratorPolicy.matchesUid("", ""))
     }
+
+    @Test fun onlyTheReplacementAccountHasModeratorAccess() {
+        assertTrue(ModeratorPolicy.isModerator("ZCBI5lpU1INBHiKvxOZS4URUOzB3"))
+        assertFalse(ModeratorPolicy.isModerator("6kSuyC0pb1glMruxSGNOie7UXHA3"))
+        assertFalse(ModeratorPolicy.isModerator(null))
+    }
 }
