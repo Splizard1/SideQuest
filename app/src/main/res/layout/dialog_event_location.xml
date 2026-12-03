@@ -1,55 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.widget.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.widget.ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fillViewport="true">
 
-    <!-- Manual search works without granting device location permission. -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/searchLocationInputLayout"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    <android.widget.LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/search_location_hint">
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/searchLocationInput"
+        <!-- Manual search works without granting device location permission. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/searchLocationInputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textCapWords"
-            android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
+            app:helperText="@string/location_input_help"
+            android:hint="@string/search_location_hint">
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/searchRadiusLabel"
-        style="@style/SideQuest.BodySecondary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/searchLocationInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.slider.Slider
-        android:id="@+id/searchRadiusSlider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/search_radius"
-        android:valueFrom="1"
-        android:valueTo="100"
-        android:stepSize="1" />
+        <!-- Suggestions are resolved by Android's geocoder and require explicit selection. -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/locationSearchProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/useDeviceLocationButton"
-        style="@style/SideQuest.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/use_my_location" />
+        <android.widget.RadioGroup
+            android:id="@+id/locationMatches"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/locationFeedback"
-        style="@style/SideQuest.BodySecondary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:accessibilityLiveRegion="polite"
-        android:text="@string/location_help" />
-</android.widget.LinearLayout>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/locationSelection"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/searchRadiusLabel"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/searchRadiusSlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/search_radius"
+            android:valueFrom="1"
+            android:valueTo="100"
+            android:stepSize="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/useDeviceLocationButton"
+            style="@style/SideQuest.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/use_my_location" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chooseSearchPointButton"
+            style="@style/SideQuest.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_choose_on_map"
+            app:icon="@drawable/ic_location_pin" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/locationFeedback"
+            style="@style/SideQuest.BodySecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/location_help" />
+    </android.widget.LinearLayout>
+</android.widget.ScrollView>

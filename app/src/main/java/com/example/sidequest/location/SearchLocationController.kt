@@ -4,14 +4,18 @@ import com.example.sidequest.R
 import com.example.sidequest.events.TicketmasterPreviewViewModel
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Geocoder
 import android.os.Handler
 import android.os.Looper
+import android.view.View
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.location.LocationServices
@@ -25,6 +29,8 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.util.Locale
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
+import androidx.appcompat.widget.AppCompatRadioButton
 
 /**
  * Reusable location controls for Explore and Map.
@@ -39,6 +45,21 @@ class SearchLocationController(
     private var token: CancellationTokenSource? = null
     private var pendingLocation: (() -> Unit)? = null
     private var dialog: androidx.appcompat.app.AlertDialog? = null
+    private val mapPicker = activity.registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (destroyed || result.resultCode != android.app.Activity.RESULT_OK) return@registerForActivityResult
+        val data = result.data ?: return@registerForActivityResult
+        val latitude = data.getDoubleExtra("latitude", Double.NaN)
+        val longitude = data.getDoubleExtra("longitude", Double.NaN)
+        val radius = data.getIntExtra("radius", model.settings.radiusMiles)
+        if (!latitude.isFinite() || latitude !in -90.0..90.0 ||
+            !longitude.isFinite() || longitude !in -180.0..180.0 || radius !in 1..100)
+            return@registerForActivityResult
+        model.updateSettings(EventSearchSettings(
+            activity.getString(R.string.location_map_point_name, latitude, longitude),
+            latitude, longitude, radius))
+    }
     private val permission = activity.registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -58,8 +79,17 @@ class SearchLocationController(
         val radiusLabel = content.findViewById<TextView>(R.id.searchRadiusLabel)
         val feedback = content.findViewById<TextView>(R.id.locationFeedback)
         val current = content.findViewById<MaterialButton>(R.id.useDeviceLocationButton)
+        val progress = content.findViewById<View>(R.id.locationSearchProgress)
+        val matches = content.findViewById<RadioGroup>(R.id.locationMatches)
+        val selection = content.findViewById<TextView>(R.id.locationSelection)
         val original = model.settings
+        var selected: EventSearchSettings? = original
+        var version = 0
+        var lookup: Future<*>? = null
+        var debounce: Runnable? = null
+        var timeout: Runnable? = null
         input.setText(original.locationName)
+        selection.text = activity.getString(R.string.location_selected, original.locationName)
         slider.value = original.radiusMiles.toFloat()
         fun updateLabel() {
             radiusLabel.text = activity.getString(R.string.search_radius_value, slider.value.toInt())
@@ -76,60 +106,135 @@ class SearchLocationController(
         dialog = window
         // Cancelling the dialog must not apply a device fix that arrives afterwards.
         window.setOnDismissListener {
+            version++
+            debounce?.let(handler::removeCallbacks)
+            timeout?.let(handler::removeCallbacks)
+            lookup?.cancel(true)
             pendingLocation = null
             token?.cancel()
             token = null
         }
         window.setOnShowListener {
             val search = window.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
-            fun busy(value: Boolean) {
-                search.isEnabled = !value
-                current.isEnabled = !value
-                input.isEnabled = !value
-                slider.isEnabled = !value
+            fun clearLookup() {
+                version++
+                debounce?.let(handler::removeCallbacks)
+                timeout?.let(handler::removeCallbacks)
+                lookup?.cancel(true)
+                progress.visibility = View.GONE
             }
-            current.setOnClickListener {
-                requestCurrentLocation(slider.value.toInt()) { window.dismiss() }
-            }
-            search.setOnClickListener {
+            fun findMatches() {
+                clearLookup()
+                pendingLocation = null
+                token?.cancel()
+                token = null
+                current.isEnabled = true
                 inputLayout.error = null
                 val query = input.text?.toString()?.trim().orEmpty()
-                val radius = slider.value.toInt()
-                if (query.isBlank()) {
-                    inputLayout.error = activity.getString(R.string.location_not_found)
-                    return@setOnClickListener
+                if (query.length < 3) {
+                    feedback.setText(R.string.location_type_more)
+                    return
                 }
-                // Changing just the radius needs no geocoding request.
-                if (query == original.locationName) {
-                    model.updateSettings(original.copy(radiusMiles = radius))
-                    window.dismiss()
-                    return@setOnClickListener
-                }
+                selected = null
+                search.isEnabled = false
+                matches.removeAllViews()
+                selection.setText(R.string.location_no_selection)
                 if (!Geocoder.isPresent()) {
                     feedback.setText(R.string.location_geocoder_unavailable)
-                    return@setOnClickListener
+                    return
                 }
-                busy(true)
+                val requestVersion = version
+                progress.visibility = View.VISIBLE
                 feedback.setText(R.string.location_searching)
-                // Geocoding may use the network. Keep the synchronous compatibility API off the UI thread.
-                worker.execute {
+
+                timeout = Runnable {
+                    if (!destroyed && window.isShowing && version == requestVersion) {
+                        clearLookup()
+                        feedback.setText(R.string.location_lookup_failed)
+                    }
+                }.also { handler.postDelayed(it, 12_000) }
+                lookup = worker.submit {
                     @Suppress("DEPRECATION")
-                    val address = try {
+                    val addresses = try {
                         Geocoder(activity.applicationContext, Locale.UK)
-                            .getFromLocationName("$query, United Kingdom", 5)
-                            ?.firstOrNull { it.countryCode == "GB" && it.hasLatitude() && it.hasLongitude() }
+                            .getFromLocationName("$query, United Kingdom", 5).orEmpty()
                     } catch (_: Exception) { null }
+                    val candidates = addresses?.mapNotNull { address ->
+                        LocationSuggestion.fromAddress(address)
+                    }?.distinctBy { Triple(it.label, it.latitude, it.longitude) }.orEmpty()
                     handler.post {
-                        if (!destroyed && window.isShowing) {
-                            busy(false)
-                            if (address == null) feedback.setText(R.string.location_not_found)
-                            else {
-                                model.updateSettings(EventSearchSettings(
-                                    query, address.latitude, address.longitude, radius))
-                                window.dismiss()
+                        if (!destroyed && window.isShowing && version == requestVersion) {
+                            timeout?.let(handler::removeCallbacks)
+                            progress.visibility = View.GONE
+                            feedback.setText(when {
+                                addresses == null -> R.string.location_lookup_failed
+                                candidates.isEmpty() -> R.string.location_not_found
+                                else -> R.string.location_choose_match
+                            })
+                            candidates.forEach { place ->
+                                val option = AppCompatRadioButton(activity).apply {
+                                    id = View.generateViewId()
+                                    text = place.label
+                                    minHeight = (48 * resources.displayMetrics.density).toInt()
+                                    setPadding(paddingLeft, 8, paddingRight, 8)
+                                    setTextColor(ContextCompat.getColor(activity, R.color.dark_ink))
+                                }
+                                matches.addView(option, RadioGroup.LayoutParams(
+                                    RadioGroup.LayoutParams.MATCH_PARENT, RadioGroup.LayoutParams.WRAP_CONTENT))
+                                option.setOnCheckedChangeListener { _, checked ->
+                                    if (checked) {
+                                        selected = EventSearchSettings(place.label, place.latitude,
+                                            place.longitude, slider.value.toInt())
+                                        selection.text = activity.getString(R.string.location_selected, place.label)
+                                        search.isEnabled = true
+                                    }
+                                }
                             }
                         }
                     }
+                }
+            }
+            // repeat typing rather than issuing a network lookup for each keystroke.
+            input.doAfterTextChanged {
+                clearLookup()
+                // Editing the query also abandons any outstanding device-location request.
+                pendingLocation = null
+                token?.cancel()
+                token = null
+                current.isEnabled = true
+                selected = null
+                search.isEnabled = false
+                matches.removeAllViews()
+                selection.setText(R.string.location_no_selection)
+                val query = it?.toString()?.trim().orEmpty()
+                feedback.setText(R.string.location_type_more)
+                if (query.length >= 3) {
+                    feedback.setText(R.string.location_suggestions_pending)
+                    debounce = Runnable { findMatches() }.also { handler.postDelayed(it, 650) }
+                }
+            }
+            current.setOnClickListener {
+                clearLookup()
+                matches.removeAllViews()
+                current.isEnabled = false
+                requestCurrentLocation(slider.value.toInt()) { window.dismiss() }
+            }
+            content.findViewById<MaterialButton>(R.id.chooseSearchPointButton).setOnClickListener {
+                val centre = selected ?: original
+                val radius = slider.value.toInt()
+                window.dismiss()
+                mapPicker.launch(Intent(activity,
+                    com.example.sidequest.community.QuestLocationActivity::class.java).apply {
+                    putExtra("search_area", true)
+                    putExtra("latitude", centre.latitude)
+                    putExtra("longitude", centre.longitude)
+                    putExtra("radius", radius)
+                })
+            }
+            search.setOnClickListener {
+                selected?.let { place ->
+                    model.updateSettings(place.copy(radiusMiles = slider.value.toInt()))
+                    window.dismiss()
                 }
             }
         }
@@ -184,6 +289,10 @@ class SearchLocationController(
         val openDialog = dialog
         if (openDialog?.isShowing == true) {
             openDialog.findViewById<TextView>(R.id.locationFeedback)?.setText(resource)
+            openDialog.findViewById<View>(R.id.locationSearchProgress)?.visibility =
+                if (resource == R.string.location_searching) View.VISIBLE else View.GONE
+            openDialog.findViewById<View>(R.id.useDeviceLocationButton)?.isEnabled =
+                resource != R.string.location_searching
         } else {
             Snackbar.make(activity.findViewById(android.R.id.content),
                 resource, Snackbar.LENGTH_LONG).show()

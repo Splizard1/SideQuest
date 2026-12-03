@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AppCompatActivity
 import com.example.sidequest.R
 import com.example.sidequest.location.EventSearchPreferences
@@ -15,6 +17,8 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.Circle
+import com.google.android.gms.maps.model.CircleOptions
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.snackbar.Snackbar
@@ -22,11 +26,14 @@ import com.google.android.material.textfield.TextInputEditText
 import java.util.Locale
 import java.util.concurrent.Executors
 
-/** Select the public venue pin - no device-location permission is needed. */
+/** Select a venue or event-search centre without requiring device-location permission. */
 class QuestLocationActivity : AppCompatActivity() {
     private var map: GoogleMap? = null
     private var marker: Marker? = null
     private var selected: LatLng? = null
+    private var searchCircle: Circle? = null
+    private var searchArea = false
+    private var radiusMiles = 25
     private val worker = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
     private var destroyed = false
@@ -34,6 +41,8 @@ class QuestLocationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_quest_location)
+        searchArea = intent.getBooleanExtra("search_area", false)
+        radiusMiles = intent.getIntExtra("radius", 25).coerceIn(1, 100)
         findViewById<MaterialToolbar>(R.id.communityToolbar).setNavigationOnClickListener { finish() }
         val input = findViewById<TextInputEditText>(R.id.venueSearchInput)
         if (savedInstanceState == null) input.setText(intent.getStringExtra("address"))
@@ -42,10 +51,19 @@ class QuestLocationActivity : AppCompatActivity() {
             selected = LatLng(source.getDouble("latitude"), source.getDouble("longitude"))
         }
         val confirm = findViewById<MaterialButton>(R.id.confirmVenueButton)
+        if (searchArea) {
+            findViewById<MaterialToolbar>(R.id.communityToolbar).setTitle(R.string.location_map_title)
+            // This mode chooses a search locoation, address suggestions remain in the location dialog.
+            findViewById<View>(R.id.venueSearchInputLayout).visibility = View.GONE
+            findViewById<View>(R.id.searchVenueButton).visibility = View.GONE
+            findViewById<TextView>(R.id.locationPickerHelp).setText(R.string.location_map_help)
+            confirm.setText(R.string.location_map_confirm)
+        }
         confirm.isEnabled = selected != null
         confirm.setOnClickListener {
             selected?.let { point ->
-                setResult(RESULT_OK, Intent().putExtra("latitude", point.latitude).putExtra("longitude", point.longitude))
+                setResult(RESULT_OK, Intent().putExtra("latitude", point.latitude)
+                    .putExtra("longitude", point.longitude).putExtra("radius", radiusMiles))
                 finish()
             }
         }
@@ -56,9 +74,17 @@ class QuestLocationActivity : AppCompatActivity() {
             ready.uiSettings.isMapToolbarEnabled = false
             val settings = EventSearchPreferences.read(this)
             val centre = selected ?: LatLng(settings.latitude, settings.longitude)
-            ready.moveCamera(CameraUpdateFactory.newLatLngZoom(centre, if (selected == null) 11f else 16f))
+            val zoom = if (searchArea)
+                (12.0 - kotlin.math.ln(radiusMiles / 5.0) / kotlin.math.ln(2.0)).toFloat()
+                else if (selected == null) 11f else 16f
+            ready.moveCamera(CameraUpdateFactory.newLatLngZoom(centre, zoom))
             selected?.let { place(it) }
             ready.setOnMapClickListener { place(it) }
+            ready.setOnMarkerDragListener(object : GoogleMap.OnMarkerDragListener {
+                override fun onMarkerDragStart(marker: Marker) = Unit
+                override fun onMarkerDrag(marker: Marker) { searchCircle?.center = marker.position }
+                override fun onMarkerDragEnd(marker: Marker) { place(marker.position) }
+            })
             findViewById<View>(R.id.searchVenueButton).isEnabled = true
         }
         findViewById<MaterialButton>(R.id.searchVenueButton).setOnClickListener {
@@ -93,7 +119,14 @@ class QuestLocationActivity : AppCompatActivity() {
         findViewById<View>(R.id.searchVenueButton).isEnabled = true
         selected = point
         marker?.remove()
-        marker = map?.addMarker(MarkerOptions().position(point).title(getString(R.string.community_venue_pin)))
+        marker = map?.addMarker(MarkerOptions().position(point).draggable(searchArea)
+            .title(getString(if (searchArea) R.string.location_map_pin else R.string.community_venue_pin)))
+        if (searchArea) {
+            searchCircle?.remove()
+            searchCircle = map?.addCircle(CircleOptions().center(point).radius(radiusMiles * 1609.344)
+                .strokeColor(ContextCompat.getColor(this, R.color.antique_gold))
+                .strokeWidth(2 * resources.displayMetrics.density).fillColor(0x16C59A48))
+        }
         findViewById<View>(R.id.confirmVenueButton).isEnabled = true
     }
     override fun onSaveInstanceState(outState: Bundle) {
