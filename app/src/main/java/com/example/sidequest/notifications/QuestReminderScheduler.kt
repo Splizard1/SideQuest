@@ -47,8 +47,8 @@ object QuestReminderScheduler {
     private fun arm(context: Context, uid: String, id: String, start: Long) {
         val alarm = context.getSystemService(AlarmManager::class.java)
         val operation = pending(context, uid, id)
-        val trigger = if (ReminderPreferences.enabled(context, uid)) ReminderTiming.triggerMillis(
-            start, System.currentTimeMillis(), ReminderPreferences.minutes(context, uid) * 60_000L) else null
+        val minutes = EventReminderPreferences.minutes(context, uid, id)
+        val trigger = minutes?.let { ReminderTiming.triggerMillis(start, System.currentTimeMillis(), it * 60_000L) }
         if (trigger == null) alarm.cancel(operation)
         else alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, operation)
     }
@@ -68,7 +68,7 @@ object QuestReminderScheduler {
             val id = record.getString("id")
             if (uid != current) cancel(context, uid, id)
             else {
-                if (!ReminderPreferences.enabled(context, uid)) {
+                if (EventReminderPreferences.minutes(context, uid, id) == null) {
                     context.getSystemService(AlarmManager::class.java).cancel(pending(context, uid, id))
                     androidx.core.app.NotificationManagerCompat.from(context).cancel(key(uid, id), 0)
                 } else if (!record.optBoolean("delivered")) arm(context, uid, id, record.getLong("start"))
@@ -91,18 +91,25 @@ object QuestReminderScheduler {
 
     fun deliver(context: Context, uid: String, id: String, finished: () -> Unit = {}) {
         if (FirebaseAuth.getInstance().currentUser?.uid != uid) { cancel(context, uid, id); finished(); return }
-        if (!ReminderPreferences.enabled(context, uid)) { finished(); return }
+        val minutes = EventReminderPreferences.minutes(context, uid, id) ?: run { finished(); return }
         val payload = record(context, uid, id) ?: run { finished(); return }
         val start = payload.getLong("start")
         if (payload.optBoolean("delivered") || start <= System.currentTimeMillis()) { finished(); return }
-        if (System.currentTimeMillis() < start - ReminderPreferences.minutes(context, uid) * 60_000L) {
+        if (System.currentTimeMillis() < start - minutes * 60_000L) {
             arm(context, uid, id, start); finished(); return
         }
         val event = try { gson.fromJson(payload.getString("event"), Event::class.java) }
             catch (_: RuntimeException) { finished(); return }
         fun post(current: Event) {
-            if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null ||
-                !ReminderPreferences.enabled(context, uid)) return
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid) return
+            val latest = record(context, uid, id) ?: return
+            val currentMinutes = EventReminderPreferences.minutes(context, uid, id) ?: return
+            if (latest.optBoolean("delivered") || start <= System.currentTimeMillis()) return
+            // A preference can change while a community event is being checked online.
+            if (System.currentTimeMillis() < start - currentMinutes * 60_000L) {
+                arm(context, uid, id, start)
+                return
+            }
             if (QuestNotifications.showReminder(context, uid, current)) {
                 payload.put("delivered", true)
                 preferences(context).edit(commit = true) {
@@ -120,7 +127,8 @@ object QuestReminderScheduler {
         val handler = android.os.Handler(android.os.Looper.getMainLooper())
         var completed = false
         fun retryLater() {
-            if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null) return
+            if (FirebaseAuth.getInstance().currentUser?.uid != uid || record(context, uid, id) == null ||
+                EventReminderPreferences.minutes(context, uid, id) == null) return
             val trigger = minOf(System.currentTimeMillis() + 5 * 60_000, start - 5_000)
             if (trigger > System.currentTimeMillis()) context.getSystemService(AlarmManager::class.java)
                 .setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pending(context, uid, id))

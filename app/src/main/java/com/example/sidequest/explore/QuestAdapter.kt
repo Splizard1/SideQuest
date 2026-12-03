@@ -17,6 +17,7 @@ import com.koushikdutta.ion.Ion
 
 class QuestAdapter(
     events: List<Event>,
+    private val reminderSummary: ((Event) -> String?)? = null,
     private val onQuestClick: (Event) -> Unit
 ) : ListAdapter<Event, QuestAdapter.QuestViewHolder>(EventDiff) {
 
@@ -71,6 +72,10 @@ class QuestAdapter(
         position: Int
     ) {
         val event = getItem(position)
+        holder.itemView.findViewById<TextView>(R.id.questReminderSummary).apply {
+            text = reminderSummary?.invoke(event)
+            visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
+        }
 
         // Ion replaces/cancels the previous image request when RecyclerView reuses this view.
         Ion.with(holder.image)

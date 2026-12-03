@@ -66,7 +66,11 @@ class SavedQuestsActivity : SideQuestActivity() {
                     val sections = ConcatAdapter()
                     groupSchedule(state.events).forEach { (day, events) ->
                         sections.addAdapter(ScheduleDayAdapter(day, getString(R.string.schedule_unknown_day)))
-                        sections.addAdapter(QuestAdapter(events) {
+                        sections.addAdapter(QuestAdapter(events, reminderSummary = { event ->
+                            FirebaseAuth.getInstance().currentUser?.uid?.let { uid ->
+                                com.example.sidequest.notifications.EventReminderPreferences.summary(this, uid, event)
+                            }
+                        }) {
                             startActivity(eventDetailsIntent(this, it))
                         })
                     }
@@ -140,7 +144,11 @@ class SavedQuestsActivity : SideQuestActivity() {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             })
             finish()
-        } else model.start()
+        } else {
+            model.start()
+            // Local reminder preferences may change without a Firestore document changing.
+            if (model.showingSchedule) findViewById<RecyclerView>(R.id.savedQuestsList).adapter?.notifyDataSetChanged()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

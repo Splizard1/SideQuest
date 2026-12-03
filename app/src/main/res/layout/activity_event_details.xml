@@ -269,6 +269,33 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Shown only for scheduled quests, overrides the Profile default on current device. -->
+                <android.widget.LinearLayout
+                    android:id="@+id/eventReminderSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/eventReminderButton"
+                        style="@style/SideQuest.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="@string/event_reminder_title"
+                        app:icon="@drawable/ic_notification_quest" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/eventReminderHelp"
+                        style="@style/SideQuest.BodySecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/event_reminder_help" />
+                </android.widget.LinearLayout>
+
                 <!-- The briefing reads like a bordered page in an adventure journal. -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -442,6 +469,8 @@
                             app:icon="@drawable/ic_location_pin" />
                     </android.widget.LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+
+
 
             </android.widget.LinearLayout>
 

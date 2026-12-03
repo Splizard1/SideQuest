@@ -33,5 +33,21 @@ class AccessibilitySettingsController(activity: AppCompatActivity) {
                 Snackbar.make(view, R.string.accessibility_settings_unavailable, Snackbar.LENGTH_LONG).show()
             }
         }
+        activity.findViewById<View>(R.id.textDisplaySettingsButton).setOnClickListener { view ->
+            // Try each lcoation
+            val actions = listOf("android.settings.TEXT_READING_SETTINGS",
+                Settings.ACTION_DISPLAY_SETTINGS, Settings.ACTION_SETTINGS)
+            var opened = false
+            for (action in actions) {
+                try {
+                    activity.startActivity(Intent(action))
+                    opened = true
+                    break
+                } catch (_: ActivityNotFoundException) {
+                    // Continue to the next supported settings screen.
+                }
+            }
+            if (!opened) Snackbar.make(view, R.string.text_display_settings_unavailable, Snackbar.LENGTH_LONG).show()
+        }
     }
 }

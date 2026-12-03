@@ -189,10 +189,21 @@
     <string name="quest_filters_area">Search area</string>
     <string name="quest_filters_change_area">Change location and radius</string>
     <string name="quest_filters_done">View quests</string>
-    <!-- Adventurer profile and Firebase account actions. -->
+    <!-- profile and Firebase account actions. -->
     <string name="profile_heading">Adventurer Profile</string>
     <string name="profile_name">Display name</string>
     <string name="profile_account">Account</string>
+    <string name="event_reminder_title">Event reminder</string>
+    <string name="event_reminder_default">Profile default (%1$s)</string>
+    <string name="event_reminder_none">No reminder</string>
+    <string name="event_reminder_summary">Reminder: %1$s</string>
+    <string name="event_reminder_before">%1$s before</string>
+    <string name="event_reminder_global_off">Reminders switched off in Profile</string>
+    <string name="event_reminder_help">Choose a reminder for this event on this device. </string>
+    <string name="event_reminder_global_help">Enable reminders in Profile to receive alerts. Your choice for this event will be kept.</string>
+    <string name="event_reminder_permission_help">Notifications are blocked. Allow notifications in Profile or Android settings to receive this reminder.</string>
+    <string name="event_reminder_unavailable">Reminder unavailable</string>
+    <string name="event_reminder_unavailable_help">Reminders need a future start time and an event that has not been cancelled.</string>
     <string name="accessibility_title">Accessibility</string>
     <string name="accessibility_help">These choices are saved on this device and apply throughout SideQuest.</string>
     <string name="accessibility_reduce_motion">Reduce animations</string>
@@ -200,6 +211,8 @@
     <string name="accessibility_standard_headings">Use standard headings</string>
     <string name="accessibility_standard_headings_help">Use the standard font instead of decorative headings.</string>
     <string name="accessibility_system_settings">Android accessibility settings</string>
+    <string name="text_display_settings">Text and display settings</string>
+    <string name="text_display_settings_unavailable">Text and display settings could not be opened on this device.</string>
     <string name="accessibility_settings_unavailable">Accessibility settings could not be opened on this device.</string>
     <string name="profile_save">Save profile</string>
     <string name="profile_working">Please wait?</string>
