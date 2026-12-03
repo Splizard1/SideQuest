@@ -193,6 +193,14 @@
     <string name="profile_heading">Adventurer Profile</string>
     <string name="profile_name">Display name</string>
     <string name="profile_account">Account</string>
+    <string name="accessibility_title">Accessibility</string>
+    <string name="accessibility_help">These choices are saved on this device and apply throughout SideQuest.</string>
+    <string name="accessibility_reduce_motion">Reduce animations</string>
+    <string name="accessibility_reduce_motion_help">Minimise screen transitions, map movement and check-in celebrations.</string>
+    <string name="accessibility_standard_headings">Use standard headings</string>
+    <string name="accessibility_standard_headings_help">Use the standard font instead of decorative headings.</string>
+    <string name="accessibility_system_settings">Android accessibility settings</string>
+    <string name="accessibility_settings_unavailable">Accessibility settings could not be opened on this device.</string>
     <string name="profile_save">Save profile</string>
     <string name="profile_working">Please wait?</string>
     <string name="profile_reset">Reset password</string>

@@ -8,7 +8,7 @@ import android.os.Looper
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import com.example.sidequest.R
 import com.example.sidequest.location.EventSearchPreferences
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -27,7 +27,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 /** Select a venue or event-search centre without requiring device-location permission. */
-class QuestLocationActivity : AppCompatActivity() {
+class QuestLocationActivity : SideQuestActivity() {
     private var map: GoogleMap? = null
     private var marker: Marker? = null
     private var selected: LatLng? = null
@@ -107,7 +107,10 @@ class QuestLocationActivity : AppCompatActivity() {
                     } else {
                         val point = LatLng(address.latitude, address.longitude)
                         place(point)
-                        map?.animateCamera(CameraUpdateFactory.newLatLngZoom(point, 16f))
+                        val update = CameraUpdateFactory.newLatLngZoom(point, 16f)
+                        if (com.example.sidequest.accessibility.AccessibilityPreferences.animationsEnabled(this))
+                            map?.animateCamera(update)
+                        else map?.moveCamera(update)
                     }
                 }
             }

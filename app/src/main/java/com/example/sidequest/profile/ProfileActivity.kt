@@ -4,7 +4,7 @@ import com.example.sidequest.navigation.openMainTab
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.R
 import com.example.sidequest.auth.LoginActivity
@@ -18,7 +18,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 
-class ProfileActivity : AppCompatActivity() {
+class ProfileActivity : SideQuestActivity() {
     private lateinit var progressModel: com.example.sidequest.progress.AdventurerProgressViewModel
     private lateinit var model: ProfileViewModel
 
@@ -81,6 +81,7 @@ class ProfileActivity : AppCompatActivity() {
         val reset = findViewById<MaterialButton>(R.id.profileResetButton)
         val logout = findViewById<MaterialButton>(R.id.profileSignOutButton)
         com.example.sidequest.notifications.ReminderSettingsController(this)
+        com.example.sidequest.accessibility.AccessibilitySettingsController(this)
         save.setOnClickListener { model.save(name.text.toString()) }
         reset.setOnClickListener {
             MaterialAlertDialogBuilder(this).setTitle(R.string.profile_reset)

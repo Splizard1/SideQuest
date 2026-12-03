@@ -11,7 +11,7 @@ import com.example.sidequest.navigation.eventDetailsIntent
 import com.example.sidequest.saved.SavedQuestsActivity
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ConcatAdapter
@@ -30,7 +30,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : SideQuestActivity() {
     private lateinit var filterControls: QuestFilterSheetController
     private lateinit var locationControls: SearchLocationController
     private lateinit var dateControls: EventDateFilterController

@@ -12,6 +12,9 @@ fun openMainTab(activity: Activity, destination: Class<out Activity>, configure:
         flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP
         configure()
     }
-    val options = ActivityOptions.makeCustomAnimation(activity, R.anim.tab_fade_in, R.anim.tab_fade_out)
+    val animations = com.example.sidequest.accessibility.AccessibilityPreferences.animationsEnabled(activity)
+    val options = if (animations)
+        ActivityOptions.makeCustomAnimation(activity, R.anim.tab_fade_in, R.anim.tab_fade_out)
+        else ActivityOptions.makeCustomAnimation(activity, 0, 0)
     activity.startActivity(intent, options.toBundle())
 }

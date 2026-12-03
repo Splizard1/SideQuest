@@ -9,7 +9,7 @@ import android.util.Patterns
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
@@ -17,7 +17,7 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
 
 /** Displays the XML login form, oginViewModel handles the Firebase requests. */
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : SideQuestActivity() {
     private lateinit var model: LoginViewModel
     private lateinit var emailInput: TextInputEditText
     private lateinit var passwordInput: TextInputEditText

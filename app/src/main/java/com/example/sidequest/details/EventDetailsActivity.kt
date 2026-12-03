@@ -8,7 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
@@ -18,7 +18,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.events.Event
 import com.example.sidequest.saved.SavedQuestViewModel
 
-class EventDetailsActivity : AppCompatActivity() {
+class EventDetailsActivity : SideQuestActivity() {
     private var currentCancelled = false
     private lateinit var communityStatus: com.example.sidequest.community.CommunityDetailsViewModel
     private lateinit var attendanceModel: com.example.sidequest.attendance.AttendanceViewModel

@@ -3,6 +3,7 @@
 
     <style name="Theme.SideQuest"
         parent="Theme.Material3.Light.NoActionBar">
+        <item name="sideQuestHeadingFont">@font/cinzel_regular</item>
 
         <!-- Primary colours -->
         <item name="colorPrimary">@color/forest_green</item>
@@ -36,4 +37,20 @@
 
     </style>
 
+    <style name="ThemeOverlay.SideQuest.StandardHeadings" parent="">
+        <item name="sideQuestHeadingFont">sans-serif</item>
+    </style>
+
+    <style name="ThemeOverlay.SideQuest.ReducedMotion" parent="">
+        <item name="android:windowAnimationStyle">@style/SideQuest.NoWindowAnimations</item>
+    </style>
+
+    <style name="SideQuest.NoWindowAnimations" parent="">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
 </resources>

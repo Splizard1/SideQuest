@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A theme attribute lets heading styles respond to the user's font preference. -->
+    <attr name="sideQuestHeadingFont" format="reference|string" />
+</resources>

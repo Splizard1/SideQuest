@@ -1,9 +1,7 @@
 package com.example.sidequest.attendance
 
-import android.animation.ValueAnimator
 import android.app.Dialog
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -55,10 +53,9 @@ class CheckInRewardDialog : DialogFragment() {
             .setNegativeButton(R.string.reward_done, null)
             .create()
         dialog.setOnShowListener {
-            // Follow the device's disabled-animations setting.
-            val enabled = if (Build.VERSION.SDK_INT >= 26) ValueAnimator.areAnimatorsEnabled()
-                else android.provider.Settings.Global.getFloat(requireContext().contentResolver,
-                    android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+            // Respect both the app preference and Android's disabled-animations setting.
+            val enabled = com.example.sidequest.accessibility.AccessibilityPreferences.animationsEnabled(requireContext())
+            if (!enabled) dialog.window?.setWindowAnimations(0)
             if (enabled) content.findViewById<View>(R.id.rewardSeal).apply {
                 scaleX = 0.85f
                 scaleY = 0.85f

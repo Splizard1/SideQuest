@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,7 +31,7 @@ fun submissionStatus(status: String): Int = when (status) {
 fun submissionPrice(pence: Long): String = if (pence == 0L) "Free entry"
     else NumberFormat.getCurrencyInstance(Locale.UK).format(pence / 100.0)
 
-class MySubmissionsActivity : AppCompatActivity() {
+class MySubmissionsActivity : SideQuestActivity() {
     private lateinit var model: MySubmissionsViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -3,8 +3,8 @@
 
     <!-- Shared font for headings -->
     <style name="SideQuest.Heading" parent="@android:style/Widget.TextView">
-        <item name="android:fontFamily">@font/cinzel_regular</item>
-        <item name="fontFamily">@font/cinzel_regular</item>
+        <item name="android:fontFamily">?attr/sideQuestHeadingFont</item>
+        <item name="fontFamily">?attr/sideQuestHeadingFont</item>
     </style>
 
     <!-- Section headings -->
@@ -40,8 +40,8 @@
     </style>
 
     <style name="TextAppearance.SideQuest.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:fontFamily">@font/cinzel_regular</item>
-        <item name="fontFamily">@font/cinzel_regular</item>
+        <item name="android:fontFamily">?attr/sideQuestHeadingFont</item>
+        <item name="fontFamily">?attr/sideQuestHeadingFont</item>
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/colorPrimary</item>

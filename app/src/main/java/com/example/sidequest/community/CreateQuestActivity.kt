@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.R
 import com.example.sidequest.auth.LoginActivity
@@ -23,7 +23,7 @@ import com.google.firebase.auth.FirebaseAuth
 import java.util.Calendar
 import java.util.TimeZone
 
-class CreateQuestActivity : AppCompatActivity() {
+class CreateQuestActivity : SideQuestActivity() {
     private lateinit var model: CreateQuestViewModel
     private var navigating = false
     private val locationPicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->

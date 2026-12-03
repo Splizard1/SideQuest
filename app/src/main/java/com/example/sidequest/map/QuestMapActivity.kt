@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.example.sidequest.accessibility.SideQuestActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.R
@@ -33,8 +33,9 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import kotlin.math.ln
+import androidx.core.view.isVisible
 
-class QuestMapActivity : AppCompatActivity() {
+class QuestMapActivity : SideQuestActivity() {
     private lateinit var eventModel: TicketmasterPreviewViewModel
     private var map: GoogleMap? = null
     private var radiusCircle: Circle? = null
@@ -188,8 +189,10 @@ class QuestMapActivity : AppCompatActivity() {
             if (isDestroyed) return@post
             updateMapPadding()
             if (moveCamera && event.hasCoordinates) {
-                map?.animateCamera(CameraUpdateFactory.newLatLng(
-                    LatLng(event.latitude!!, event.longitude!!)))
+                val update = CameraUpdateFactory.newLatLng(LatLng(event.latitude!!, event.longitude!!))
+                if (com.example.sidequest.accessibility.AccessibilityPreferences.animationsEnabled(this))
+                    map?.animateCamera(update)
+                else map?.moveCamera(update)
             }
         }
     }
@@ -204,7 +207,7 @@ class QuestMapActivity : AppCompatActivity() {
     private fun updateMapPadding() {
         val card = findViewById<View>(R.id.selectedEventCard)
         val margin = (24 * resources.displayMetrics.density).toInt()
-        map?.setPadding(0, 0, 0, if (card.visibility == View.VISIBLE) card.height + margin else 0)
+        map?.setPadding(0, 0, 0, if (card.isVisible) card.height + margin else 0)
     }
 
     private fun updateMarkerAppearance() {

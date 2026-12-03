@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.widget.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/parchment"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        style="@style/SideQuest.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/nav_profile" />
+
+    <!-- Scroll the profile while keeping the main navigation accessible. -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profileScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <android.widget.LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/profile_heading"
+                android:textSize="24sp" />
+
+            <android.view.View style="@style/SideQuest.JournalDivider" />
+
+            <!-- XP is from confirmed attendance, not saves or scheduled plans. -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/forest_green"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/antique_gold"
+                app:strokeWidth="1dp">
+
+                <android.widget.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SideQuest.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/progress_heading"
+                        android:textColor="@color/light_cream"
+                        android:textSize="20sp" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/profileProgressLoading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:indeterminate="true"
+                        app:indicatorColor="@color/antique_gold"
+                        app:trackColor="@color/sage_green" />
+
+                    <android.widget.LinearLayout
+                        android:id="@+id/profileProgressValues"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileLevel"
+                            style="@style/SideQuest.SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="28sp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileTotalXp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/profileXpBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:indeterminate="false"
+                            android:max="300"
+                            app:indicatorColor="@color/antique_gold"
+                            app:trackColor="@color/sage_green"
+                            app:trackThickness="8dp"
+                            app:trackCornerRadius="4dp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/profileNextLevel"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/light_cream"
+                            android:textSize="14sp" />
+                    </android.widget.LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/profileProgressMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/light_cream"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profileProgressRetry"
+                        style="@style/SideQuest.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/progress_retry"
+                        android:textColor="@color/light_cream"
+                        android:visibility="gone" />
+
+                    <!-- Keep help available without displaying the full explanation in the card. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/progressExplanationButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/progress_explanation_title"
+                        android:textColor="@color/light_cream" />
+                </android.widget.LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Milestones use the same confirmed attendance history as the XP card. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/achievements_heading"
+                android:textSize="22sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/achievementSummary"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/achievements_unknown" />
+
+            <android.widget.LinearLayout
+                android:id="@+id/profileAchievements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/light_cream"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/parchment_border"
+                app:strokeWidth="1dp">
+
+                <android.widget.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/profile_name"
+                        app:counterEnabled="true"
+                        app:counterMaxLength="40">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/profileNameInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPersonName|textCapWords"
+                            android:maxLength="40"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profileSaveButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/profile_save" />
+                </android.widget.LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Firebase rules enforce the same fixed moderator UID as the UI. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reviewQuestsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/moderation_title"
+                android:visibility="gone" />
+
+            <!-- Reminder timing belongs to the app, sound and vibration belong to Android settings. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/notification_channel_name"
+                android:textSize="20sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/reminder_settings_help" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/remindersEnabledSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/reminders_enabled" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reminderStatus"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reminderLeadButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_calendar"
+                android:text="@string/reminder_lead_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/allowNotificationsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/reminder_allow" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/notificationSettingsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon="@drawable/ic_notification_quest"
+                android:text="@string/reminder_system_settings" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancellationSettingsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon="@drawable/ic_notification_quest"
+                android:text="@string/cancellation_settings" />
+
+            <!-- These preferences apply across the app and are saved on this device. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:accessibilityHeading="true"
+                android:text="@string/accessibility_title"
+                android:textSize="20sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/accessibility_help" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/reduceAnimationsSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/accessibility_reduce_motion" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/accessibility_reduce_motion_help" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/standardHeadingsSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/accessibility_standard_headings" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/accessibility_standard_headings_help" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/accessibilitySettingsButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/accessibility_system_settings" />
+
+            <!-- Account actions use Firebase Authentication -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SideQuest.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/profile_account"
+                android:textSize="20sp" />
+
+            <!-- Populated with the signed-in Firebase account's email. -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/profileEmail"
+                style="@style/SideQuest.BodySecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textIsSelectable="true" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profileResetButton"
+                style="@style/SideQuest.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/profile_reset" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profileSignOutButton"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/sign_out" />
+        </android.widget.LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu" />
+</android.widget.LinearLayout>
