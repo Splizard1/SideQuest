@@ -26,6 +26,7 @@ import com.google.firebase.auth.FirebaseAuth
 
 class SavedQuestsActivity : SideQuestActivity() {
     private lateinit var model: SavedQuestsViewModel
+    private val scheduleAdapters = mutableListOf<QuestAdapter>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +54,12 @@ class SavedQuestsActivity : SideQuestActivity() {
         val adapter = QuestAdapter(emptyList()) { startActivity(eventDetailsIntent(this, it)) }
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
+        val reminderControls = com.example.sidequest.notifications.EventReminderController(
+            this,
+            currentEvent = { id ->
+                if (model.showingSchedule) model.state.value?.events?.firstOrNull { it.id == id } else null
+            },
+            onChanged = { id -> scheduleAdapters.forEach { it.refreshReminders(id) } })
         findViewById<View>(R.id.retrySavedQuests).setOnClickListener { model.retry() }
         findViewById<View>(R.id.discoverQuestsButton).setOnClickListener { openExplore() }
 
@@ -62,17 +69,20 @@ class SavedQuestsActivity : SideQuestActivity() {
                 if (schedule) R.string.journal_empty_schedule_title else R.string.journal_empty_saved_title)
             // Rebuild day sections only when the collection or events change
             if (displayedSchedule != schedule || displayedEvents != state.events) {
+                scheduleAdapters.clear()
                 if (schedule) {
                     val sections = ConcatAdapter()
                     groupSchedule(state.events).forEach { (day, events) ->
                         sections.addAdapter(ScheduleDayAdapter(day, getString(R.string.schedule_unknown_day)))
-                        sections.addAdapter(QuestAdapter(events, reminderSummary = { event ->
+                        val dayAdapter = QuestAdapter(events, reminderSummary = { event ->
                             FirebaseAuth.getInstance().currentUser?.uid?.let { uid ->
                                 com.example.sidequest.notifications.EventReminderPreferences.summary(this, uid, event)
                             }
-                        }) {
+                        }, onReminderClick = { reminderControls.show(it) }) {
                             startActivity(eventDetailsIntent(this, it))
-                        })
+                        }
+                        scheduleAdapters.add(dayAdapter)
+                        sections.addAdapter(dayAdapter)
                     }
                     list.adapter = sections
                 } else {
@@ -147,7 +157,7 @@ class SavedQuestsActivity : SideQuestActivity() {
         } else {
             model.start()
             // Local reminder preferences may change without a Firestore document changing.
-            if (model.showingSchedule) findViewById<RecyclerView>(R.id.savedQuestsList).adapter?.notifyDataSetChanged()
+            if (model.showingSchedule) scheduleAdapters.forEach { it.refreshReminders() }
         }
     }
 

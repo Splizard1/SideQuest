@@ -175,7 +175,7 @@ class EventDetailsActivity : SideQuestActivity() {
             locationButton.setText(R.string.event_location_unavailable)
         }
         locationButton.setOnClickListener {
-            // A geo intent lets the user use their preferred map app without another API call.
+            // A geo intent lets the user use the map app they want without another API call.
             // Encode the label so punctuation in venue names cannot alter the query.
             val coordinates = "${selectedEvent.latitude},${selectedEvent.longitude}"
             val venue = Uri.encode("$coordinates (${selectedEvent.location})")
@@ -236,11 +236,9 @@ class EventDetailsActivity : SideQuestActivity() {
         }
         attendanceModel.state.observe(this) { renderAttendance(it) }
         val scheduleButton = findViewById<MaterialButton>(R.id.addToScheduleButton)
-        val reminderControls = com.example.sidequest.notifications.EventReminderController(this, selectedEvent)
         val scheduleFeedback = findViewById<TextView>(R.id.scheduleQuestFeedback)
         scheduleButton.setOnClickListener { scheduleModel.toggle() }
         val renderSchedule: (com.example.sidequest.schedule.ScheduledQuestState) -> Unit = { state ->
-            reminderControls.setScheduled(state.scheduled == true && !state.busy)
             attendanceModel.setScheduled(state.scheduled)
             scheduleButton.isEnabled = !state.busy && (!currentCancelled || state.scheduled != false)
             scheduleButton.setText(when {
@@ -264,7 +262,6 @@ class EventDetailsActivity : SideQuestActivity() {
             com.example.sidequest.community.CommunityDetailsViewModel::class.java]
         communityStatus.bind(selectedEvent)
         communityStatus.event.observe(this) { current ->
-            reminderControls.bind(current)
             currentCancelled = com.example.sidequest.community.CommunityCancellation.isCancelled(current.status)
             if (currentCancelled) {
                 findViewById<TextView>(R.id.detailStatus).apply {

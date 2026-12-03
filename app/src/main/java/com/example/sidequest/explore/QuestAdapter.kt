@@ -18,6 +18,7 @@ import com.koushikdutta.ion.Ion
 class QuestAdapter(
     events: List<Event>,
     private val reminderSummary: ((Event) -> String?)? = null,
+    private val onReminderClick: ((Event) -> Unit)? = null,
     private val onQuestClick: (Event) -> Unit
 ) : ListAdapter<Event, QuestAdapter.QuestViewHolder>(EventDiff) {
 
@@ -72,10 +73,7 @@ class QuestAdapter(
         position: Int
     ) {
         val event = getItem(position)
-        holder.itemView.findViewById<TextView>(R.id.questReminderSummary).apply {
-            text = reminderSummary?.invoke(event)
-            visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
-        }
+        bindReminder(holder, event)
 
         // Ion replaces/cancels the previous image request when RecyclerView reuses this view.
         Ion.with(holder.image)
@@ -97,6 +95,27 @@ class QuestAdapter(
         // The entire card is touchable
         holder.itemView.setOnClickListener {
             onQuestClick(event)
+        }
+    }
+    override fun onBindViewHolder(holder: QuestViewHolder, position: Int, payloads: MutableList<Any>) {
+        if (payloads.isNotEmpty() && payloads.all { it == "reminder" }) bindReminder(holder, getItem(position))
+        else super.onBindViewHolder(holder, position, payloads)
+    }
+
+    private fun bindReminder(holder: QuestViewHolder, event: Event) {
+        holder.itemView.findViewById<com.google.android.material.button.MaterialButton>(R.id.questReminderButton).apply {
+            text = reminderSummary?.invoke(event)
+            visibility = if (text.isNullOrBlank() || onReminderClick == null) View.GONE else View.VISIBLE
+            isEnabled = !com.example.sidequest.community.CommunityCancellation.isCancelled(event.status) &&
+                (com.example.sidequest.notifications.ReminderTiming.startMillis(event.startDateTime) ?: 0L) > System.currentTimeMillis()
+            setOnClickListener { onReminderClick?.invoke(event) }
+        }
+    }
+
+    // Preferences are separate from Event data: update only the reminder controls.
+    fun refreshReminders(eventId: String? = null) {
+        currentList.forEachIndexed { index, event ->
+            if (eventId == null || event.id == eventId) notifyItemChanged(index, "reminder")
         }
     }
 }

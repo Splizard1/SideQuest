@@ -102,16 +102,15 @@
                 android:drawableTint="@color/forest_green"
                 android:gravity="center_vertical" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/questReminderSummary"
-                style="@style/SideQuest.BodySecondary"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/questReminderButton"
+                style="@style/SideQuest.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:minHeight="48dp"
                 android:visibility="gone"
-                android:drawableStart="@drawable/ic_notification_quest"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/forest_green" />
+                app:icon="@drawable/ic_notification_quest" />
 
         </android.widget.LinearLayout>
 

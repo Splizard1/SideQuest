@@ -3,8 +3,6 @@ package com.example.sidequest.notifications
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
-import android.view.View
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -13,67 +11,47 @@ import androidx.lifecycle.LifecycleOwner
 import com.example.sidequest.R
 import com.example.sidequest.community.CommunityCancellation
 import com.example.sidequest.events.Event
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 
-/** Configure a scheduled event */
-class EventReminderController(private val activity: AppCompatActivity, private var event: Event) :
-    DefaultLifecycleObserver {
-    private val uid = FirebaseAuth.getInstance().currentUser?.uid
-    private var scheduled = false
+/** Schedule cards open this directly. */
+class EventReminderController(
+    private val activity: AppCompatActivity,
+    private val currentEvent: (String) -> Event?,
+    private val onChanged: (String) -> Unit
+) : DefaultLifecycleObserver {
+    private var dialog: androidx.appcompat.app.AlertDialog? = null
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         QuestReminderScheduler.restore(activity)
-        render()
     }
 
-    init {
-        activity.lifecycle.addObserver(this)
-        activity.findViewById<MaterialButton>(R.id.eventReminderButton).setOnClickListener {
-            val account = uid ?: return@setOnClickListener
-            if (FirebaseAuth.getInstance().currentUser?.uid != account || !scheduled) return@setOnClickListener
-            val choices = EventReminderPolicy.choices
-            MaterialAlertDialogBuilder(activity).setTitle(R.string.event_reminder_title)
-                .setSingleChoiceItems(EventReminderPreferences.labels(activity, account),
-                    choices.indexOf(EventReminderPreferences.choice(activity, account, event.id))) { dialog, index ->
-                    if (FirebaseAuth.getInstance().currentUser?.uid == account && scheduled &&
-                        !CommunityCancellation.isCancelled(event.status)) {
-                        EventReminderPreferences.setChoice(activity, account, event.id, choices[index])
-                        render()
-                        if (EventReminderPreferences.minutes(activity, account, event.id) != null &&
-                            Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(activity,
-                                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
-                            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                    dialog.dismiss()
-                }.setNegativeButton(android.R.string.cancel, null).show()
-        }
-        render()
+    init { activity.lifecycle.addObserver(this) }
+
+    fun show(event: Event) {
+        if (dialog?.isShowing == true) return
+        val account = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val selected = currentEvent(event.id) ?: return
+        if (!available(selected)) return
+        val choices = EventReminderPolicy.choices
+        dialog = MaterialAlertDialogBuilder(activity)
+            .setTitle(activity.getString(R.string.event_reminder_for, selected.title))
+            .setSingleChoiceItems(EventReminderPreferences.labels(activity, account),
+                choices.indexOf(EventReminderPreferences.choice(activity, account, event.id))) { window, index ->
+                val latest = currentEvent(event.id)
+                if (FirebaseAuth.getInstance().currentUser?.uid == account && latest != null && available(latest)) {
+                    EventReminderPreferences.setChoice(activity, account, event.id, choices[index])
+                    onChanged(event.id)
+                    if (EventReminderPreferences.minutes(activity, account, event.id) != null &&
+                        Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(activity,
+                            Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+                window.dismiss()
+            }.setNegativeButton(android.R.string.cancel, null).create().also { it.show() }
     }
 
-    fun setScheduled(value: Boolean) { scheduled = value; render() }
-    fun bind(value: Event) { event = value; render() }
+    private fun available(event: Event) = !CommunityCancellation.isCancelled(event.status) &&
+        (ReminderTiming.startMillis(event.startDateTime) ?: 0L) > System.currentTimeMillis()
 
-    private fun render() {
-        val account = uid
-        val visible = scheduled && account != null && FirebaseAuth.getInstance().currentUser?.uid == account
-        activity.findViewById<View>(R.id.eventReminderSection).visibility = if (visible) View.VISIBLE else View.GONE
-        if (!visible) return
-        val available = !CommunityCancellation.isCancelled(event.status) &&
-            (ReminderTiming.startMillis(event.startDateTime) ?: 0L) > System.currentTimeMillis()
-        activity.findViewById<MaterialButton>(R.id.eventReminderButton).apply {
-            isEnabled = available
-            text = if (available) EventReminderPreferences.summary(activity, account, event.id)
-                else activity.getString(R.string.event_reminder_unavailable)
-        }
-        activity.findViewById<TextView>(R.id.eventReminderHelp).setText(when {
-            !available -> R.string.event_reminder_unavailable_help
-            !ReminderPreferences.enabled(activity, account) -> R.string.event_reminder_global_help
-            EventReminderPreferences.minutes(activity, account, event.id) != null &&
-                !QuestNotifications.canNotify(activity) -> R.string.event_reminder_permission_help
-            else -> R.string.event_reminder_help
-        })
-    }
-
-    override fun onResume(owner: LifecycleOwner) { render() }
+    override fun onStop(owner: LifecycleOwner) { dialog?.dismiss(); dialog = null }
 }
