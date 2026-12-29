@@ -1,0 +1,9 @@
+# Android Studio writes your machine-specific sdk.dir into local.properties.
+# Add these entries to that file. Keep real values out of version control.
+TICKETMASTER_API_KEY=
+MAPS_API_KEY=
+
+# Optional: Firebase UID allowed to review submissions in your Firebase project.
+# The same account must be authorised by your deployed Firestore rules.
+# An empty value hides moderator actions and denies local moderator access.
+MODERATOR_UID=

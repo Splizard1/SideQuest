@@ -73,7 +73,7 @@ class QuestMapActivity : SideQuestActivity() {
             as SupportMapFragment
         fragment.getMapAsync { googleMap ->
             map = googleMap
-            // A flat atlas presentation suits the journal theme better than modern 3D buildings.
+
             googleMap.isBuildingsEnabled = false
             googleMap.setIndoorEnabled(false)
 
@@ -83,6 +83,7 @@ class QuestMapActivity : SideQuestActivity() {
             }
             googleMap.uiSettings.isMapToolbarEnabled = false
             googleMap.uiSettings.isMyLocationButtonEnabled = false
+
             googleMap.setOnMarkerClickListener { marker ->
                 val choices = markerEvents[marker.id].orEmpty()
                 if (choices.size == 1) selectEvent(choices.single())

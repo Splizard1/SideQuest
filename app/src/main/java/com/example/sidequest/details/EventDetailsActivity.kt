@@ -17,6 +17,7 @@ import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import com.example.sidequest.events.Event
 import com.example.sidequest.saved.SavedQuestViewModel
+import androidx.core.net.toUri
 
 class EventDetailsActivity : SideQuestActivity() {
     private var currentCancelled = false
@@ -179,12 +180,13 @@ class EventDetailsActivity : SideQuestActivity() {
             // Encode the label so punctuation in venue names cannot alter the query.
             val coordinates = "${selectedEvent.latitude},${selectedEvent.longitude}"
             val venue = Uri.encode("$coordinates (${selectedEvent.location})")
-            val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse("geo:$coordinates?q=$venue"))
+            val mapIntent = Intent(Intent.ACTION_VIEW, "geo:$coordinates?q=$venue".toUri())
             try {
                 startActivity(mapIntent)
             } catch (_: ActivityNotFoundException) {
                 Snackbar.make(locationButton, R.string.event_map_app_unavailable,
-                    Snackbar.LENGTH_LONG).show()
+                    Snackbar.LENGTH_LONG
+                ).show()
             }
         }
 

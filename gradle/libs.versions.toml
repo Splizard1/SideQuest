@@ -1,7 +1,6 @@
 [versions]
 agp = "9.4.1"
 junit = "4.13.2"
-junitVersion = "1.1.5"
 appcompat = "1.6.1"
 material = "1.13.0"
 recyclerview = "1.4.0"
@@ -15,7 +14,6 @@ play-services-maps = { group = "com.google.android.gms", name = "play-services-m
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 ion = { group = "com.koushikdutta.ion", name = "ion", version.ref = "ion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
-androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }

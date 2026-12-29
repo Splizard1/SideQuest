@@ -11,6 +11,8 @@ val localSettings = Properties().apply {
 }
 val ticketmasterKey = localSettings.getProperty("TICKETMASTER_API_KEY", "").trim()
 val escapedTicketmasterKey = ticketmasterKey.replace("\\", "\\\\").replace("\"", "\\\"")
+val moderatorUid = localSettings.getProperty("MODERATOR_UID", "").trim()
+val escapedModeratorUid = moderatorUid.replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.example.sidequest"
@@ -25,9 +27,9 @@ android {
         versionCode = 1
         versionName = "1.0"
         buildConfigField("String", "TICKETMASTER_API_KEY", "\"$escapedTicketmasterKey\"")
+        buildConfigField("String", "MODERATOR_UID", "\"$escapedModeratorUid\"")
         manifestPlaceholders["MAPS_API_KEY"] = localSettings.getProperty("MAPS_API_KEY", "").trim()
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -56,7 +58,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.recyclerview)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
     implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-firestore")

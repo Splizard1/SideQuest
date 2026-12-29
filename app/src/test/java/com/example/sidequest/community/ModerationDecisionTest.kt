@@ -34,14 +34,15 @@ class ModerationDecisionTest {
         assertTrue(ModeratorPolicy.matchesUid("account-uid", "account-uid"))
         assertFalse(ModeratorPolicy.matchesUid("other-uid", "account-uid"))
         assertFalse(ModeratorPolicy.matchesUid("ACCOUNT-UID", "account-uid"))
-        assertFalse(ModeratorPolicy.matchesUid("scott@scott.com", "account-uid"))
+        assertFalse(ModeratorPolicy.matchesUid("moderator@example.com", "account-uid"))
         assertFalse(ModeratorPolicy.matchesUid(null, "account-uid"))
         assertFalse(ModeratorPolicy.matchesUid("", ""))
     }
 
-    @Test fun onlyTheReplacementAccountHasModeratorAccess() {
-        assertTrue(ModeratorPolicy.isModerator("ZCBI5lpU1INBHiKvxOZS4URUOzB3"))
-        assertFalse(ModeratorPolicy.isModerator("6kSuyC0pb1glMruxSGNOie7UXHA3"))
+    @Test fun runtimePolicyUsesTheConfiguredUidAndDeniesAnonymousUsers() {
+        val configuredUid = ModeratorPolicy.MODERATOR_UID
+        assertEquals(configuredUid.isNotBlank(), ModeratorPolicy.isModerator(configuredUid))
+        assertFalse(ModeratorPolicy.isModerator(configuredUid + "-different-account"))
         assertFalse(ModeratorPolicy.isModerator(null))
     }
 }

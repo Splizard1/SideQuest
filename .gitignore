@@ -14,3 +14,22 @@
 .cxx
 local.properties
 specification.md
+
+# Local tooling and generated files
+/.idea/
+/.kotlin/
+**/build/
+*.log
+
+# Per-developer Firebase configuration and credentials
+/app/google-services.json
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Private coursework notes; the public project overview is README.md
+/README.txt
